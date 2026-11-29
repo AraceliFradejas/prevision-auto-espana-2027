@@ -33,9 +33,11 @@ Si empleo cuotas por primas en escenarios aseguradores, las identificaré como s
 
 ## Estado
 
-He implementado mi primera auditoría reproducible y dos referencias: repetir el último valor observado y repetir la última estación de 12 meses disponible. He contrastado programáticamente las 70 tablas mensuales con sus PDF y he calculado errores de desarrollo para 2024 y 2025. Todavía no he seleccionado un modelo final ni he evaluado mi reserva de 2026.
+He implementado mi auditoría reproducible, dos referencias y dos familias adicionales de modelos: Ridge con calendario y suavizado exponencial amortiguado. He contrastado programáticamente las 70 tablas mensuales con sus PDF, seleccionado modelos en desarrollo 2024–2025 y evaluado mi selección congelada en la reserva parcial de 2026.
 
-En el total del mercado reduzco el MAE de 15.619 a 10.720 turismos al utilizar la referencia estacional, pero empeoro frente al último valor en cinco de las siete categorías por propulsión. Por eso no doy por suficiente la estacionalidad y continuaré comparando modelos. Explico las cifras y limitaciones en [mis primeros resultados](docs/primeros_resultados.md).
+En mi primera comparación de desarrollo reduzco el MAE del mercado total de 15.619 a 10.720 turismos al utilizar la referencia estacional, pero empeoro frente al último valor en cinco de las siete categorías por propulsión. Por eso he ampliado la comparación con modelos de tendencia. Conservo las cifras y limitaciones de esa primera fase en [mis primeros resultados](docs/primeros_resultados.md).
+
+En mi evaluación posterior de 2026 no supero la referencia estacional en el total: obtengo un WAPE del 7,67 % frente al 6,03 %. Sí reduzco un 7,48 % la suma de errores absolutos del desglose por propulsión. Distingo ambas medidas y documento la selección, las explicaciones y las estimaciones de 2027 en [mi comparación de modelos](docs/comparacion_modelos.md). Todavía no he completado la incertidumbre ni los escenarios aseguradores.
 
 ![Analizo el histórico y comparo la referencia estacional en desarrollo](docs/figures/historico_y_referencia.png)
 
@@ -68,6 +70,24 @@ python src/graficar_referencia.py
 ```
 
 He comprobado el cálculo principal y las pruebas con Python 3.9.6, y el gráfico con Python 3.12.14. Documento el [protocolo temporal](docs/protocolo_evaluacion.json) antes de comparar modelos más complejos.
+
+## Cómo reproduzco mis modelos
+
+Utilizo Python 3.12 y fijo las dependencias del entorno con el que he comprobado la ejecución:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-modelos.txt
+python src/prevision_auto.py
+python src/comparar_modelos.py
+python src/evaluar_seleccion.py
+python -m unittest discover -s tests -v
+```
+
+Genero la comparación de desarrollo en `results/modelos_v1/` y la evaluación de reserva, las predicciones y sus explicaciones en `results/seleccion_v1/`. Para evaluar utilizo la selección congelada que incluyo en `docs/seleccion_modelos_v1.json`: no la reemplazo automáticamente por otra selección después de observar la reserva. Verifico los hashes del snapshot, el protocolo y los candidatos antes de evaluarla.
+
+Con las dependencias de gráficos instaladas, ejecuto `python src/graficar_modelos.py` para regenerar la figura de reserva y estimaciones. He comprobado ocho pruebas, incluidas la invariancia frente a datos futuros y la reconstrucción de las contribuciones de Ridge.
 
 ## Autoría y procedencia
 

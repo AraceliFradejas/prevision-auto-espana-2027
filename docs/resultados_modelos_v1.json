@@ -1,0 +1,390 @@
+{
+  "version": "modelos_v1",
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-11-29",
+  "estado": "Presento estimaciones experimentales, no ventas de seguros ni una mejora demostrada del total.",
+  "reserva_evaluada": true,
+  "metricas_reserva": [
+    {
+      "propulsion": "gasolina",
+      "sistema": "seleccion_congelada",
+      "n": 10,
+      "MAE": 4136.460629022507,
+      "RMSE": 5036.461541147643,
+      "WAPE": 0.18758607904505498,
+      "sesgo_medio": 4136.460629022507
+    },
+    {
+      "propulsion": "gasolina",
+      "sistema": "ingenuo_ultimo_valor",
+      "n": 10,
+      "MAE": 5325.4,
+      "RMSE": 6411.015754153159,
+      "WAPE": 0.2415037866763412,
+      "sesgo_medio": 253.0
+    },
+    {
+      "propulsion": "gasolina",
+      "sistema": "ingenuo_estacional_12",
+      "n": 10,
+      "MAE": 5274.3,
+      "RMSE": 5550.950666327345,
+      "WAPE": 0.2391864314543558,
+      "sesgo_medio": 5274.3
+    },
+    {
+      "propulsion": "diesel",
+      "sistema": "seleccion_congelada",
+      "n": 10,
+      "MAE": 1182.199216948039,
+      "RMSE": 1533.5288568581075,
+      "WAPE": 0.35360249362846263,
+      "sesgo_medio": 1180.495407216733
+    },
+    {
+      "propulsion": "diesel",
+      "sistema": "ingenuo_ultimo_valor",
+      "n": 10,
+      "MAE": 2119.7,
+      "RMSE": 2289.120027434123,
+      "WAPE": 0.6340142972512188,
+      "sesgo_medio": 2119.7
+    },
+    {
+      "propulsion": "diesel",
+      "sistema": "ingenuo_estacional_12",
+      "n": 10,
+      "MAE": 1931.9,
+      "RMSE": 2011.81040359175,
+      "WAPE": 0.5778422516675141,
+      "sesgo_medio": 1931.9
+    },
+    {
+      "propulsion": "BEV",
+      "sistema": "seleccion_congelada",
+      "n": 10,
+      "MAE": 3931.556454399533,
+      "RMSE": 4767.318633424897,
+      "WAPE": 0.3362258795196809,
+      "sesgo_medio": -3771.1444540892126
+    },
+    {
+      "propulsion": "BEV",
+      "sistema": "ingenuo_ultimo_valor",
+      "n": 10,
+      "MAE": 3182.0,
+      "RMSE": 4199.711132923311,
+      "WAPE": 0.27212396948653916,
+      "sesgo_medio": -2628.2
+    },
+    {
+      "propulsion": "BEV",
+      "sistema": "ingenuo_estacional_12",
+      "n": 10,
+      "MAE": 3576.6,
+      "RMSE": 4078.8959290474672,
+      "WAPE": 0.305870078336127,
+      "sesgo_medio": -3576.6
+    },
+    {
+      "propulsion": "PHEV_EREV",
+      "sistema": "seleccion_congelada",
+      "n": 10,
+      "MAE": 4426.577118861986,
+      "RMSE": 4794.707464274007,
+      "WAPE": 0.33659623746194095,
+      "sesgo_medio": -4426.577118861986
+    },
+    {
+      "propulsion": "PHEV_EREV",
+      "sistema": "ingenuo_ultimo_valor",
+      "n": 10,
+      "MAE": 1982.2,
+      "RMSE": 2235.63364619519,
+      "WAPE": 0.15072618051859174,
+      "sesgo_medio": -529.0
+    },
+    {
+      "propulsion": "PHEV_EREV",
+      "sistema": "ingenuo_estacional_12",
+      "n": 10,
+      "MAE": 3223.4,
+      "RMSE": 3625.6061837987863,
+      "WAPE": 0.2451068359820546,
+      "sesgo_medio": -3223.4
+    },
+    {
+      "propulsion": "HEV",
+      "sistema": "seleccion_congelada",
+      "n": 10,
+      "MAE": 5382.319455713137,
+      "RMSE": 6996.183552638935,
+      "WAPE": 0.1142946821877604,
+      "sesgo_medio": -4147.83842583732
+    },
+    {
+      "propulsion": "HEV",
+      "sistema": "ingenuo_ultimo_valor",
+      "n": 10,
+      "MAE": 8594.2,
+      "RMSE": 10453.461541518198,
+      "WAPE": 0.1824996390014355,
+      "sesgo_medio": -5295.6
+    },
+    {
+      "propulsion": "HEV",
+      "sistema": "ingenuo_estacional_12",
+      "n": 10,
+      "MAE": 7441.5,
+      "RMSE": 8188.948607727368,
+      "WAPE": 0.15802181280737965,
+      "sesgo_medio": -7441.5
+    },
+    {
+      "propulsion": "GAS",
+      "sistema": "seleccion_congelada",
+      "n": 10,
+      "MAE": 1855.5990078962363,
+      "RMSE": 1917.1646388359761,
+      "WAPE": 0.4982543923248581,
+      "sesgo_medio": 1855.5990078962363
+    },
+    {
+      "propulsion": "GAS",
+      "sistema": "ingenuo_ultimo_valor",
+      "n": 10,
+      "MAE": 1810.8,
+      "RMSE": 1946.323508566857,
+      "WAPE": 0.48622522957950703,
+      "sesgo_medio": 1810.8
+    },
+    {
+      "propulsion": "GAS",
+      "sistema": "ingenuo_estacional_12",
+      "n": 10,
+      "MAE": 1158.8,
+      "RMSE": 1430.2254367756154,
+      "WAPE": 0.31115407335803663,
+      "sesgo_medio": 1125.4
+    },
+    {
+      "propulsion": "hidrogeno",
+      "sistema": "seleccion_congelada",
+      "n": 10,
+      "MAE": 0.36450047540123537,
+      "RMSE": 0.5459908080070375,
+      "WAPE": 1.8225023770061768,
+      "sesgo_medio": 0.08928165792010966
+    },
+    {
+      "propulsion": "hidrogeno",
+      "sistema": "ingenuo_ultimo_valor",
+      "n": 10,
+      "MAE": 0.2,
+      "RMSE": 0.4472135954999579,
+      "WAPE": 1.0,
+      "sesgo_medio": -0.2
+    },
+    {
+      "propulsion": "hidrogeno",
+      "sistema": "ingenuo_estacional_12",
+      "n": 10,
+      "MAE": 0.3,
+      "RMSE": 0.5477225575051661,
+      "WAPE": 1.5,
+      "sesgo_medio": -0.1
+    },
+    {
+      "propulsion": "TOTAL",
+      "sistema": "seleccion_congelada",
+      "n": 10,
+      "MAE": 7754.804176341863,
+      "RMSE": 10005.42000265202,
+      "WAPE": 0.0767388307927095,
+      "sesgo_medio": -5172.915672995123
+    },
+    {
+      "propulsion": "TOTAL",
+      "sistema": "ingenuo_ultimo_valor",
+      "n": 10,
+      "MAE": 15239.5,
+      "RMSE": 19630.407940233945,
+      "WAPE": 0.15080476376608662,
+      "sesgo_medio": -4269.5
+    },
+    {
+      "propulsion": "TOTAL",
+      "sistema": "ingenuo_estacional_12",
+      "n": 10,
+      "MAE": 6095.2,
+      "RMSE": 7295.6504713424965,
+      "WAPE": 0.060315968116214515,
+      "sesgo_medio": -5910.0
+    }
+  ],
+  "prevision_2027_mensual": [
+    {
+      "mes": "2027-01",
+      "gasolina": 12006.81913165477,
+      "diesel": 2167.598302388039,
+      "BEV": 10106.576861844664,
+      "PHEV_EREV": 11202.720895349841,
+      "HEV": 41099.03452711622,
+      "GAS": 3664.3731130575516,
+      "hidrogeno": 0.0,
+      "TOTAL": 80247.12283141109
+    },
+    {
+      "mes": "2027-02",
+      "gasolina": 19659.808295754738,
+      "diesel": 1823.1059019554086,
+      "BEV": 10039.197309806765,
+      "PHEV_EREV": 11279.398059478863,
+      "HEV": 46037.483788632235,
+      "GAS": 3868.233181251017,
+      "hidrogeno": 0.4827411452388387,
+      "TOTAL": 92707.70927802427
+    },
+    {
+      "mes": "2027-03",
+      "gasolina": 28723.29018234741,
+      "diesel": 2609.6627210305114,
+      "BEV": 10619.285943856168,
+      "PHEV_EREV": 12035.801316875055,
+      "HEV": 52765.693472095605,
+      "GAS": 4405.9674635441625,
+      "hidrogeno": 0.0,
+      "TOTAL": 111159.70109974891
+    },
+    {
+      "mes": "2027-04",
+      "gasolina": 24729.68070856022,
+      "diesel": 3927.650533709888,
+      "BEV": 11397.739510785954,
+      "PHEV_EREV": 13048.251447210274,
+      "HEV": 47983.93491006811,
+      "GAS": 4311.079108894296,
+      "hidrogeno": 0.0,
+      "TOTAL": 105398.33621922873
+    },
+    {
+      "mes": "2027-05",
+      "gasolina": 28922.828475872368,
+      "diesel": 4522.903459862076,
+      "BEV": 11774.871604618522,
+      "PHEV_EREV": 13585.700700850393,
+      "HEV": 52204.25350846377,
+      "GAS": 4426.913244075081,
+      "hidrogeno": 0.0,
+      "TOTAL": 115437.47099374222
+    },
+    {
+      "mes": "2027-06",
+      "gasolina": 30622.175616961387,
+      "diesel": 3681.6265045405253,
+      "BEV": 11589.708802358386,
+      "PHEV_EREV": 13302.184124347164,
+      "HEV": 55111.424442869546,
+      "GAS": 4864.775814322919,
+      "hidrogeno": 0.9896956644034964,
+      "TOTAL": 119172.88500106434
+    },
+    {
+      "mes": "2027-07",
+      "gasolina": 23283.315638417916,
+      "diesel": 1933.807499099783,
+      "BEV": 11260.554791885379,
+      "PHEV_EREV": 12568.281566801583,
+      "HEV": 49118.93001370901,
+      "GAS": 4155.016237337595,
+      "hidrogeno": 0.15807793637521486,
+      "TOTAL": 102320.06382518764
+    },
+    {
+      "mes": "2027-08",
+      "gasolina": 9950.884248672426,
+      "diesel": 564.4926337875386,
+      "BEV": 11341.72701823589,
+      "PHEV_EREV": 12114.01441369471,
+      "HEV": 38706.5136105686,
+      "GAS": 3714.4734230755157,
+      "hidrogeno": 0.0,
+      "TOTAL": 76392.10534803469
+    },
+    {
+      "mes": "2027-09",
+      "gasolina": 14228.879872252051,
+      "diesel": 410.5935641740598,
+      "BEV": 11946.417124295707,
+      "PHEV_EREV": 12336.669274841763,
+      "HEV": 45220.73074366301,
+      "GAS": 4163.286324677078,
+      "hidrogeno": 0.1614846556469045,
+      "TOTAL": 88306.73838855932
+    },
+    {
+      "mes": "2027-10",
+      "gasolina": 16031.970366940855,
+      "diesel": 1124.4864602470816,
+      "BEV": 12618.929912300104,
+      "PHEV_EREV": 12955.58438165096,
+      "HEV": 48267.285540156525,
+      "GAS": 4559.474506887453,
+      "hidrogeno": 0.1631763630454006,
+      "TOTAL": 95557.89434454602
+    },
+    {
+      "mes": "2027-11",
+      "gasolina": 17000.102188744288,
+      "diesel": 1613.872186931566,
+      "BEV": 12787.96572243006,
+      "PHEV_EREV": 13345.15937623534,
+      "HEV": 49134.21908089235,
+      "GAS": 4701.532033273249,
+      "hidrogeno": 0.015102243797323334,
+      "TOTAL": 98582.86569075065
+    },
+    {
+      "mes": "2027-12",
+      "gasolina": 20446.07640273006,
+      "diesel": 1193.3227798832768,
+      "BEV": 12348.310362856122,
+      "PHEV_EREV": 13199.052093441987,
+      "HEV": 52857.146675568976,
+      "GAS": 4867.67352597974,
+      "hidrogeno": 0.0,
+      "TOTAL": 104911.58184046016
+    }
+  ],
+  "prevision_2027_anual": {
+    "gasolina": 245605.8311289085,
+    "diesel": 25573.12254760975,
+    "BEV": 137831.28496527375,
+    "PHEV_EREV": 150972.8176507779,
+    "HEV": 578506.650313804,
+    "GAS": 51702.79797637566,
+    "hidrogeno": 1.9702780085071785,
+    "TOTAL": 1190194.474860758
+  },
+  "unidad": "turismos",
+  "origen": "2026-10",
+  "intervalos": "Todavia no dispongo de intervalos evaluados.",
+  "trazabilidad": {
+    "seleccion_sha256": "d7c16bd47e7976970a3575d2957f0099bea3714e519c660886998a859965cbae",
+    "reserva": {
+      "origen": "2025-10",
+      "objetivos_disponibles": [
+        "2026-01",
+        "2026-10"
+      ],
+      "uso": "Reservo estos meses para una evaluación final parcial; no calculo sus errores en la primera comparación de desarrollo."
+    },
+    "origen_prevision": "2026-10",
+    "criterio": "He evaluado la selección sin sustituir modelos tras observar la reserva.",
+    "limitaciones": [
+      "Mi reserva cubre diez meses y horizontes 3–12, no los horizontes 13–14.",
+      "No dispongo todavía de intervalos de predicción evaluados.",
+      "Mi estimación describe matriculaciones, no ventas de seguros."
+    ]
+  }
+}

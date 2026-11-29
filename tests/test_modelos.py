@@ -39,5 +39,24 @@ class ModelTests(unittest.TestCase):
             self.assertAlmostEqual(prediction, reconstructed)
             self.assertGreaterEqual(prediction, 0)
 
+    def test_ets_no_ve_valores_posteriores_al_origen(self):
+        ets = next(c for c in self.config['candidatos'] if c['nombre'] == 'ets_add_amortiguado')
+        targets = ['2024-01', '2024-12']
+        expected, info = models.predict_model(self.history, '2023-10', targets, ets)
+        changed = {m: (v if m <= '2023-10' else 9999999) for m, v in self.history.items()}
+        actual, _ = models.predict_model(changed, '2023-10', targets, ets)
+        self.assertEqual(expected, actual)
+        self.assertEqual(info['n_entrenamiento'], 34)
+
+    def test_no_evalúo_una_seleccion_con_snapshot_modificado(self):
+        from evaluar_seleccion import verify_lock
+        snapshot = json.loads((ROOT / 'docs/snapshot_anfac.json').read_text())
+        protocol = json.loads((ROOT / 'docs/protocolo_evaluacion.json').read_text())
+        lock = json.loads((ROOT / 'docs/seleccion_modelos_v1.json').read_text())
+        verify_lock(lock, snapshot, protocol, self.config)
+        snapshot['meses'][0]['atomic']['BEV'] += 1
+        with self.assertRaises(ValueError):
+            verify_lock(lock, snapshot, protocol, self.config)
+
 if __name__ == '__main__':
     unittest.main()

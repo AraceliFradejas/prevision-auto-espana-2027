@@ -2,7 +2,6 @@
 import argparse
 import hashlib
 import json
-import platform
 import warnings
 from pathlib import Path
 
@@ -90,7 +89,7 @@ def predict_model(history, origin, targets, candidate):
                 raise ValueError('Mi descomposición ETS no reconstruye la predicción')
             parts.append({'mes': target, 'nivel': level, 'tendencia_amortiguada': trend_part,
                           'estacionalidad': season_part,
-                          'correccion_no_negatividad': float(prediction - unbounded),
+                          'correccion_no_negatividad': float(max(0.0, -unbounded)),
                           'prediccion': float(prediction)})
         explanation = {'modelo': name, 'n_entrenamiento': len(y), 'escala': scale,
             'convergencia': True, 'avisos': [str(w.message) for w in caught],

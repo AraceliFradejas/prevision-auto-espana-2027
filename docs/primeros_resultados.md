@@ -2,6 +2,8 @@
 
 **Araceli Fradejas Muñoz · 29 de noviembre de 2026**
 
+Conservo aquí el estado de mi primera fase, anterior a seleccionar y evaluar modelos. Documento la fase posterior en [mi comparación de modelos](comparacion_modelos.md).
+
 ## Qué he comprobado
 
 He construido un histórico mensual de enero de 2021 a octubre de 2026: 70 meses y siete categorías armonizadas, equivalentes a 490 registros mes–propulsión. No interpreto esos 490 registros como 490 observaciones temporales independientes.
