@@ -1,0 +1,61 @@
+{
+  "meses": 70,
+  "categorias": 7,
+  "filas": 490,
+  "inicio": "2021-01",
+  "fin": "2026-10",
+  "meses_ausentes": 0,
+  "duplicados_mes_categoria": 0,
+  "sumas_mensuales_correctas": 70,
+  "pdf_contrastados_en_esta_ejecucion": 70,
+  "comparacion_anual": [
+    {
+      "ano": 2021,
+      "suma_documentos_mensuales": 859496,
+      "acumulado_publicado_diciembre": 859477,
+      "diferencia": 19
+    },
+    {
+      "ano": 2022,
+      "suma_documentos_mensuales": 813379,
+      "acumulado_publicado_diciembre": 813396,
+      "diferencia": -17
+    },
+    {
+      "ano": 2023,
+      "suma_documentos_mensuales": 949474,
+      "acumulado_publicado_diciembre": 949359,
+      "diferencia": 115
+    },
+    {
+      "ano": 2024,
+      "suma_documentos_mensuales": 1016990,
+      "acumulado_publicado_diciembre": 1016885,
+      "diferencia": 105
+    },
+    {
+      "ano": 2025,
+      "suma_documentos_mensuales": 1148581,
+      "acumulado_publicado_diciembre": 1148650,
+      "diferencia": -69
+    }
+  ],
+  "criterio": "Conservo las diferencias entre versiones mensuales y acumuladas; no reparto residuos para forzar la igualdad.",
+  "reserva_2026_evaluada": false,
+  "limitacion": "Mi auditoría programática no sustituye la revisión visual completa ni demuestra que cada PDF sea la primera publicación histórica.",
+  "fecha_ejecucion": "2026-11-29",
+  "revision_visual_esta_fase": [
+    {
+      "mes": "2021-02",
+      "resultado": "He contrastado visualmente la tabla nacional, el periodo y las cifras mensuales con el snapshot."
+    },
+    {
+      "mes": "2024-10",
+      "resultado": "He contrastado visualmente la tabla nacional, el periodo y las cifras mensuales con el snapshot."
+    },
+    {
+      "mes": "2026-10",
+      "resultado": "He contrastado visualmente la tabla nacional, el periodo y las cifras mensuales con el snapshot."
+    }
+  ]
+}

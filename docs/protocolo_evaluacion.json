@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "fecha": "2026-11-29",
+  "autora": "Araceli Fradejas Muñoz",
+  "objetivo": "Estimo matriculaciones mensuales de turismos nuevos en España durante 2027 por propulsión.",
+  "corte_inicial": "2026-10",
+  "horizontes_objetivo": [3, 14],
+  "desarrollo": [
+    {"origen": "2023-10", "objetivos": ["2024-01", "2024-12"]},
+    {"origen": "2024-10", "objetivos": ["2025-01", "2025-12"]}
+  ],
+  "reserva": {
+    "origen": "2025-10",
+    "objetivos_disponibles": ["2026-01", "2026-10"],
+    "uso": "Reservo estos meses para una evaluación final parcial; no calculo sus errores en la primera comparación de desarrollo."
+  },
+  "referencias": ["ingenuo_ultimo_valor", "ingenuo_estacional_12"],
+  "metricas": ["MAE", "RMSE", "WAPE", "sesgo_medio"],
+  "criterio_comparacion": "Comparo errores por categoría y en el total de mercado. No elijo un modelo solo por el error agregado, ni interpreto las categorías como muestras temporales independientes.",
+  "wape_cero": "Si la suma observada es cero, declaro WAPE no definido, no lo sustituyo por cero.",
+  "fuga_informacion": "Construyo cada predicción solo con datos hasta su origen. Para horizontes mayores de 12, reutilizo la última estación disponible; no accedo al dato real posterior al corte.",
+  "limitacion_versiones": "Evalúo retrospectivamente con documentos descargados en noviembre de 2026; sin un archivo de primeras publicaciones no puedo demostrar una simulación histórica en tiempo real.",
+  "seleccion_modelos": "Fijaré las familias y los hiperparámetros en desarrollo antes de evaluar la reserva. Todavía no he seleccionado un modelo final.",
+  "incertidumbre": "No asigno intervalos de confianza arbitrarios a la referencia; diseñaré y evaluaré intervalos por horizonte en una fase posterior.",
+  "aplicacion_seguro": "Trataré la contratación aseguradora por entidad como escenarios, salvo que localice datos públicos observados suficientes."
+}

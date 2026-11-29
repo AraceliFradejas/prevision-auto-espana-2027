@@ -1,0 +1,10 @@
+[project]
+name = "prevision-auto-espana-2027"
+version = "0.1.0"
+description = "Mi TFM de previsión de matriculaciones por propulsión con fuentes públicas"
+requires-python = ">=3.9"
+authors = [{name = "Araceli Fradejas Muñoz"}]
+dependencies = []
+
+[project.optional-dependencies]
+graficos = ["matplotlib==3.11.2"]

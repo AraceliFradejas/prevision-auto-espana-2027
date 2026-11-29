@@ -33,7 +33,41 @@ Si empleo cuotas por primas en escenarios aseguradores, las identificaré como s
 
 ## Estado
 
-Me encuentro en la fase inicial, con investigación preliminar y una propuesta metodológica. Todavía no he entrenado modelos ni validado predicciones. Incorporaré las instrucciones de ejecución con la primera implementación comprobada.
+He implementado mi primera auditoría reproducible y dos referencias: repetir el último valor observado y repetir la última estación de 12 meses disponible. He contrastado programáticamente las 70 tablas mensuales con sus PDF y he calculado errores de desarrollo para 2024 y 2025. Todavía no he seleccionado un modelo final ni he evaluado mi reserva de 2026.
+
+En el total del mercado reduzco el MAE de 15.619 a 10.720 turismos al utilizar la referencia estacional, pero empeoro frente al último valor en cinco de las siete categorías por propulsión. Por eso no doy por suficiente la estacionalidad y continuaré comparando modelos. Explico las cifras y limitaciones en [mis primeros resultados](docs/primeros_resultados.md).
+
+![Analizo el histórico y comparo la referencia estacional en desarrollo](docs/figures/historico_y_referencia.png)
+
+## Cómo reproduzco esta primera versión
+
+Para la auditoría del snapshot y el cálculo de referencias utilizo Python 3.9 o posterior y su biblioteca estándar, sin credenciales ni servicios externos. Desde la raíz del repositorio ejecuto:
+
+```bash
+python3 src/prevision_auto.py
+python3 -m unittest discover -s tests -v
+```
+
+Genero la tabla mensual en `data/processed/` y la auditoría, las métricas, el backtest y la previsión de referencia en `results/baseline_v1/`. Incluyo en el repositorio el [snapshot de cifras y referencias públicas](docs/snapshot_anfac.json) necesario para reproducirlos. No redistribuyo los PDF completos.
+
+Si dispongo de los PDF originales descargados desde sus URL y de Poppler (`pdftotext`), contrasto también su hash, los encabezados y las cifras extraídas. Sustituyo la ruta del ejemplo por mi carpeta de documentos:
+
+```bash
+python3 src/prevision_auto.py --pdf-root /ruta/a/mis/pdf
+```
+
+Identifico cada PDF mediante el nombre `YYYY-MM.pdf`. Si un documento cambia de hash, detengo la auditoría para revisar la nueva versión; no sustituyo cifras silenciosamente.
+
+Para regenerar el gráfico utilizo Python 3.12 y Matplotlib 3.11.2, en un entorno virtual:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'matplotlib==3.11.2'
+python src/graficar_referencia.py
+```
+
+He comprobado el cálculo principal y las pruebas con Python 3.9.6, y el gráfico con Python 3.12.14. Documento el [protocolo temporal](docs/protocolo_evaluacion.json) antes de comparar modelos más complejos.
 
 ## Autoría y procedencia
 
