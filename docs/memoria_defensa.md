@@ -14,6 +14,14 @@ He generado estimaciones de 2027, explicaciones numéricas de sus componentes, b
 
 En esta memoria explico los cálculos con ejemplos reales de mi ejecución y relaciono cada decisión con conceptos del máster. Conservo las cifras completas en archivos JSON y CSV, por lo que puedo reconstruir cada resultado sin depender de una diapositiva o de una explicación verbal.
 
+## Por qué este proyecto forma parte de mi trayectoria
+
+Mi elección del seguro de Autos parte de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos. He trabajado en negocio, transformación digital y experiencia de cliente, definiendo requisitos y colaborando con tecnología. Mis publicaciones documentan formación RAG y divulgación de IA. Conecto estas experiencias con mi TFM y sus fuentes públicas en docs/mi_trayectoria_y_defensa.md.
+
+Mi punto de partida comercial me lleva a preguntar qué representa una cifra para quien tiene que atender una oportunidad de contratación. Mi perspectiva de liderazgo de proyectos me lleva a preguntar qué decisión permite tomar, qué supuestos contiene y cómo comprobaría su resultado. Por eso doy tanta importancia a distinguir matriculaciones, oportunidades y pólizas: cada magnitud responde a una pregunta distinta.
+
+Planteo este trabajo como un proyecto académico personal. Utilizo mi experiencia para formular preguntas y valorar la utilidad de las respuestas; todos los datos y documentos que incorporo proceden de fuentes públicas. No atribuyo a Línea Directa la promoción, aprobación ni validación del proyecto.
+
 ## Qué problema de negocio intento resolver
 
 Quiero anticipar el volumen y la composición de la demanda asociada a vehículos nuevos para orientar la planificación comercial del seguro de Autos. Me interesa distinguir el tamaño total del mercado de su distribución por propulsión: una estimación correcta del total puede ocultar errores relevantes entre eléctricos, híbridos y vehículos de combustión.
@@ -21,6 +29,8 @@ Quiero anticipar el volumen y la composición de la demanda asociada a vehículo
 Mi variable objetivo es un recuento mensual de matriculaciones. El problema pertenece a series temporales y también admite una formulación de regresión, porque predigo una cantidad numérica a partir del tiempo y del calendario. No lo trato como clasificación: no intento decidir si una persona contratará o no un seguro.
 
 El impacto que puedo medir es la calidad de la planificación en unidades de vehículos. Puedo calcular cuántas unidades de error absoluto reduzco o aumento y cómo se modifica un escenario al cambiar su alcance. No puedo demostrar ingresos incrementales, beneficio, retorno de una campaña o ahorro real sin datos adicionales sobre precios, costes, conversiones y decisiones ejecutadas.
+
+Desde mi experiencia, utilizaría el resultado para plantear preguntas sobre el calendario de actividad comercial y la composición del mercado por propulsión. Antes de convertirlo en una decisión de capacidad o de campaña, necesitaría validar la relación entre ese mercado y la demanda efectivamente atendida. El TFM permite fundamentar esa conversación con datos públicos, sin atribuirle un impacto económico que no he medido.
 
 Por eso diferencio tres niveles. Primero observo matriculaciones históricas. Después estimo matriculaciones futuras. Finalmente exploro oportunidades aseguradoras bajo supuestos explícitos. No convierto automáticamente el tercer nivel en una previsión validada de pólizas.
 
@@ -220,6 +230,8 @@ La suma de las cuotas redondeadas es 65,5 %, aunque la tabla muestra un total de
 
 Defino alcances ilustrativos del 50 %, 75 % y 100 % sobre el volumen estimado. Son hipótesis sobre mi perímetro de oportunidad, no tasas observadas de conversión ni probabilidades de los escenarios. Multiplico matriculaciones, alcance y peso histórico. Por ejemplo, con 1.190.194,474861 turismos, alcance 0,75 y peso de MAPFRE 0,187, obtengo 166.924,775099 unidades de oportunidad ponderada. Redondeo a 166.925 al presentar.
 
+Incluyo Línea Directa como referencia adicional por mi vinculación profesional y por su interés para contextualizar el ejercicio. Mantengo los mismos criterios de trazabilidad y prudencia que aplico al resto de entidades: mi experiencia no sustituye la evidencia documental.
+
 Para Línea Directa utilizo por separado una referencia corporativa de 2024 de aproximadamente el 8 % de nuevas matriculaciones del segmento eléctrico e híbrido enchufable. La aplico como hipótesis a la suma BEV más PHEV–EREV. Declaro que el texto corporativo también menciona coches y motos y no demuestra equivalencia exacta con mis categorías de turismos.
 
 Con mi selección sumo aproximadamente 288.804,10 turismos de esas dos categorías. Con alcance 0,75 y referencia 0,08, obtengo 17.328,25 oportunidades hipotéticas. No las llamo ventas futuras validadas de Línea Directa. Tampoco las sumo al reparto anterior, porque ese mercado ya está incluido entre los grupos y el resto.
@@ -326,6 +338,10 @@ Porque su referencia se limita al segmento electrificado y su universo no está 
 ### Qué haría si aparecen datos nuevos que contradicen mi modelo
 
 Primero comprobaría calidad y definiciones. Después mediría el error por categoría y horizonte frente a la referencia. Si cambiara el modelo usando esos datos, registraría una versión nueva y buscaría otro periodo para su evaluación independiente.
+
+### Qué aporta mi trayectoria profesional al proyecto
+
+Aporto más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos. Esa evolución orienta mis preguntas: qué oportunidad comercial representa el mercado, cómo cambia su composición y qué evidencia necesito antes de convertir una previsión en una decisión. La calidad de mis modelos la demuestro con datos y evaluación temporal; mi trayectoria me ayuda a interpretar su utilidad y sus límites.
 
 ### Cómo demuestro mi autoría y mi comprensión
 

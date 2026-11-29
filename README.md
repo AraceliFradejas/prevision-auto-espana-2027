@@ -5,6 +5,14 @@ Trabajo Fin de Máster — Máster de Data Science con IA, BIG school.
 
 En este proyecto desarrollo una previsión mensual por tecnología de propulsión y analizo oportunidades para el seguro de autos, utilizando exclusivamente fuentes públicas.
 
+## Por qué he elegido este proyecto
+
+Mi trayectoria de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, motiva mi elección del seguro de Autos. Quiero conectar esa experiencia con lo aprendido en Data Science e IA para fundamentar decisiones de planificación con datos reproducibles.
+
+Desde mi perspectiva comercial me interesa anticipar cuándo y cómo cambia la oportunidad de mercado; desde la gestión de proyectos me interesa conocer los supuestos, los errores y las condiciones para utilizar una previsión. Por eso separo las matriculaciones estimadas de las oportunidades hipotéticas y de las ventas de pólizas.
+
+Desarrollo este TFM a título personal y exclusivamente con fuentes públicas. No atribuyo a Línea Directa la aprobación ni la validación del trabajo. Explico [cómo conecto mi trayectoria con los dos proyectos](docs/mi_trayectoria_y_defensa.md).
+
 ## Cómo explico mi trabajo para la defensa
 
 He preparado una [memoria detallada en primera persona](docs/memoria_defensa.md) y su [versión editable en Word](docs/Memoria_defensa_Araceli_Proyecto1.docx). Explico la preparación de datos, los modelos, los cortes temporales y cada métrica con cálculos reproducibles, una relación con los conceptos del máster y preguntas de defensa. Conservo los números del ejemplo en [mi archivo de cálculos](docs/ejemplos_defensa.json).
