@@ -1,0 +1,19 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha_revision": "2026-11-29",
+  "objetivo": "Estimo matriculaciones mensuales de turismos nuevos en España durante 2027 por tecnología de propulsión.",
+  "datos": "Utilizo 70 meses de ANFAC, enero de 2021 a octubre de 2026, y armonizo once categorías originales en siete series.",
+  "snapshot": "docs/snapshot_anfac.json",
+  "protocolo": "docs/protocolo_evaluacion.json",
+  "validacion": "He seleccionado en desarrollo de 2024 y 2025, congelado mis decisiones y evaluado enero–octubre de 2026 con origen en octubre de 2025.",
+  "horizontes": "Desde octubre de 2026 genero catorce pasos; enero–diciembre de 2027 corresponde a horizontes 3–14.",
+  "auditoria": "He contrastado programáticamente las 70 tablas con sus PDF y revisado visualmente una muestra, no todas las páginas.",
+  "resultado": "No supero la referencia estacional en WAPE del total; distingo ese resultado de la reducción del error del desglose por propulsión.",
+  "aplicacion_negocio": "Construyo escenarios hipotéticos con pesos históricos públicos de 2024, no ventas validadas de pólizas.",
+  "pendiente": [
+    "Revisaré personalmente mi argumentación y practicaré el notebook.",
+    "Prepararé presentación y vídeo y confirmaré el formato final de entrega.",
+    "Comprobaré la ejecución en Colab y revisaré las versiones si actualizo el corte.",
+    "Mantengo el ranking primario ICEA 2025 como mejora pendiente de contraste."
+  ]
+}
