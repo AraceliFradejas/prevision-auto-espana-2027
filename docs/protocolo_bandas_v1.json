@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-11-29",
+  "metodo": "Construyo bandas empíricas simétricas con errores absolutos de desarrollo de los modelos ya congelados.",
+  "nivel_referencia": 0.90,
+  "calibracion": "Utilizo exclusivamente los errores de enero-diciembre de 2024 y 2025, con origen en octubre del año anterior. Agrupo los horizontes 3-14 y dispongo de 24 errores por serie.",
+  "cuantil": "Ordeno los errores absolutos y tomo el elemento ceil((n+1)*nivel), con índice basado en 1. Si supera n, declaro que no dispongo de una banda finita con este criterio.",
+  "no_negatividad": "Limito el extremo inferior a cero porque predigo recuentos no negativos.",
+  "total": "Calculo la banda del total con sus propios errores agregados; no sumo bandas marginales de categorías para presentarlas como una banda conjunta.",
+  "diagnostico": "Describo cobertura y anchura en enero-octubre de 2026, sin ajustar el cuantil tras observarlas.",
+  "advertencia_temporal": "Ya he observado los errores puntuales de 2026 antes de diseñar este diagnóstico de bandas: no presento su cobertura como una nueva validación independiente.",
+  "advertencia_seleccion": "He utilizado desarrollo para seleccionar modelos y calcular las bandas, por lo que puedo infravalorar incertidumbre. La dependencia temporal y los cambios de distribución impiden prometer cobertura del 90%.",
+  "alcance": "Presento bandas empíricas orientativas por mes, no intervalos de confianza de parámetros ni intervalos anuales o simultáneos. No incorporo estas bandas a escenarios comerciales como probabilidades garantizadas.",
+  "limitacion_horizonte": "No dispongo de una validación reciente de los horizontes 13 y 14. Solo tengo dos errores de desarrollo por horizonte; no publico una calibración fiable separada para cada uno."
+}

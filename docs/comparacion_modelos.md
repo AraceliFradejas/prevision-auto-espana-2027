@@ -73,4 +73,4 @@ Conservo el detalle numérico reproducible en `results/seleccion_v1/explicacione
 
 ## Qué me queda por resolver
 
-Todavía debo estudiar incertidumbre, sensibilidad y estabilidad temporal; desarrollar escenarios aseguradores con supuestos explícitos; y completar el diseño conceptual de seguimiento y reentrenamiento. No retocaré los candidatos para volver a presentar la misma reserva como una prueba independiente. Si desarrollo una versión posterior utilizando lo aprendido en 2026, declararé ese uso y necesitaré nuevos datos para una evaluación independiente.
+He continuado esta fase con [bandas empíricas, escenarios de sensibilidad y sus limitaciones](incertidumbre_y_escenarios.md), y he documentado [mi diseño conceptual de seguimiento y reentrenamiento](operacion_conceptual.md). No he demostrado una cobertura probabilística futura ni validado ventas por aseguradora. No retocaré los candidatos para volver a presentar la misma reserva como una prueba independiente. Si desarrollo una versión posterior utilizando lo aprendido en 2026, declararé ese uso y necesitaré nuevos datos para una evaluación independiente.

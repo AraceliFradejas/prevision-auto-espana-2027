@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-11-29",
+  "estado": "Construyo escenarios ilustrativos; no predigo ventas observadas de aseguradoras.",
+  "fracciones_alcance": [0.5, 0.75, 1.0],
+  "interpretacion_alcance": "Exploro qué parte de las matriculaciones incluyo en mi perímetro de oportunidad. No identifico estas fracciones como tasas de conversión medidas ni probabilidades de los escenarios.",
+  "grupos_primas_2024": {
+    "fuente": "https://www.gco.com/doc/esp/gco/anexos-10-a-19-del-folleto--/29102025_anexos_10_a_19_folleto.pdf",
+    "fecha_consulta": "2026-11-29",
+    "pagina_pdf": 42,
+    "pagina_impresa": 31,
+    "sha256": "5ba9f1655e194e39f0d01f1fac9cdd8071e203af375eb0dd4306723a7cc5c0d5",
+    "procedencia": "Contrasto la tabla publicada por GCO en su folleto; atribuye los datos a ICEA, boletín 208, cierre de 2024.",
+    "pesos": {"MAPFRE": 0.187, "Grupo Mutua Madrileña": 0.178, "Allianz": 0.124, "Generali": 0.089, "Grupo AXA": 0.077},
+    "total_publicado": 0.654,
+    "nota_redondeo": "La suma de las cinco cuotas redondeadas es 65,5%, mientras el total publicado es 65,4%. Conservo ambos; calculo el resto con los pesos utilizados, sin normalizar los cinco al 100%.",
+    "supuesto_transferencia": "Aplico estas cuotas históricas por primas como pesos hipotéticos uniformes a todos los meses y propulsiones. No son cuotas de nuevas pólizas, ni cuotas de turismos nuevos, ni pesos observados de 2027.",
+    "ranking_2025": "No he cerrado la tabla primaria completa de grupos de 2025. No presento esta referencia histórica de 2024 como el ranking vigente."
+  },
+  "linea_directa_segmento_2024": {
+    "fuente": "https://www.lineadirectaaseguradora.com/documents/1712153/1887619/Informe%2BAnual%2BIntegrado%2B2024%2BES.pdf/b3af9f08-54ae-28a2-4787-80f60ac16a79?t=1741193032077",
+    "fecha_consulta": "2026-11-29",
+    "pagina_pdf": 140,
+    "sha256": "ffd116ad858e203c68aab710c027724dbf9601e5d9f09e725c7f1a9071c204a5",
+    "referencia_nuevas_matriculaciones_segmento": 0.08,
+    "procedencia": "He localizado en el informe de 2024 una referencia corporativa de aproximadamente 8% de nuevas matriculaciones del segmento eléctrico e híbrido enchufable. No dispongo de verificación independiente del denominador.",
+    "categorias_aplicadas": ["BEV", "PHEV_EREV"],
+    "supuesto": "Mantengo el 8% como hipótesis y lo aplico a mis categorías armonizadas de turismos. El texto corporativo también menciona coches y motos y no acredita equivalencia exacta con mi universo o tratamiento de EREV.",
+    "no_agregar": "Presento este ejercicio de Línea Directa por separado: se solapa con el mercado ya repartido entre los cinco grupos y el resto. No lo sumo a esa tabla."
+  },
+  "limitaciones": [
+    "No he localizado una serie pública mensual de nuevas pólizas para entrenar o validar predicciones por compañía.",
+    "No incluyo renovaciones, cambios de aseguradora, vehículos usados ni el resto de la cartera de Autos.",
+    "No convierto oportunidades en primas, ingresos o beneficio sin supuestos adicionales justificados.",
+    "Comparo dos bases de matriculaciones y varias hipótesis de alcance; no interpreto su diferencia como un intervalo de confianza."
+  ]
+}

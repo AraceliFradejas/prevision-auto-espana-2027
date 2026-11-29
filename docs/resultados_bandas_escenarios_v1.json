@@ -1,0 +1,437 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-11-29",
+  "bandas": {
+    "protocolo": {
+      "version": "1.0.0",
+      "autora": "Araceli Fradejas Muñoz",
+      "fecha": "2026-11-29",
+      "metodo": "Construyo bandas empíricas simétricas con errores absolutos de desarrollo de los modelos ya congelados.",
+      "nivel_referencia": 0.9,
+      "calibracion": "Utilizo exclusivamente los errores de enero-diciembre de 2024 y 2025, con origen en octubre del año anterior. Agrupo los horizontes 3-14 y dispongo de 24 errores por serie.",
+      "cuantil": "Ordeno los errores absolutos y tomo el elemento ceil((n+1)*nivel), con índice basado en 1. Si supera n, declaro que no dispongo de una banda finita con este criterio.",
+      "no_negatividad": "Limito el extremo inferior a cero porque predigo recuentos no negativos.",
+      "total": "Calculo la banda del total con sus propios errores agregados; no sumo bandas marginales de categorías para presentarlas como una banda conjunta.",
+      "diagnostico": "Describo cobertura y anchura en enero-octubre de 2026, sin ajustar el cuantil tras observarlas.",
+      "advertencia_temporal": "Ya he observado los errores puntuales de 2026 antes de diseñar este diagnóstico de bandas: no presento su cobertura como una nueva validación independiente.",
+      "advertencia_seleccion": "He utilizado desarrollo para seleccionar modelos y calcular las bandas, por lo que puedo infravalorar incertidumbre. La dependencia temporal y los cambios de distribución impiden prometer cobertura del 90%.",
+      "alcance": "Presento bandas empíricas orientativas por mes, no intervalos de confianza de parámetros ni intervalos anuales o simultáneos. No incorporo estas bandas a escenarios comerciales como probabilidades garantizadas.",
+      "limitacion_horizonte": "No dispongo de una validación reciente de los horizontes 13 y 14. Solo tengo dos errores de desarrollo por horizonte; no publico una calibración fiable separada para cada uno."
+    },
+    "radios_desarrollo": {
+      "gasolina": {
+        "n": 24,
+        "radio": 7451.06699437667,
+        "nivel_referencia": 0.9
+      },
+      "diesel": {
+        "n": 24,
+        "radio": 3537.8223997548193,
+        "nivel_referencia": 0.9
+      },
+      "BEV": {
+        "n": 24,
+        "radio": 5146.493496240122,
+        "nivel_referencia": 0.9
+      },
+      "PHEV_EREV": {
+        "n": 24,
+        "radio": 7093.707349057407,
+        "nivel_referencia": 0.9
+      },
+      "HEV": {
+        "n": 24,
+        "radio": 12527.404020849397,
+        "nivel_referencia": 0.9
+      },
+      "GAS": {
+        "n": 24,
+        "radio": 3433.957980685532,
+        "nivel_referencia": 0.9
+      },
+      "hidrogeno": {
+        "n": 24,
+        "radio": 1.2012619317365683,
+        "nivel_referencia": 0.9
+      },
+      "TOTAL": {
+        "n": 24,
+        "radio": 18257.15734646187,
+        "nivel_referencia": 0.9
+      }
+    },
+    "diagnostico_2026": [
+      {
+        "propulsion": "gasolina",
+        "n": 10,
+        "meses_cubiertos": 9,
+        "cobertura_observada": 0.9,
+        "anchura_media": 14902.13398875334
+      },
+      {
+        "propulsion": "diesel",
+        "n": 10,
+        "meses_cubiertos": 10,
+        "cobertura_observada": 1.0,
+        "anchura_media": 6870.6598809724355
+      },
+      {
+        "propulsion": "BEV",
+        "n": 10,
+        "meses_cubiertos": 7,
+        "cobertura_observada": 0.7,
+        "anchura_media": 10292.986992480246
+      },
+      {
+        "propulsion": "PHEV_EREV",
+        "n": 10,
+        "meses_cubiertos": 10,
+        "cobertura_observada": 1.0,
+        "anchura_media": 14187.414698114817
+      },
+      {
+        "propulsion": "HEV",
+        "n": 10,
+        "meses_cubiertos": 9,
+        "cobertura_observada": 0.9,
+        "anchura_media": 25054.808041698794
+      },
+      {
+        "propulsion": "GAS",
+        "n": 10,
+        "meses_cubiertos": 10,
+        "cobertura_observada": 1.0,
+        "anchura_media": 6867.9159613710635
+      },
+      {
+        "propulsion": "hidrogeno",
+        "n": 10,
+        "meses_cubiertos": 9,
+        "cobertura_observada": 0.9,
+        "anchura_media": 1.479397961796023
+      },
+      {
+        "propulsion": "TOTAL",
+        "n": 10,
+        "meses_cubiertos": 9,
+        "cobertura_observada": 0.9,
+        "anchura_media": 36514.31469292374
+      }
+    ],
+    "sha256_entradas": {
+      "docs/protocolo_bandas_v1.json": "ee6834d973c3386045797729d1444181989a4e4745c4a4df9e8ce277c8d5f822",
+      "docs/seleccion_modelos_v1.json": "ca837a412d3b27f19910377e48f356986d26bb77a665093f609859f919a00a39",
+      "results/modelos_v1/backtest_desarrollo.csv": "a16534de982e5bd03da5330d0c55b3a6916a538975e7f8878a73570b93aec384",
+      "results/seleccion_v1/backtest_reserva_2026.csv": "db40b1bf124d30d3b909bd7a9f5bd70c123162abdf8cfb210e821cc15b6f1016",
+      "results/seleccion_v1/prevision_2027.csv": "b23bd1ecb0db3c8363d7885b19d128ca75f74ddf7a38c6024432fc6fa85fb00b"
+    }
+  },
+  "escenarios": {
+    "hipotesis": {
+      "version": "1.0.0",
+      "autora": "Araceli Fradejas Muñoz",
+      "fecha": "2026-11-29",
+      "estado": "Construyo escenarios ilustrativos; no predigo ventas observadas de aseguradoras.",
+      "fracciones_alcance": [
+        0.5,
+        0.75,
+        1.0
+      ],
+      "interpretacion_alcance": "Exploro qué parte de las matriculaciones incluyo en mi perímetro de oportunidad. No identifico estas fracciones como tasas de conversión medidas ni probabilidades de los escenarios.",
+      "grupos_primas_2024": {
+        "fuente": "https://www.gco.com/doc/esp/gco/anexos-10-a-19-del-folleto--/29102025_anexos_10_a_19_folleto.pdf",
+        "fecha_consulta": "2026-11-29",
+        "pagina_pdf": 42,
+        "pagina_impresa": 31,
+        "sha256": "5ba9f1655e194e39f0d01f1fac9cdd8071e203af375eb0dd4306723a7cc5c0d5",
+        "procedencia": "Contrasto la tabla publicada por GCO en su folleto; atribuye los datos a ICEA, boletín 208, cierre de 2024.",
+        "pesos": {
+          "MAPFRE": 0.187,
+          "Grupo Mutua Madrileña": 0.178,
+          "Allianz": 0.124,
+          "Generali": 0.089,
+          "Grupo AXA": 0.077
+        },
+        "total_publicado": 0.654,
+        "nota_redondeo": "La suma de las cinco cuotas redondeadas es 65,5%, mientras el total publicado es 65,4%. Conservo ambos; calculo el resto con los pesos utilizados, sin normalizar los cinco al 100%.",
+        "supuesto_transferencia": "Aplico estas cuotas históricas por primas como pesos hipotéticos uniformes a todos los meses y propulsiones. No son cuotas de nuevas pólizas, ni cuotas de turismos nuevos, ni pesos observados de 2027.",
+        "ranking_2025": "No he cerrado la tabla primaria completa de grupos de 2025. No presento esta referencia histórica de 2024 como el ranking vigente."
+      },
+      "linea_directa_segmento_2024": {
+        "fuente": "https://www.lineadirectaaseguradora.com/documents/1712153/1887619/Informe%2BAnual%2BIntegrado%2B2024%2BES.pdf/b3af9f08-54ae-28a2-4787-80f60ac16a79?t=1741193032077",
+        "fecha_consulta": "2026-11-29",
+        "pagina_pdf": 140,
+        "sha256": "ffd116ad858e203c68aab710c027724dbf9601e5d9f09e725c7f1a9071c204a5",
+        "referencia_nuevas_matriculaciones_segmento": 0.08,
+        "procedencia": "He localizado en el informe de 2024 una referencia corporativa de aproximadamente 8% de nuevas matriculaciones del segmento eléctrico e híbrido enchufable. No dispongo de verificación independiente del denominador.",
+        "categorias_aplicadas": [
+          "BEV",
+          "PHEV_EREV"
+        ],
+        "supuesto": "Mantengo el 8% como hipótesis y lo aplico a mis categorías armonizadas de turismos. El texto corporativo también menciona coches y motos y no acredita equivalencia exacta con mi universo o tratamiento de EREV.",
+        "no_agregar": "Presento este ejercicio de Línea Directa por separado: se solapa con el mercado ya repartido entre los cinco grupos y el resto. No lo sumo a esa tabla."
+      },
+      "limitaciones": [
+        "No he localizado una serie pública mensual de nuevas pólizas para entrenar o validar predicciones por compañía.",
+        "No incluyo renovaciones, cambios de aseguradora, vehículos usados ni el resto de la cartera de Autos.",
+        "No convierto oportunidades en primas, ingresos o beneficio sin supuestos adicionales justificados.",
+        "Comparo dos bases de matriculaciones y varias hipótesis de alcance; no interpreto su diferencia como un intervalo de confianza."
+      ]
+    },
+    "grupos_anual": [
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.5,
+        "grupo": "MAPFRE",
+        "oportunidades_hipoteticas": 111283.18339948085
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.5,
+        "grupo": "Grupo Mutua Madrileña",
+        "oportunidades_hipoteticas": 105927.30826260746
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.5,
+        "grupo": "Allianz",
+        "oportunidades_hipoteticas": 73792.05744136695
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.5,
+        "grupo": "Generali",
+        "oportunidades_hipoteticas": 52963.65413130373
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.5,
+        "grupo": "Grupo AXA",
+        "oportunidades_hipoteticas": 45822.48728213918
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.5,
+        "grupo": "Resto del mercado",
+        "oportunidades_hipoteticas": 205308.54691348074
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.75,
+        "grupo": "MAPFRE",
+        "oportunidades_hipoteticas": 166924.77509922136
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.75,
+        "grupo": "Grupo Mutua Madrileña",
+        "oportunidades_hipoteticas": 158890.96239391118
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.75,
+        "grupo": "Allianz",
+        "oportunidades_hipoteticas": 110688.08616205049
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.75,
+        "grupo": "Generali",
+        "oportunidades_hipoteticas": 79445.48119695559
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.75,
+        "grupo": "Grupo AXA",
+        "oportunidades_hipoteticas": 68733.73092320877
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.75,
+        "grupo": "Resto del mercado",
+        "oportunidades_hipoteticas": 307962.82037022116
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 1.0,
+        "grupo": "MAPFRE",
+        "oportunidades_hipoteticas": 222566.3667989617
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 1.0,
+        "grupo": "Grupo Mutua Madrileña",
+        "oportunidades_hipoteticas": 211854.61652521492
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 1.0,
+        "grupo": "Allianz",
+        "oportunidades_hipoteticas": 147584.1148827339
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 1.0,
+        "grupo": "Generali",
+        "oportunidades_hipoteticas": 105927.30826260746
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 1.0,
+        "grupo": "Grupo AXA",
+        "oportunidades_hipoteticas": 91644.97456427835
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 1.0,
+        "grupo": "Resto del mercado",
+        "oportunidades_hipoteticas": 410617.09382696147
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.5,
+        "grupo": "MAPFRE",
+        "oportunidades_hipoteticas": 112918.17350000002
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.5,
+        "grupo": "Grupo Mutua Madrileña",
+        "oportunidades_hipoteticas": 107483.609
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.5,
+        "grupo": "Allianz",
+        "oportunidades_hipoteticas": 74876.22200000002
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.5,
+        "grupo": "Generali",
+        "oportunidades_hipoteticas": 53741.8045
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.5,
+        "grupo": "Grupo AXA",
+        "oportunidades_hipoteticas": 46495.71849999998
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.5,
+        "grupo": "Resto del mercado",
+        "oportunidades_hipoteticas": 208324.9725000001
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.75,
+        "grupo": "MAPFRE",
+        "oportunidades_hipoteticas": 169377.26024999993
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.75,
+        "grupo": "Grupo Mutua Madrileña",
+        "oportunidades_hipoteticas": 161225.41349999994
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.75,
+        "grupo": "Allianz",
+        "oportunidades_hipoteticas": 112314.33300000003
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.75,
+        "grupo": "Generali",
+        "oportunidades_hipoteticas": 80612.70674999997
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.75,
+        "grupo": "Grupo AXA",
+        "oportunidades_hipoteticas": 69743.57775
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.75,
+        "grupo": "Resto del mercado",
+        "oportunidades_hipoteticas": 312487.45875
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 1.0,
+        "grupo": "MAPFRE",
+        "oportunidades_hipoteticas": 225836.34700000004
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 1.0,
+        "grupo": "Grupo Mutua Madrileña",
+        "oportunidades_hipoteticas": 214967.218
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 1.0,
+        "grupo": "Allianz",
+        "oportunidades_hipoteticas": 149752.44400000005
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 1.0,
+        "grupo": "Generali",
+        "oportunidades_hipoteticas": 107483.609
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 1.0,
+        "grupo": "Grupo AXA",
+        "oportunidades_hipoteticas": 92991.43699999996
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 1.0,
+        "grupo": "Resto del mercado",
+        "oportunidades_hipoteticas": 416649.9450000002
+      }
+    ],
+    "linea_directa_segmento_anual_no_agregar": [
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.5,
+        "oportunidades_hipoteticas": 11552.164104642066
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 0.75,
+        "oportunidades_hipoteticas": 17328.246156963098
+      },
+      {
+        "base_matriculaciones": "seleccion_modelos_v1",
+        "fraccion_alcance": 1.0,
+        "oportunidades_hipoteticas": 23104.328209284133
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.5,
+        "oportunidades_hipoteticas": 11744.720000000001
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 0.75,
+        "oportunidades_hipoteticas": 17617.079999999998
+      },
+      {
+        "base_matriculaciones": "referencia_estacional",
+        "fraccion_alcance": 1.0,
+        "oportunidades_hipoteticas": 23489.440000000002
+      }
+    ],
+    "sha256_entradas": {
+      "docs/hipotesis_aseguradoras_v1.json": "f3283e3a6bd18621d22153844d1baf9d1bc6201bd014e97ea7e6c4fd2cffaeac",
+      "results/seleccion_v1/prevision_2027.csv": "b23bd1ecb0db3c8363d7885b19d128ca75f74ddf7a38c6024432fc6fa85fb00b",
+      "results/baseline_v1/prevision_referencia_2027.csv": "269a79c6009dd0c7c5027df009ea46d9b99c8a6824cc3c17138229df1fcaeacd"
+    }
+  }
+}

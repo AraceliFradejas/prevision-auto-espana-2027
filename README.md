@@ -37,7 +37,9 @@ He implementado mi auditoría reproducible, dos referencias y dos familias adici
 
 En mi primera comparación de desarrollo reduzco el MAE del mercado total de 15.619 a 10.720 turismos al utilizar la referencia estacional, pero empeoro frente al último valor en cinco de las siete categorías por propulsión. Por eso he ampliado la comparación con modelos de tendencia. Conservo las cifras y limitaciones de esa primera fase en [mis primeros resultados](docs/primeros_resultados.md).
 
-En mi evaluación posterior de 2026 no supero la referencia estacional en el total: obtengo un WAPE del 7,67 % frente al 6,03 %. Sí reduzco un 7,48 % la suma de errores absolutos del desglose por propulsión. Distingo ambas medidas y documento la selección, las explicaciones y las estimaciones de 2027 en [mi comparación de modelos](docs/comparacion_modelos.md). Todavía no he completado la incertidumbre ni los escenarios aseguradores.
+En mi evaluación posterior de 2026 no supero la referencia estacional en el total: obtengo un WAPE del 7,67 % frente al 6,03 %. Sí reduzco un 7,48 % la suma de errores absolutos del desglose por propulsión. Distingo ambas medidas y documento la selección, las explicaciones y las estimaciones de 2027 en [mi comparación de modelos](docs/comparacion_modelos.md).
+
+He añadido [bandas empíricas y escenarios de sensibilidad](docs/incertidumbre_y_escenarios.md), identificando sus limitaciones. Utilizo pesos históricos de primas de 2024 como hipótesis y mantengo un ejercicio separado de Línea Directa en el segmento electrificado. No presento estos escenarios como ventas observadas o predicciones validadas de pólizas. Mantengo pendiente verificar la tabla primaria completa de grupos de 2025. Documento también [cómo planteo operar y vigilar el proceso](docs/operacion_conceptual.md), sin afirmar que haya desplegado un servicio.
 
 ![Analizo el histórico y comparo la referencia estacional en desarrollo](docs/figures/historico_y_referencia.png)
 
@@ -87,7 +89,21 @@ python -m unittest discover -s tests -v
 
 Genero la comparación de desarrollo en `results/modelos_v1/` y la evaluación de reserva, las predicciones y sus explicaciones en `results/seleccion_v1/`. Para evaluar utilizo la selección congelada que incluyo en `docs/seleccion_modelos_v1.json`: no la reemplazo automáticamente por otra selección después de observar la reserva. Verifico los hashes del snapshot, el protocolo y los candidatos antes de evaluarla.
 
-Con las dependencias de gráficos instaladas, ejecuto `python src/graficar_modelos.py` para regenerar la figura de reserva y estimaciones. He comprobado ocho pruebas, incluidas la invariancia frente a datos futuros y la reconstrucción de las contribuciones de Ridge.
+Con las dependencias de gráficos instaladas, ejecuto `python src/graficar_modelos.py` para regenerar la figura de reserva y estimaciones.
+
+## Cómo reproduzco mis bandas y escenarios
+
+Después de generar los resultados anteriores, ejecuto:
+
+```bash
+python src/incertidumbre.py
+python src/escenarios_aseguradores.py
+python -m unittest discover -s tests -v
+```
+
+Genero las bandas y su diagnóstico en `results/incertidumbre_v1/`, y los repartos hipotéticos en `results/escenarios_v1/`. Fijo el método en [mi protocolo de bandas](docs/protocolo_bandas_v1.json) y las fuentes y supuestos en [mis hipótesis aseguradoras](docs/hipotesis_aseguradoras_v1.json).
+
+Con Matplotlib instalado, ejecuto `python src/graficar_incertidumbre.py` para regenerar la figura de bandas y sensibilidad. He comprobado catorce pruebas, incluidas la invariancia frente a datos futuros, la reconstrucción de contribuciones, los límites no negativos y la conservación del volumen en los escenarios.
 
 ## Autoría y procedencia
 
