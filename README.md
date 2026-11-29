@@ -143,3 +143,7 @@ Los archivos Mermaid y sus imágenes se conservan en `docs/diagramas/`. Document
 Soy **Araceli Fradejas Muñoz**, autora de este TFM. Citaré las fuentes, las bibliotecas y las adaptaciones de código que utilice. Documentaré el uso de herramientas de IA conforme a las normas académicas aplicables y revisaré los resultados reproducibles antes de formular mis conclusiones.
 
 Utilizaré exclusivamente información pública. No incorporaré datos internos de aseguradoras ni materiales docentes del campus. Conservaré las referencias y comprobaré las condiciones de uso de los documentos antes de redistribuirlos.
+
+## Cómo conecto mi formación anterior con este TFM
+
+He preparado [un mapa de conexiones con mis ejercicios de ENEB](docs/conexiones_eneb.md). Relaciono estrategia, CRISP-DM, trazabilidad, indicadores y gestión de proyectos con mi trabajo actual. Distingo ideas adaptadas, resultados comprobados y mejoras futuras.
