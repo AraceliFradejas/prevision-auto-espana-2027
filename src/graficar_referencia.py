@@ -1,6 +1,5 @@
-"""Represento el histórico y los errores de desarrollo; no muestro la reserva."""
+"""Represento el histórico y el desarrollo; no evalúo errores de la reserva."""
 import csv
-import json
 from datetime import datetime
 from pathlib import Path
 
@@ -17,7 +16,6 @@ with (ROOT / 'data/processed/matriculaciones_mensuales.csv').open() as file:
     rows = list(csv.DictReader(file))
 with (DATA / 'backtest_desarrollo.csv').open() as file:
     backtest = list(csv.DictReader(file))
-scores = json.loads((DATA / 'metricas_desarrollo.json').read_text())
 categories = list(dict.fromkeys(r['propulsion'] for r in rows))
 plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10,
                      'axes.spines.top': False, 'axes.spines.right': False})
