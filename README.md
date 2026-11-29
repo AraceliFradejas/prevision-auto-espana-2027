@@ -119,7 +119,7 @@ Necesito Matplotlib para los gráficos. He renderizado y revisado la versión Wo
 
 Soy **Araceli Fradejas Muñoz**, autora de este TFM. Utilizo asistencia de IA para desarrollar y documentar el trabajo y asumo la revisión de mis decisiones y conclusiones. Identifico fuentes, bibliotecas y adaptaciones; documento esa asistencia conforme a los requisitos académicos aplicables. No incorporo información interna de aseguradoras ni materiales privados del campus. Respeto los derechos de los documentos y las marcas de terceros.
 
-Conecto este trabajo con [mi comparador documental RAG](https://github.com/AraceliFradejas/comparador-seguros-auto-rag) y con la presentación de mi portfolio en [KelseTS Maison](https://github.com/AraceliFradejas/BigSchool-TFM_KelseTSMaison). Antes de entregar completaré mi revisión, presentación y vídeo, y fijaré la versión final del repositorio.
+Conecto este trabajo con [mi comparador documental RAG](https://github.com/AraceliFradejas/comparador-seguros-auto-rag). Antes de entregar completaré mi revisión, presentación y vídeo, y fijaré la versión final del repositorio.
 
 **Comparto mi trayectoria y mis proyectos en:**
 [GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
@@ -190,7 +190,7 @@ I keep my detailed technical documentation in Spanish: [Word report](docs/Memori
 
 I am **Araceli Fradejas Muñoz**, the author of this academic project. I use AI assistance in development and documentation and take responsibility for reviewing my decisions and conclusions. I cite public sources, libraries and adaptations and document assistance according to applicable academic requirements. I do not include internal insurer information or private course materials, and I respect third-party document and trademark rights.
 
-I connect this work with [my insurance RAG project](https://github.com/AraceliFradejas/comparador-seguros-auto-rag) and [my KelseTS Maison portfolio project](https://github.com/AraceliFradejas/BigSchool-TFM_KelseTSMaison).
+I connect this work with [my insurance RAG project](https://github.com/AraceliFradejas/comparador-seguros-auto-rag).
 
 **I share my professional journey and projects on:**
 [GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
