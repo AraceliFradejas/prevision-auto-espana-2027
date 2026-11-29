@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "config_sha256": "18754a5f66ded3b976b38d878148cdf2b46c94ef985d7185351cbb6ab5761ced",
+  "protocolo_sha256": "a6e6fe2d22c473fcdc9dff23bb609e775a545b3a167dc0dd0a78f3167c2bcbae",
+  "snapshot_sha256": "2667768ef52dbd0290782b8a58ee6b1c143f556d4f7f49d6128ef67ecced466a",
+  "modelos_por_propulsion": {
+    "gasolina": "ets_add_amortiguado",
+    "diesel": "ridge_calendario",
+    "BEV": "ridge_calendario",
+    "PHEV_EREV": "ridge_calendario",
+    "HEV": "ets_add_amortiguado",
+    "GAS": "ets_add_amortiguado",
+    "hidrogeno": "ets_add_amortiguado"
+  },
+  "criterio": "Selecciono por categoría el menor MAE agrupado de los 24 meses de desarrollo de 2024 y 2025. En empates numéricos prefiero el primer candidato de esta lista. No ajusto parámetros con la reserva de 2026.",
+  "reserva_evaluada_al_seleccionar": false,
+  "metricas_total_desarrollo_suma_categorias": {
+    "n": 24,
+    "MAE": 7683.812333003621,
+    "RMSE": 9183.531141537575,
+    "WAPE": 0.08515606091515211,
+    "sesgo_medio": -5497.325304859667
+  },
+  "advertencia": "He seleccionado los modelos con estos mismos errores de desarrollo; pueden resultar optimistas. Todavía necesito una evaluación final independiente."
+}

@@ -1,42 +1,198 @@
 # Previsión de matriculaciones de turismos en España para 2027
 
-**Autora: Araceli Fradejas Muñoz**  
-Trabajo Fin de Máster — Máster de Data Science con IA, BIG school.
+**Araceli Fradejas Muñoz · Trabajo Fin de Máster · Máster de Data Science con IA, BIG school**
 
-En este proyecto desarrollo una previsión mensual por tecnología de propulsión y analizo oportunidades para el seguro de autos, utilizando exclusivamente fuentes públicas.
+Desarrollo una previsión mensual por tecnología de propulsión y exploro su relación con el seguro de autos, utilizando exclusivamente información pública.
 
-## Objetivo y alcance
+[Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-Mi objetivo es estimar las matriculaciones de turismos nuevos en España durante enero–diciembre de 2027, diferenciando tecnologías de propulsión. Estudiaré su relación con el seguro de autos mediante escenarios explícitos, sin equiparar las matriculaciones con ventas de pólizas de una aseguradora.
+**Mi versión actual — 29 de noviembre de 2026.** He completado una primera versión técnica con 70 meses de datos, comparación de modelos, evaluación temporal, escenarios y memoria. He comprobado 14 pruebas. Mantengo pendientes mi revisión personal, la presentación, el vídeo y el cierre de entrega. Trabajo en una rama y una propuesta en borrador; no he enviado el TFM al campus.
 
-Parto de un histórico preliminar de 70 meses, de enero de 2021 a octubre de 2026, procedente de informes públicos de ANFAC. Antes de modelar, validaré completamente la extracción y la armonización de categorías. Si utilizo datos de DGT, conciliaré previamente su universo con el de ANFAC.
+[Mi memoria en Word](docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx) · [Mi memoria en texto](docs/memoria_defensa.md) · [Mis resultados](docs/comparacion_modelos.md) · [Mi lista de cierre](docs/cierre_proyecto1.md)
 
-## Método previsto
+## Versión en castellano
 
-1. Registraré fuentes, fechas de consulta, periodos, unidades y transformaciones.
-2. Auditaré calidad, estacionalidad y cambios en las categorías de propulsión.
-3. Construiré una referencia estacional y la compararé con modelos de series temporales y regresión.
-4. Evaluaré mediante cortes temporales, sin utilizar información posterior al origen de cada predicción.
-5. Analizaré errores, incertidumbre y explicabilidad antes de formular conclusiones de negocio.
+### Una historia personal
 
-Si sitúo el origen en octubre de 2026, generaré 14 pasos de predicción hasta diciembre de 2027 y evaluaré los meses objetivo de 2027 en los horizontes 3–14. Ajustaré el protocolo si cambia el último mes observado.
+Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, quiero conectar mi experiencia con las herramientas de Data Science e IA. Me interesa anticipar cambios del mercado y explicar qué decisiones puedo fundamentar con una previsión.
 
-Si empleo cuotas por primas en escenarios aseguradores, las identificaré como supuestos y no como cuotas observadas de nueva contratación.
+Mi experiencia comercial me lleva a preguntar cuándo aparece una oportunidad; mi experiencia en proyectos me lleva a exigir trazabilidad, supuestos y métricas. Por eso distingo matriculaciones, oportunidades hipotéticas y ventas de pólizas. Desarrollo este trabajo a título personal: no atribuyo su aprobación o validación a mi empresa.
 
-## Organización local
+Conecto también mi formación anterior en estrategia, Big Data y gestión con [mi mapa de aprendizajes de ENEB](docs/conexiones_eneb.md) y [mi trayectoria y defensa](docs/mi_trayectoria_y_defensa.md).
 
-- En `docs/` documentaré el alcance, el diccionario y las fuentes.
-- En `data/` organizaré los datos y sus transformaciones; mantendré los originales fuera del control de versiones por defecto.
-- En `notebooks/` desarrollaré la exploración y los experimentos.
-- En `src/` mantendré el código reproducible.
-- En `results/` guardaré métricas, gráficos y predicciones identificadas por versión.
+### Qué he construido y qué muestran mis resultados
 
-## Estado
+Trabajo con 70 meses de informes públicos de ANFAC, de enero de 2021 a octubre de 2026. He contrastado programáticamente las tablas con sus PDF y armonizado once categorías originales en siete series de propulsión. No he revisado visualmente todas las páginas ni incorporado microdatos de DGT al modelo.
 
-Me encuentro en la fase inicial, con investigación preliminar y una propuesta metodológica. Todavía no he entrenado modelos ni validado predicciones. Incorporaré las instrucciones de ejecución con la primera implementación comprobada.
+Comparo último valor, referencia estacional de doce meses, Ridge con calendario y suavizado exponencial amortiguado. Selecciono modelos con dos cortes de desarrollo, para 2024 y 2025, y congelo esa selección antes de evaluar enero–octubre de 2026. Con origen en octubre de 2026 genero catorce pasos: mi previsión de 2027 corresponde a los horizontes 3–14.
 
-## Autoría y procedencia
+| Qué mido | Qué he obtenido | Cómo lo interpreto |
+| --- | --- | --- |
+| WAPE del total en la reserva de 2026 | 7,67 % con mi selección; 6,03 % con la referencia estacional | No supero la referencia en el mercado total. |
+| Suma de errores absolutos del desglose por propulsión | Reduzco un 7,48 % frente a la referencia | No traslado esa mejora al total ni a un retorno económico. |
+| Matriculaciones estimadas para 2027 | Aproximadamente 1.190.194 turismos | Presento una estimación de matriculaciones, no pólizas vendidas. |
 
-Soy **Araceli Fradejas Muñoz**, autora de este TFM. Citaré las fuentes, las bibliotecas y las adaptaciones de código que utilice. Documentaré el uso de herramientas de IA conforme a las normas académicas aplicables y revisaré los resultados reproducibles antes de formular mis conclusiones.
+<a href="docs/figures/reserva_memoria.png"><img src="docs/figures/reserva_memoria.png" alt="Comparo las matriculaciones observadas con mi selección y mi referencia estacional en la reserva de 2026" width="800"></a>
 
-Utilizaré exclusivamente información pública. No incorporaré datos internos de aseguradoras ni materiales docentes del campus. Conservaré las referencias y comprobaré las condiciones de uso de los documentos antes de redistribuirlos.
+*Conservo una figura calculada con mis resultados de enero–octubre de 2026. Muestro el error de mi selección frente a una referencia sencilla; no presento una captura de una aplicación publicada.*
+
+<a href="docs/figures/historico_memoria.png"><img src="docs/figures/historico_memoria.png" alt="Analizo el histórico mensual de matriculaciones utilizado en mi proyecto" width="800"></a>
+
+*Utilizo el histórico para explicar estacionalidad y cambios de tendencia. Documento periodos, unidades y procedencia en mi [snapshot de ANFAC](docs/snapshot_anfac.json).*
+
+He preparado también un [informe HTML local de solo lectura](docs/evidencias/informe_local.html). Para verlo descargo el repositorio y abro el archivo en mi navegador; GitHub puede mostrar su código. Mantengo [la procedencia de mis evidencias](docs/evidencias/README.md) y no lo presento como una web desplegada.
+
+### Cómo organizo mi proceso
+
+```mermaid
+flowchart TD
+  A["Registro fuentes públicas y hashes"] --> B["Audito y armonizo siete series"]
+  B --> C["Comparo modelos en desarrollo"]
+  C --> D["Congelo mi selección"]
+  D --> E["Evalúo la reserva de 2026"]
+  D --> F["Estimo los meses de 2027"]
+  E --> G["Explico errores y limitaciones"]
+  F --> H["Exploro bandas y escenarios"]
+  G --> I["Documento mi defensa"]
+  H --> I
+```
+
+Explico mis cálculos, métricas y decisiones en [mi memoria](docs/memoria_defensa.md), con ejemplos reconstruibles en [mi archivo de cálculos](docs/ejemplos_defensa.json). Conservo [seis flujos Mermaid editables](docs/flujos_mermaid.md) y un flujo adicional de CRISP-DM en mi ampliación ENEB.
+
+### Qué límites mantengo explícitos
+
+Construyo bandas empíricas a partir de 24 residuos de desarrollo. Su cobertura observada es descriptiva: no garantizo un 90 % de cobertura futura. Explico la reutilización de datos y las decisiones posteriores a observar la reserva en [mis bandas y escenarios](docs/incertidumbre_y_escenarios.md).
+
+Para explorar el negocio asegurador utilizo pesos históricos por primas de 2024: MAPFRE, Mutua Madrileña, Allianz, Generali y AXA. No los presento como ranking vigente ni como cuotas de nuevas pólizas. Mantengo un ejercicio separado de Línea Directa sobre electrificados, sin sumarlo al reparto anterior. La verificación de la tabla primaria ICEA 2025 sigue como mejora pendiente; no condiciona la reproducción del ejercicio histórico.
+
+Mi [operación y seguimiento](docs/operacion_conceptual.md) es una propuesta conceptual. No he desplegado un servicio de producción.
+
+### Cómo reproduzco mi trabajo
+
+Utilizo Python 3.12 y las dependencias fijadas para mis modelos. Desde la raíz del repositorio ejecuto:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-modelos.txt
+python src/prevision_auto.py
+python src/comparar_modelos.py
+python src/evaluar_seleccion.py
+python src/incertidumbre.py
+python src/escenarios_aseguradores.py
+python -m unittest discover -s tests -v
+```
+
+Reproduzco las cifras desde el snapshot incluido, sin claves API. Genero tablas en `data/processed/` y salidas en `results/`, excluidas de Git. No reemplazo automáticamente la selección congelada después de ver la reserva. En mis 14 pruebas compruebo, entre otros riesgos, invariancia frente a datos futuros, reconstrucción de contribuciones y conservación de volumen.
+
+Si descargo los PDF desde las referencias del snapshot, los nombro `YYYY-MM.pdf` y los audito con Poppler (`pdftotext`):
+
+```bash
+python src/prevision_auto.py --pdf-root /ruta/a/mis/pdf
+```
+
+Detengo la auditoría si cambia un hash. No redistribuyo los PDF completos. Para regenerar mis figuras instalo `matplotlib==3.11.2` y ejecuto `src/graficar_modelos.py`, `src/graficar_incertidumbre.py` o `src/graficos_memoria.py`, según la figura. Regenero mi informe local con `python src/generar_informe_readme.py`.
+
+Para reconstruir mis ejemplos y mi memoria ampliada ejecuto:
+
+```bash
+python -m pip install -r requirements-documentos.txt
+python src/preparar_defensa.py
+python src/graficos_memoria.py
+python src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx
+```
+
+Necesito Matplotlib para los gráficos. He renderizado y revisado la versión Word de 23 páginas; una regeneración posterior requiere revisar de nuevo su presentación.
+
+### Cómo encuentro mi documentación
+
+| Carpeta o documento | Para qué lo utilizo |
+| --- | --- |
+| `src/` y `tests/` | Mantengo mis scripts y verificaciones. |
+| [Protocolo temporal](docs/protocolo_evaluacion.json) | Fijo cortes, horizontes y métricas. |
+| [Selección congelada](docs/seleccion_modelos_v1.json) | Conservo mis decisiones previas a la reserva. |
+| [Resultados versionados](docs/resultados_modelos_v1.json) | Conservo las cifras de evaluación y previsión. |
+| [Hipótesis aseguradoras](docs/hipotesis_aseguradoras_v1.json) | Identifico fuentes y supuestos de mis escenarios. |
+| [Revisión de requisitos](docs/revision_requisitos.json) | Relaciono mi trabajo con el enunciado. |
+
+### Mi autoría, fuentes y continuidad
+
+Soy **Araceli Fradejas Muñoz**, autora de este TFM. Utilizo asistencia de IA para desarrollar y documentar el trabajo y asumo la revisión de mis decisiones y conclusiones. Identifico fuentes, bibliotecas y adaptaciones; documento esa asistencia conforme a los requisitos académicos aplicables. No incorporo información interna de aseguradoras ni materiales privados del campus. Respeto los derechos de los documentos y las marcas de terceros.
+
+Conecto este trabajo con [mi comparador documental RAG](https://github.com/AraceliFradejas/comparador-seguros-auto-rag) y con la presentación de mi portfolio en [KelseTS Maison](https://github.com/AraceliFradejas/BigSchool-TFM_KelseTSMaison). Antes de entregar completaré mi revisión, presentación y vídeo, y fijaré la versión final del repositorio.
+
+**Comparto mi trayectoria y mis proyectos en:**
+[GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
+
+*Araceli Fradejas Muñoz · Proyecto académico personal · BIG school · 2026*
+
+## English version
+
+### My project and personal motivation
+
+I develop a monthly forecast of new passenger-car registrations in Spain for 2027, split by propulsion technology, and explore insurance-market scenarios using public information only.
+
+After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to connect my professional experience with Data Science and AI. I focus on reproducible decisions, clear assumptions and measurable errors. I distinguish vehicle registrations from hypothetical opportunities and actual policy sales. I undertake this academic project personally and do not claim endorsement or validation by my employer.
+
+I have completed a first technical version, including data auditing, model comparison, temporal evaluation, scenarios and a 23-page Word report. I have checked 14 tests. I still need to complete my personal review, presentation, video and final submission. My work remains on a draft branch and pull request; I have not submitted it to the campus.
+
+### What I built and measured
+
+I use 70 months of public ANFAC reports, from January 2021 to October 2026. I programmatically checked the monthly tables against their PDFs and harmonised eleven original categories into seven propulsion series. I have not visually reviewed every page or incorporated DGT microdata into the model.
+
+I compare last value, a twelve-month seasonal baseline, calendar-based Ridge regression and damped exponential smoothing. I select models using development forecasts for 2024 and 2025, freeze that selection, and evaluate January–October 2026. From October 2026 I forecast fourteen steps; the months of 2027 correspond to horizons 3–14.
+
+| What I measure | My result | My interpretation |
+| --- | --- | --- |
+| Total-market WAPE on the 2026 holdout | 7.67% for my selection; 6.03% for the seasonal baseline | I do not outperform the baseline on the total. |
+| Sum of absolute errors across propulsion categories | I reduce it by 7.48% | I do not interpret this as a total-market or financial improvement. |
+| Estimated registrations in 2027 | Approximately 1,190,194 passenger cars | I forecast registrations, not insurance policies. |
+
+![I compare my selected models and seasonal baseline against the 2026 holdout](docs/figures/reserva_memoria.png)
+
+*I generate this figure from recorded January–October 2026 results. I show measured forecasting behaviour, rather than a screenshot of a deployed application.*
+
+I also provide a [local read-only HTML report](docs/evidencias/informe_local.html), which I open in a browser after downloading the repository. GitHub may display its source. I document [evidence provenance](docs/evidencias/README.md).
+
+### How I make the work reproducible
+
+I follow the sequence shown in my Mermaid diagram above: public-source registration → data auditing → development comparison → frozen selection → holdout evaluation → forecasting, explanation and scenarios.
+
+I use Python 3.12. From the repository root, I run the following without API credentials:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-modelos.txt
+python src/prevision_auto.py
+python src/comparar_modelos.py
+python src/evaluar_seleccion.py
+python src/incertidumbre.py
+python src/escenarios_aseguradores.py
+python -m unittest discover -s tests -v
+```
+
+I reproduce the figures from the included [public-data snapshot](docs/snapshot_anfac.json). I write generated tables and detailed outputs to `data/processed/` and `results/`, which I exclude from Git. I preserve the frozen selection instead of automatically replacing it after observing the holdout. My 14 tests cover concrete risks including future-data invariance, contribution reconstruction and scenario-volume conservation.
+
+For an independent PDF audit, I download the originals from their recorded URLs, name them `YYYY-MM.pdf`, install Poppler and run `python src/prevision_auto.py --pdf-root /path/to/my/pdfs`. I stop if a hash changes and do not redistribute full third-party PDFs.
+
+I install `matplotlib==3.11.2` to regenerate figures with `src/graficos_memoria.py`, `src/graficar_modelos.py` or `src/graficar_incertidumbre.py`. I regenerate the local report with `python src/generar_informe_readme.py`. For the Word report I additionally install `requirements-documentos.txt`, run `src/preparar_defensa.py`, regenerate the report figures and run `src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx`. I review the rendered layout after regeneration.
+
+### Limitations and documentation
+
+I build exploratory empirical bands using 24 development residuals. I report descriptive coverage and do not guarantee 90% future coverage. I explain data reuse and decisions made after observing the holdout in [my uncertainty analysis](docs/incertidumbre_y_escenarios.md).
+
+I use historical 2024 premium weights for MAPFRE, Mutua Madrileña, Allianz, Generali and AXA as explicit insurance scenarios. I do not treat them as current rankings or new-policy market shares. I keep my separate Línea Directa electrified-vehicle exercise outside that allocation. Verification of the primary ICEA 2025 table remains an optional improvement to this historical exercise. I describe [operations and monitoring](docs/operacion_conceptual.md) conceptually; I have not deployed a production service.
+
+I keep my detailed technical documentation in Spanish: [Word report](docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx), [text report](docs/memoria_defensa.md), [evaluation protocol](docs/protocolo_evaluacion.json), [model comparison](docs/comparacion_modelos.md), [versioned metrics](docs/resultados_modelos_v1.json), [editable Mermaid flows](docs/flujos_mermaid.md), [ENEB learning connections](docs/conexiones_eneb.md) and [submission checklist](docs/cierre_proyecto1.md). I maintain implementation scripts in `src/` and checks in `tests/`.
+
+### My authorship and links
+
+I am **Araceli Fradejas Muñoz**, the author of this academic project. I use AI assistance in development and documentation and take responsibility for reviewing my decisions and conclusions. I cite public sources, libraries and adaptations and document assistance according to applicable academic requirements. I do not include internal insurer information or private course materials, and I respect third-party document and trademark rights.
+
+I connect this work with [my insurance RAG project](https://github.com/AraceliFradejas/comparador-seguros-auto-rag) and [my KelseTS Maison portfolio project](https://github.com/AraceliFradejas/BigSchool-TFM_KelseTSMaison).
+
+**I share my professional journey and projects on:**
+[GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
+
+*Araceli Fradejas Muñoz · Personal academic project · BIG school · 2026*

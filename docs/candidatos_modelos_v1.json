@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "fecha": "2026-11-29",
+  "autora": "Araceli Fradejas Muñoz",
+  "criterio": "Selecciono por categoría el menor MAE agrupado de los 24 meses de desarrollo de 2024 y 2025. En empates numéricos prefiero el primer candidato de esta lista. No ajusto parámetros con la reserva de 2026.",
+  "candidatos": [
+    {"nombre": "ingenuo_ultimo_valor"},
+    {"nombre": "ingenuo_estacional_12"},
+    {"nombre": "ridge_calendario", "alpha": 10.0, "armonicos": 2, "variables": "Utilizo tendencia lineal y seno/coseno de los dos primeros armónicos anuales. Estandarizo las entradas solo con entrenamiento; no penalizo el intercepto. Ajusto sobre recuentos y limito a cero las predicciones negativas."},
+    {"nombre": "ets_add_amortiguado", "periodo": 12, "tendencia": "add", "estacionalidad": "add", "amortiguada": true, "inicializacion": "estimated", "escala": "Divido por la media del entrenamiento para estabilizar el ajuste y restauro unidades al predecir. Rechazo ajustes sin convergencia o predicciones no finitas. Limito a cero las predicciones negativas."}
+  ],
+  "reconciliacion": "Sumo las predicciones por categoría para obtener un total coherente. Evalúo por separado la referencia estacional del mercado total. No sustituyo categorías elegidas con información de la reserva.",
+  "limitacion": "Con dos orígenes de desarrollo dispongo de poca evidencia para seleccionar un modelo. No interpreto diferencias pequeñas como concluyentes ni atribuyo causalidad a los coeficientes."
+}

@@ -1,0 +1,8 @@
+flowchart TD
+  A["Recibiría el informe mensual"] --> B["Validaría y versionaría datos"]
+  B --> C{"¿Pasan mis controles?"}
+  C -->|No| D["Revisaría antes de actualizar"]
+  C -->|Sí| E["Reajustaría y vigilaría el error"]
+  E --> F["Compararía con mi referencia"]
+  F --> G["Revisaría deterioros con nuevos datos"]
+  G --> A

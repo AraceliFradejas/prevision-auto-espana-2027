@@ -1,0 +1,301 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "armonizacion_octubre_2026": {
+    "month": "2026-10",
+    "pdf_url": "https://anfac.com/wp-content/uploads/2026/11/NP-Matriculaciones-vehiculos-electrificados-y-de-bajas-emisiones-Octubre-2026-COMPLETA.pdf",
+    "sha256": "21243bc00d39e8863a9782d9e61008e8ce5f6c37d52345e4bd3aea115ce419fa",
+    "publication_date_original": "lunes, 2 de noviembre de 2026",
+    "download_date": "2026-11-28",
+    "page_pdf": 9,
+    "reported_total": 98487,
+    "reported_ytd_total": 1010545,
+    "atomic": {
+      "gasolina": 17131,
+      "diesel": 2602,
+      "BEV": 16425,
+      "EREV": 297,
+      "PHEV_gasolina": 13902,
+      "PHEV_diesel": 420,
+      "GLP": 4396,
+      "GNC_GNL": 0,
+      "HEV_gasolina": 39931,
+      "HEV_diesel": 3383,
+      "hidrogeno": 0
+    }
+  },
+  "errores_total_reserva": [
+    {
+      "mes": "2026-01",
+      "observado": 73103.0,
+      "prediccion": 78584.43304549584,
+      "error": 5481.43304549584,
+      "error_absoluto": 5481.43304549584,
+      "error_cuadrado": 30046108.232253797
+    },
+    {
+      "mes": "2026-02",
+      "observado": 97082.0,
+      "prediccion": 89824.24279646142,
+      "error": -7257.757203538582,
+      "error_absoluto": 7257.757203538582,
+      "error_cuadrado": 52675039.625516176
+    },
+    {
+      "mes": "2026-03",
+      "observado": 130340.0,
+      "prediccion": 105865.09124287507,
+      "error": -24474.908757124926,
+      "error_absoluto": 24474.908757124926,
+      "error_cuadrado": 599021158.6695904
+    },
+    {
+      "mes": "2026-04",
+      "observado": 106862.0,
+      "prediccion": 101970.79361571216,
+      "error": -4891.2063842878415,
+      "error_absoluto": 4891.2063842878415,
+      "error_cuadrado": 23923899.89369814
+    },
+    {
+      "mes": "2026-05",
+      "observado": 111894.0,
+      "prediccion": 113498.16563979,
+      "error": 1604.1656397899933,
+      "error_absoluto": 1604.1656397899933,
+      "error_cuadrado": 2573347.3998828386
+    },
+    {
+      "mes": "2026-06",
+      "observado": 128426.0,
+      "prediccion": 115836.56545133369,
+      "error": -12589.434548666308,
+      "error_absoluto": 12589.434548666308,
+      "error_cuadrado": 158493862.25515285
+    },
+    {
+      "mes": "2026-07",
+      "observado": 101949.0,
+      "prediccion": 100279.66304787378,
+      "error": -1669.3369521262211,
+      "error_absoluto": 1669.3369521262211,
+      "error_cuadrado": 2786685.8597340616
+    },
+    {
+      "mes": "2026-08",
+      "observado": 68544.0,
+      "prediccion": 74367.84383144788,
+      "error": 5823.843831447884,
+      "error_absoluto": 5823.843831447884,
+      "error_cuadrado": 33917156.97309358
+    },
+    {
+      "mes": "2026-09",
+      "observado": 93858.0,
+      "prediccion": 85748.38093747836,
+      "error": -8109.61906252164,
+      "error_absoluto": 8109.61906252164,
+      "error_cuadrado": 65765921.33921437
+    },
+    {
+      "mes": "2026-10",
+      "observado": 98487.0,
+      "prediccion": 92840.66366158062,
+      "error": -5646.33633841938,
+      "error_absoluto": 5646.33633841938,
+      "error_cuadrado": 31881114.04655517
+    }
+  ],
+  "calculo_metricas_total": {
+    "n": 10,
+    "suma_errores_absolutos": 77548.04176341862,
+    "suma_errores_cuadrados": 1001084294.2946912,
+    "suma_observado": 1010545.0,
+    "MAE": 7754.804176341861,
+    "RMSE": 10005.42000265202,
+    "WAPE_porcentaje": 7.673883079270949,
+    "sesgo": -5172.915672995118
+  },
+  "ridge_BEV_enero_2027": {
+    "intercepto": 5455.442857142857,
+    "pasos": [
+      {
+        "variable": "tendencia",
+        "valor_original": 6.0,
+        "media_train": 2.875,
+        "desviacion_train": 1.683766445931396,
+        "valor_estandarizado": 1.8559581155398117,
+        "coeficiente": 2828.5284982320727,
+        "contribucion": 5249.630421329452
+      },
+      {
+        "variable": "seno_1",
+        "valor_original": 0.0,
+        "media_train": 0.01951464862549199,
+        "desviacion_train": 0.70683744842009,
+        "valor_estandarizado": -0.027608396625151615,
+        "coeficiente": -134.7407239478038,
+        "contribucion": 3.7199753483110314
+      },
+      {
+        "variable": "coseno_1",
+        "valor_original": 1.0,
+        "media_train": -0.01951464862549202,
+        "desviacion_train": 0.7068374484200902,
+        "valor_estandarizado": 1.442360829783838,
+        "coeficiente": -110.98657802865881,
+        "contribucion": -160.08269278028502
+      },
+      {
+        "variable": "seno_2",
+        "valor_original": 0.0,
+        "media_train": 0.02474358296526972,
+        "desviacion_train": 0.7016016661604957,
+        "valor_estandarizado": -0.03526728079292998,
+        "coeficiente": -291.07790732230177,
+        "contribucion": 10.265526290154066
+      },
+      {
+        "variable": "coseno_2",
+        "valor_original": 1.0,
+        "media_train": 8.247371040072592e-17,
+        "desviacion_train": 0.7121396331779725,
+        "valor_estandarizado": 1.4042189949988186,
+        "coeficiente": -322.17141848747474,
+        "contribucion": -452.3992254858256
+      }
+    ],
+    "resultado": {
+      "mes": "2027-01",
+      "intercepto": 5455.442857142857,
+      "tendencia": 5249.630421329452,
+      "seno_1": 3.7199753483110314,
+      "coseno_1": -160.08269278028502,
+      "seno_2": 10.265526290154066,
+      "coseno_2": -452.3992254858256,
+      "correccion_no_negatividad": 0.0,
+      "prediccion": 10106.576861844664
+    }
+  },
+  "suavizado_gasolina_enero_2027": {
+    "mes": "2027-01",
+    "nivel": 21396.93237255328,
+    "tendencia_amortiguada": -270.4527268082428,
+    "estacionalidad": -9119.660514090268,
+    "correccion_no_negatividad": 0.0,
+    "prediccion": 12006.81913165477
+  },
+  "importancia_componentes_2027": {
+    "gasolina": [
+      {
+        "componente": "estacionalidad",
+        "media_contribucion_absoluta": 5625.794875959325
+      },
+      {
+        "componente": "tendencia_amortiguada",
+        "media_contribucion_absoluta": 753.2426853849479
+      }
+    ],
+    "diesel": [
+      {
+        "componente": "tendencia",
+        "media_contribucion_absoluta": 6763.562588763241
+      },
+      {
+        "componente": "seno_2",
+        "media_contribucion_absoluta": 633.1996337840633
+      },
+      {
+        "componente": "seno_1",
+        "media_contribucion_absoluta": 581.3085545488262
+      },
+      {
+        "componente": "coseno_2",
+        "media_contribucion_absoluta": 315.7473519719102
+      },
+      {
+        "componente": "coseno_1",
+        "media_contribucion_absoluta": 221.95577915584093
+      }
+    ],
+    "BEV": [
+      {
+        "componente": "tendencia",
+        "media_contribucion_absoluta": 6019.576216457771
+      },
+      {
+        "componente": "coseno_2",
+        "media_contribucion_absoluta": 301.5994836572171
+      },
+      {
+        "componente": "seno_2",
+        "media_contribucion_absoluta": 242.95078886697914
+      },
+      {
+        "componente": "seno_1",
+        "media_contribucion_absoluta": 119.19021519376226
+      },
+      {
+        "componente": "coseno_1",
+        "media_contribucion_absoluta": 98.17754967666362
+      }
+    ],
+    "PHEV_EREV": [
+      {
+        "componente": "tendencia",
+        "media_contribucion_absoluta": 5906.418286901528
+      },
+      {
+        "componente": "seno_2",
+        "media_contribucion_absoluta": 339.6090977492405
+      },
+      {
+        "componente": "seno_1",
+        "media_contribucion_absoluta": 286.6253702698706
+      },
+      {
+        "componente": "coseno_2",
+        "media_contribucion_absoluta": 234.78032963997123
+      },
+      {
+        "componente": "coseno_1",
+        "media_contribucion_absoluta": 169.26103018305866
+      }
+    ],
+    "HEV": [
+      {
+        "componente": "estacionalidad",
+        "media_contribucion_absoluta": 3582.2402886484124
+      },
+      {
+        "componente": "tendencia_amortiguada",
+        "media_contribucion_absoluta": 3131.296169040314
+      }
+    ],
+    "GAS": [
+      {
+        "componente": "estacionalidad",
+        "media_contribucion_absoluta": 296.257696292351
+      },
+      {
+        "componente": "tendencia_amortiguada",
+        "media_contribucion_absoluta": 295.998686147685
+      }
+    ],
+    "hidrogeno": [
+      {
+        "componente": "estacionalidad",
+        "media_contribucion_absoluta": 0.2552095119641918
+      },
+      {
+        "componente": "tendencia_amortiguada",
+        "media_contribucion_absoluta": 0.06173499852294793
+      }
+    ]
+  },
+  "negocio": {
+    "error_absoluto_desglose_estacional_10_meses": 226068.0,
+    "error_absoluto_desglose_seleccion_10_meses": 209150.76383316837,
+    "reduccion_unidades_error_desglose": 16917.23616683163,
+    "incremento_unidades_error_total": 16596.04176341863
+  }
+}

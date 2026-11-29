@@ -1,0 +1,60 @@
+{
+  "fecha": "2026-11-29",
+  "autora": "Araceli Fradejas Muñoz",
+  "referencia": "He contrastado los apartados del Proyecto 1 del enunciado del TFM, sin redistribuir el material docente.",
+  "criterios": [
+    {
+      "requisito": "Objetivo de negocio y tipo de problema",
+      "evidencia": "Explico la previsión temporal de turismos y sus escenarios de oportunidad en README y memoria_defensa.md.",
+      "estado": "desarrollado"
+    },
+    {
+      "requisito": "Exploración limpieza y preparación",
+      "evidencia": "Conservo el snapshot de 70 meses, la auditoría, las once categorías originales y la armonización a siete. No imputo ni elimino picos sin evidencia.",
+      "estado": "desarrollado_con_limitaciones_de_versionado_historico"
+    },
+    {
+      "requisito": "Comparar y validar modelos",
+      "evidencia": "Comparo cuatro métodos, congelo la selección y evalúo una reserva temporal parcial.",
+      "estado": "desarrollado_sin_mejora_del_total_demostrada"
+    },
+    {
+      "requisito": "Explicabilidad",
+      "evidencia": "Reconstruyo contribuciones locales y resumo sus magnitudes medias en 2027. No afirmo haber ejecutado SHAP, LIME o PDP.",
+      "estado": "desarrollado_mediante_explicabilidad_intrinseca"
+    },
+    {
+      "requisito": "Métricas técnicas y de negocio",
+      "evidencia": "Calculo MAE, RMSE, WAPE, sesgo, errores de desglose y escenarios de oportunidad; no invento ventas, beneficio o ROI.",
+      "estado": "desarrollado_con_supuestos_explicitos"
+    },
+    {
+      "requisito": "Esquema del sistema",
+      "evidencia": "Incluyo seis flujos Mermaid editables y renderizados, conectados con mi explicación y mis scripts.",
+      "estado": "desarrollado"
+    },
+    {
+      "requisito": "Producción conceptual",
+      "evidencia": "Explico ejecución mensual por lotes, reajuste, seguimiento, deriva de datos y versionado sin afirmar despliegue.",
+      "estado": "desarrollado"
+    },
+    {
+      "requisito": "Código fuentes resultados y visualizaciones en GitHub",
+      "evidencia": "Conservo scripts, fuentes públicas con hashes, resultados versionados y gráficos en una rama y una propuesta de cambios para revisión.",
+      "estado": "preparado_para_revision_no_entregado_al_campus"
+    },
+    {
+      "requisito": "Narrativa coherente",
+      "evidencia": "Integro README, memoria extensa en primera persona, ejemplos de cálculo y preguntas de defensa.",
+      "estado": "preparado_para_revision_personal_de_la_autora"
+    }
+  ],
+  "pendiente": [
+    "Revisaré personalmente las decisiones y ensayaré su explicación antes de defender el trabajo.",
+    "Mantengo pendiente contrastar la tabla primaria completa de grupos de Autos de 2025; por ahora identifico explícitamente los pesos históricos de 2024.",
+    "Prepararé presentación y vídeo y confirmaré duración y canal de entrega con la escuela.",
+    "Completaré el segundo proyecto antes de considerar concluida la entrega del TFM."
+  ],
+  "cierre_tecnico": "He completado mi primera versión técnica reproducible y preparado la memoria ampliada de 23 páginas. No he finalizado la entrega ni los materiales de defensa.",
+  "ranking_2025": "Lo mantengo como mejora pendiente de contraste, no como requisito obligatorio del enunciado. Mis escenarios utilizan explícitamente pesos históricos de 2024."
+}
