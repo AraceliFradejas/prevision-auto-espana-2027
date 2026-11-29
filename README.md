@@ -34,29 +34,28 @@ He [contrastado los requisitos del primer proyecto](docs/revision_requisitos.jso
 
 ## Objetivo y alcance
 
-Mi objetivo es estimar las matriculaciones de turismos nuevos en España durante enero–diciembre de 2027, diferenciando tecnologías de propulsión. Estudiaré su relación con el seguro de autos mediante escenarios explícitos, sin equiparar las matriculaciones con ventas de pólizas de una aseguradora.
+Mi objetivo es estimar las matriculaciones de turismos nuevos en España durante enero–diciembre de 2027, diferenciando tecnologías de propulsión. Estudio su relación con el seguro de autos mediante escenarios explícitos, sin equiparar las matriculaciones con ventas de pólizas de una aseguradora.
 
-Parto de un histórico preliminar de 70 meses, de enero de 2021 a octubre de 2026, procedente de informes públicos de ANFAC. Antes de modelar, validaré completamente la extracción y la armonización de categorías. Si utilizo datos de DGT, conciliaré previamente su universo con el de ANFAC.
+Trabajo con 70 meses, de enero de 2021 a octubre de 2026, procedentes de informes públicos de ANFAC. He contrastado programáticamente las tablas y armonizado once categorías originales en siete series. No he incorporado microdatos de DGT al modelado.
 
-## Método previsto
+## Método realizado
 
-1. Registraré fuentes, fechas de consulta, periodos, unidades y transformaciones.
-2. Auditaré calidad, estacionalidad y cambios en las categorías de propulsión.
-3. Construiré una referencia estacional y la compararé con modelos de series temporales y regresión.
-4. Evaluaré mediante cortes temporales, sin utilizar información posterior al origen de cada predicción.
-5. Analizaré errores, incertidumbre y explicabilidad antes de formular conclusiones de negocio.
+1. He registrado fuentes, fechas de consulta, periodos, unidades y hashes.
+2. He auditado la calidad, explorado la evolución y armonizado las categorías de propulsión.
+3. He comparado último valor, referencia estacional, Ridge con calendario y suavizado amortiguado.
+4. He seleccionado en desarrollo y evaluado una selección congelada mediante cortes temporales.
+5. He explicado contribuciones, cuantificado errores y construido bandas orientativas y escenarios explícitos.
 
-Si sitúo el origen en octubre de 2026, generaré 14 pasos de predicción hasta diciembre de 2027 y evaluaré los meses objetivo de 2027 en los horizontes 3–14. Ajustaré el protocolo si cambia el último mes observado.
+Con origen en octubre de 2026 genero 14 pasos hasta diciembre de 2027; los meses de 2027 corresponden a los horizontes 3–14. Si actualizo el origen, recalcularé los horizontes y registraré una versión nueva.
 
-Si empleo cuotas por primas en escenarios aseguradores, las identificaré como supuestos y no como cuotas observadas de nueva contratación.
+Utilizo pesos históricos por primas únicamente como supuestos de escenarios, no como cuotas observadas de nuevas contrataciones.
 
-## Organización local
+## Organización del proyecto
 
-- En `docs/` documentaré el alcance, el diccionario y las fuentes.
-- En `data/` organizaré los datos y sus transformaciones; mantendré los originales fuera del control de versiones por defecto.
-- En `notebooks/` desarrollaré la exploración y los experimentos.
-- En `src/` mantendré el código reproducible.
-- En `results/` guardaré métricas, gráficos y predicciones identificadas por versión.
+- En `docs/` conservo fuentes, protocolos, métricas versionadas, memoria y diagramas.
+- En `src/` mantengo los scripts reproducibles; no necesito un notebook para ejecutar el proceso.
+- En `tests/` compruebo riesgos concretos del cálculo y la evaluación.
+- En `data/processed/` y `results/` genero las tablas y salidas detalladas, excluidas de Git por defecto.
 
 ## Estado
 
@@ -149,3 +148,11 @@ Utilizaré exclusivamente información pública. No incorporaré datos internos 
 He preparado [un mapa de conexiones con mis ejercicios de ENEB](docs/conexiones_eneb.md). Relaciono estrategia, CRISP-DM, trazabilidad, indicadores y gestión de proyectos con mi trabajo actual. Distingo ideas adaptadas, resultados comprobados y mejoras futuras.
 
 He integrado mis conexiones con ENEB en dos páginas adicionales de la memoria, incluyendo un flujo CRISP-DM. Para regenerar esta versión ejecuto `python src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx`. Conservo también la versión anterior.
+
+## Qué considero terminado y qué falta para entregar
+
+He completado mi primera versión técnica: datos, comparación, evaluación, explicabilidad, escenarios, operación conceptual y memoria. Mantengo limitaciones explícitas; no necesito que el modelo más complejo gane para comunicar un resultado válido.
+
+Antes de entregar revisaré personalmente la argumentación, prepararé la presentación y el vídeo y comprobaré los enlaces y la versión final del repositorio. La tabla primaria ICEA 2025 es una mejora pendiente de contraste: utilizo explícitamente pesos históricos de 2024 y no afirmo disponer del ranking vigente. El enunciado de P1 no exige un ranking asegurador concreto.
+
+He guardado el trabajo en una rama y una propuesta en borrador; todavía no lo he integrado en la rama principal ni enviado al campus. Distingo ese cierre de entrega del trabajo técnico ya desarrollado. Detallo el estado en [mi lista de cierre](docs/cierre_proyecto1.md).
