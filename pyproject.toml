@@ -8,3 +8,4 @@ dependencies = []
 
 [project.optional-dependencies]
 graficos = ["matplotlib==3.11.2"]
+modelos = ["numpy==2.5.5", "statsmodels==0.15.0", "scipy==1.18.1", "pandas==3.1.1"]
