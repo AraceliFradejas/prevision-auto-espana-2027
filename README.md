@@ -5,6 +5,25 @@ Trabajo Fin de Máster — Máster de Data Science con IA, BIG school.
 
 En este proyecto desarrollo una previsión mensual por tecnología de propulsión y analizo oportunidades para el seguro de autos, utilizando exclusivamente fuentes públicas.
 
+## Cómo explico mi trabajo para la defensa
+
+He preparado una [memoria detallada en primera persona](docs/memoria_defensa.md) y su [versión editable en Word](docs/Memoria_defensa_Araceli_Proyecto1.docx). Explico la preparación de datos, los modelos, los cortes temporales y cada métrica con cálculos reproducibles, una relación con los conceptos del máster y preguntas de defensa. Conservo los números del ejemplo en [mi archivo de cálculos](docs/ejemplos_defensa.json).
+
+He integrado [seis diagramas Mermaid editables](docs/flujos_mermaid.md). Este es mi esquema general:
+
+```mermaid
+flowchart TD
+  A["Documento 70 informes públicos"] --> B["Valido y armonizo siete series"]
+  B --> C["Comparo y congelo mis modelos"]
+  C --> D["Evalúo 2026 y predigo 2027"]
+  D --> E["Explico y exploro bandas"]
+  D --> F["Construyo escenarios de seguros"]
+  E --> G["Comunico y planteo seguimiento"]
+  F --> G
+```
+
+He [contrastado los requisitos del primer proyecto](docs/revision_requisitos.json). Mantengo la documentación para revisión personal y ensayo antes de entregar; no he enviado el TFM al campus.
+
 ## Objetivo y alcance
 
 Mi objetivo es estimar las matriculaciones de turismos nuevos en España durante enero–diciembre de 2027, diferenciando tecnologías de propulsión. Estudiaré su relación con el seguro de autos mediante escenarios explícitos, sin equiparar las matriculaciones con ventas de pólizas de una aseguradora.
@@ -104,6 +123,12 @@ python -m unittest discover -s tests -v
 Genero las bandas y su diagnóstico en `results/incertidumbre_v1/`, y los repartos hipotéticos en `results/escenarios_v1/`. Fijo el método en [mi protocolo de bandas](docs/protocolo_bandas_v1.json) y las fuentes y supuestos en [mis hipótesis aseguradoras](docs/hipotesis_aseguradoras_v1.json).
 
 Con Matplotlib instalado, ejecuto `python src/graficar_incertidumbre.py` para regenerar la figura de bandas y sensibilidad. He comprobado catorce pruebas, incluidas la invariancia frente a datos futuros, la reconstrucción de contribuciones, los límites no negativos y la conservación del volumen en los escenarios.
+
+## Cómo regenero mi memoria y los ejemplos
+
+Después de generar los resultados del proyecto, ejecuto `python src/preparar_defensa.py` para reconstruir los ejemplos numéricos y `python src/graficos_memoria.py` para crear gráficos legibles a tamaño de página. Instalo las dependencias de documentos con `python -m pip install -r requirements-documentos.txt` y ejecuto `python src/generar_memoria.py` para componer el Word.
+
+Los archivos Mermaid y sus imágenes se conservan en `docs/diagramas/`. Documento allí su reproducción. He renderizado la memoria con LibreOffice y he revisado las páginas generadas antes de compartir el documento.
 
 ## Autoría y procedencia
 

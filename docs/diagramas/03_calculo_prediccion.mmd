@@ -1,0 +1,9 @@
+flowchart TD
+  A["Filtro datos hasta el origen"] --> B{"¿Qué modelo elegí?"}
+  B -->|Ridge| C["Creo y estandarizo cinco entradas"]
+  C --> D["Ajusto Ridge con alfa igual a 10"]
+  B -->|Suavizado| E["Estimo nivel, tendencia y estación"]
+  D --> F["Proyecto y limito a cero"]
+  E --> F
+  F --> G["Reconstruyo con contribuciones"]
+  G --> H["Sumo categorías para el total"]

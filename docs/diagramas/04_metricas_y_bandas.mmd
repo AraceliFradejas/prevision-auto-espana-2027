@@ -1,0 +1,7 @@
+flowchart TD
+  A["Resto observado a predicción"] --> B["Calculo MAE, RMSE, WAPE y sesgo"]
+  B --> C["Distingo total y desglose"]
+  A --> D["Ordeno 24 errores de desarrollo"]
+  D --> E["Tomo el error de posición 23"]
+  E --> F["Creo bandas y describo cobertura"]
+  F --> G["Declaro límites sin prometer cobertura"]
