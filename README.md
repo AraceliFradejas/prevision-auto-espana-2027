@@ -3,40 +3,40 @@
 **Autora: Araceli Fradejas Muñoz**  
 Trabajo Fin de Máster — Máster de Data Science con IA, BIG school.
 
-Previsión mensual por tecnología de propulsión y análisis de oportunidades para el seguro de autos, utilizando exclusivamente fuentes públicas.
+En este proyecto desarrollo una previsión mensual por tecnología de propulsión y analizo oportunidades para el seguro de autos, utilizando exclusivamente fuentes públicas.
 
 ## Objetivo y alcance
 
-Estimar las matriculaciones de turismos nuevos en España durante enero–diciembre de 2027, diferenciando tecnologías de propulsión. La relación con el seguro de autos se estudiará mediante escenarios explícitos; las matriculaciones no equivalen a ventas de pólizas de una aseguradora.
+Mi objetivo es estimar las matriculaciones de turismos nuevos en España durante enero–diciembre de 2027, diferenciando tecnologías de propulsión. Estudiaré su relación con el seguro de autos mediante escenarios explícitos, sin equiparar las matriculaciones con ventas de pólizas de una aseguradora.
 
-El histórico reunido para auditar contiene 70 meses, de enero de 2021 a octubre de 2026, a partir de informes públicos de ANFAC. La extracción y la armonización de categorías están pendientes de validación completa. Los datos de DGT requieren conciliar previamente su universo con el de ANFAC.
+Parto de un histórico preliminar de 70 meses, de enero de 2021 a octubre de 2026, procedente de informes públicos de ANFAC. Antes de modelar, validaré completamente la extracción y la armonización de categorías. Si utilizo datos de DGT, conciliaré previamente su universo con el de ANFAC.
 
 ## Método previsto
 
-1. Registrar fuentes, fechas de consulta, periodos, unidades y transformaciones.
-2. Auditar calidad, estacionalidad y cambios en las categorías de propulsión.
-3. Construir una referencia estacional y compararla con modelos de series temporales y regresión.
-4. Evaluar mediante cortes temporales, sin utilizar información posterior al origen de cada predicción.
-5. Analizar errores, incertidumbre y explicabilidad antes de formular conclusiones de negocio.
+1. Registraré fuentes, fechas de consulta, periodos, unidades y transformaciones.
+2. Auditaré calidad, estacionalidad y cambios en las categorías de propulsión.
+3. Construiré una referencia estacional y la compararé con modelos de series temporales y regresión.
+4. Evaluaré mediante cortes temporales, sin utilizar información posterior al origen de cada predicción.
+5. Analizaré errores, incertidumbre y explicabilidad antes de formular conclusiones de negocio.
 
-Con origen en octubre de 2026 se necesitan 14 pasos de predicción hasta diciembre de 2027: los meses objetivo de 2027 corresponden a los horizontes 3–14. El protocolo se ajustará si cambia el último mes observado.
+Si sitúo el origen en octubre de 2026, generaré 14 pasos de predicción hasta diciembre de 2027 y evaluaré los meses objetivo de 2027 en los horizontes 3–14. Ajustaré el protocolo si cambia el último mes observado.
 
-Las cuotas por primas, si se emplean en escenarios aseguradores, no se presentarán como cuotas observadas de nueva contratación.
+Si empleo cuotas por primas en escenarios aseguradores, las identificaré como supuestos y no como cuotas observadas de nueva contratación.
 
 ## Organización local
 
-- `docs/`: alcance, diccionario y registro de fuentes.
-- `data/`: datos y sus transformaciones; originales fuera del control de versiones por defecto.
-- `notebooks/`: exploración y experimentos.
-- `src/`: código reproducible.
-- `results/`: métricas, gráficos y predicciones identificadas por versión.
+- En `docs/` documentaré el alcance, el diccionario y las fuentes.
+- En `data/` organizaré los datos y sus transformaciones; mantendré los originales fuera del control de versiones por defecto.
+- En `notebooks/` desarrollaré la exploración y los experimentos.
+- En `src/` mantendré el código reproducible.
+- En `results/` guardaré métricas, gráficos y predicciones identificadas por versión.
 
 ## Estado
 
-Inicio del proyecto. Investigación preliminar y definición metodológica disponibles; todavía no hay modelos entrenados ni predicciones validadas. Las instrucciones de ejecución se incorporarán con la primera implementación comprobada.
+Me encuentro en la fase inicial, con investigación preliminar y una propuesta metodológica. Todavía no he entrenado modelos ni validado predicciones. Incorporaré las instrucciones de ejecución con la primera implementación comprobada.
 
 ## Autoría y procedencia
 
-Autora del TFM: **Araceli Fradejas Muñoz**. Las fuentes, bibliotecas y adaptaciones de código se citarán. El uso de herramientas de IA se documentará conforme a las normas académicas aplicables. Las conclusiones se apoyarán en resultados reproducibles y revisados por la autora.
+Soy **Araceli Fradejas Muñoz**, autora de este TFM. Citaré las fuentes, las bibliotecas y las adaptaciones de código que utilice. Documentaré el uso de herramientas de IA conforme a las normas académicas aplicables y revisaré los resultados reproducibles antes de formular mis conclusiones.
 
-Solo se utilizará información pública. No se incorporarán datos internos de aseguradoras ni materiales docentes del campus. El acceso público a un documento no implica permiso automático para redistribuirlo: se conservarán referencias y se comprobarán sus condiciones de uso.
+Utilizaré exclusivamente información pública. No incorporaré datos internos de aseguradoras ni materiales docentes del campus. Conservaré las referencias y comprobaré las condiciones de uso de los documentos antes de redistribuirlos.
