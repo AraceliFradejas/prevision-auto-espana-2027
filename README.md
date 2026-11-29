@@ -12,6 +12,14 @@ Desarrollo una previsión mensual por tecnología de propulsión y exploro su re
 
 ## Versión en castellano
 
+### Cómo lo ejecuto y lo explico paso a paso
+
+He preparado [mi notebook guiado](notebooks/01_analisis_y_prevision_guiada.ipynb), con explicaciones en primera persona, código y salidas reales de una ejecución local. Ejecuto mis módulos y añado preguntas para practicar la defensa. Documento [cómo preparo el entorno y qué he comprobado](notebooks/README.md).
+
+[![Abro en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/prevision-auto-espana-2027/blob/main/notebooks/01_analisis_y_prevision_guiada.ipynb)
+
+He comprobado el recorrido local; todavía no he ejecutado la rama de Colab. El enlace facilita abrir el cuaderno, no demuestra una ejecución remota verificada.
+
 ### Una historia personal
 
 Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, quiero conectar mi experiencia con las herramientas de Data Science e IA. Me interesa anticipar cambios del mercado y explicar qué decisiones puedo fundamentar con una previsión.
@@ -127,6 +135,10 @@ Conecto este trabajo con [mi comparador documental RAG](https://github.com/Arace
 *Araceli Fradejas Muñoz · Proyecto académico personal · BIG school · 2026*
 
 ## English version
+
+### How I demonstrate and learn the process
+
+I provide a [guided executable notebook](notebooks/01_analisis_y_prevision_guiada.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have not executed the Colab branch or verified a fresh installation; I distinguish the opening link from a verified remote run.
 
 ### My project and personal motivation
 
