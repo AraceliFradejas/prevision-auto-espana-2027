@@ -76,8 +76,25 @@ def predict_model(history, origin, targets, candidate):
         horizon = max(month_number(m) - month_number(origin) for m in targets)
         all_future = np.asarray(fit.forecast(horizon)) * scale
         predictions = np.asarray([max(0.0, all_future[month_number(m) - month_number(origin) - 1]) for m in targets])
+        level = float(fit.level[-1] * scale)
+        trend = float(fit.trend[-1] * scale)
+        phi = float(fit.params['damping_trend'])
+        season = np.asarray(fit.season[-candidate['periodo']:]) * scale
+        parts = []
+        for target, prediction in zip(targets, predictions):
+            h = month_number(target) - month_number(origin)
+            trend_part = trend * sum(phi ** k for k in range(1, h + 1))
+            season_part = float(season[(h - 1) % candidate['periodo']])
+            unbounded = level + trend_part + season_part
+            if not np.isclose(max(0, unbounded), prediction, rtol=1e-8, atol=1e-6):
+                raise ValueError('Mi descomposición ETS no reconstruye la predicción')
+            parts.append({'mes': target, 'nivel': level, 'tendencia_amortiguada': trend_part,
+                          'estacionalidad': season_part,
+                          'correccion_no_negatividad': float(prediction - unbounded),
+                          'prediccion': float(prediction)})
         explanation = {'modelo': name, 'n_entrenamiento': len(y), 'escala': scale,
             'convergencia': True, 'avisos': [str(w.message) for w in caught],
+            'contribuciones': parts,
             'parametros': {k: float(v) for k, v in fit.params.items() if np.isscalar(v) and isinstance(v, (int, float, np.number)) and np.isfinite(v)}}
     else:
         raise ValueError(f'Candidato desconocido: {name}')
