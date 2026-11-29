@@ -15,7 +15,7 @@ Desarrollo este TFM a título personal y exclusivamente con fuentes públicas. N
 
 ## Cómo explico mi trabajo para la defensa
 
-He preparado una [memoria detallada en primera persona](docs/memoria_defensa.md) y su [versión editable en Word](docs/Memoria_defensa_Araceli_Proyecto1.docx). Explico la preparación de datos, los modelos, los cortes temporales y cada métrica con cálculos reproducibles, una relación con los conceptos del máster y preguntas de defensa. Conservo los números del ejemplo en [mi archivo de cálculos](docs/ejemplos_defensa.json).
+He preparado una [memoria detallada en primera persona](docs/memoria_defensa.md) y su [versión ampliada en Word con ENEB](docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx). Explico la preparación de datos, los modelos, los cortes temporales y cada métrica con cálculos reproducibles, una relación con los conceptos del máster y preguntas de defensa. Conservo los números del ejemplo en [mi archivo de cálculos](docs/ejemplos_defensa.json).
 
 He integrado [seis diagramas Mermaid editables](docs/flujos_mermaid.md). Este es mi esquema general:
 
@@ -147,3 +147,5 @@ Utilizaré exclusivamente información pública. No incorporaré datos internos 
 ## Cómo conecto mi formación anterior con este TFM
 
 He preparado [un mapa de conexiones con mis ejercicios de ENEB](docs/conexiones_eneb.md). Relaciono estrategia, CRISP-DM, trazabilidad, indicadores y gestión de proyectos con mi trabajo actual. Distingo ideas adaptadas, resultados comprobados y mejoras futuras.
+
+He integrado mis conexiones con ENEB en dos páginas adicionales de la memoria, incluyendo un flujo CRISP-DM. Para regenerar esta versión ejecuto `python src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx`. Conservo también la versión anterior.

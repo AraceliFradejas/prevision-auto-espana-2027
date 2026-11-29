@@ -175,7 +175,7 @@ def add_link(doc, label, url):
     para._p.append(link)
 
 
-def build(output):
+def build(output, integrar_eneb=False):
     doc = Document()
     section = doc.sections[0]
     section.page_width, section.page_height = Inches(8.5), Inches(11)
@@ -281,6 +281,30 @@ def build(output):
     ]
     for label, url in refs:
         add_link(doc, label, url)
+    if integrar_eneb:
+        doc.add_page_break()
+        doc.add_heading('Cómo integro mi formación de ENEB en este proyecto', level=1)
+        doc.add_paragraph('Mi formación en dirección de empresas, Big Data, Business Intelligence, marketing e IA empresarial complementa mi trayectoria en seguros. Recupero conceptos de mis ejercicios anteriores y los adapto a esta investigación. Elaboro una argumentación nueva, con datos públicos y resultados propios de este TFM; no incorporo enunciados, respuestas originales ni relatos de operativa interna.')
+        doc.add_heading('Qué decisiones fundamento con mis aprendizajes anteriores', level=2)
+        table(doc, [['Mi aprendizaje', 'Cómo lo aplico y qué evidencia conservo']] + [
+            ['Big Data y CRISP DM', 'Relaciono pregunta de negocio, comprensión, preparación, modelado, evaluación y operación conceptual.'],
+            ['Gestión de Datos y Bases de Datos', 'Identifico mes y propulsión y conservo URL, página, versión y hash de cada fuente.'],
+            ['Análisis e Interpretación de Datos', 'Distingo dispersión, error de estimación e incertidumbre de una predicción futura.'],
+            ['Business Intelligence', 'Defino unidades y denominadores y presento conjuntamente el error total y el del desglose.'],
+            ['Toma de Decisiones y Transformación Digital', 'Explico supuestos, escenarios, riesgos y condiciones antes de proponer el uso del resultado.'],
+            ['Project Management e IA Empresarial', 'Priorizo entregables verificables y separo funciones de consulta, evaluación y seguimiento.'],
+        ], [2.25, 4.65])
+        doc.add_heading('Cómo evito trasladar conclusiones que no he demostrado', level=2)
+        doc.add_paragraph('En mi ejercicio de estadística trabajé un intervalo de confianza de una media. En este proyecto predigo meses futuros con dependencia temporal: no traslado automáticamente aquel intervalo. Mis bandas empíricas mantienen las limitaciones que he explicado y no garantizan una cobertura futura del 90 %.')
+        doc.add_paragraph('Los objetivos de automatización, rapidez o impacto comercial de un caso académico anterior son antecedentes de diseño. No los presento como resultados medidos en seguros ni como ventas conseguidas. Tampoco convierto mi experiencia sectorial en evidencia de precisión del modelo.')
+        doc.add_page_break()
+        doc.add_heading('Cómo sitúo mi proceso dentro de CRISP DM', level=1)
+        doc.add_paragraph('Uso este marco para explicar el trabajo realizado y el seguimiento previsto. No modifico retrospectivamente mis candidatos ni reutilizo la reserva ya evaluada como una prueba nueva.')
+        picture(doc, ROOT / 'docs/diagramas_eneb/mi_proceso_crisp_dm.png', 'Relaciono las fases de mi trabajo con CRISP DM')
+        doc.add_paragraph('Mi aportación une criterio de negocio y comprobación técnica. Puedo explicar por qué una mejora del desglose resulta útil para estudiar la composición del mercado, aunque el modelo no mejore el total. Antes de utilizarlo en campañas o capacidad necesitaría validar su relación con demanda y contrataciones observadas.')
+        doc.add_paragraph('En el segundo proyecto trasladaré estos aprendizajes a un RAG de condicionados públicos. Evaluaré por separado la recuperación de cláusulas y la fidelidad de las respuestas. No doy por implementado ese sistema ni atribuyo coberturas a entidades sin comprobar sus documentos y versiones.')
+        add_link(doc, 'Consulto la guía CRISP DM de IBM', 'https://www.ibm.com/docs/en/SS3RA7_19.0.0/pdf/ModelerCRISPDM.pdf')
+        add_link(doc, 'Consulto mi mapa completo de conexiones con ENEB', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/trabajo/base-reproducible/docs/conexiones_eneb.md')
     for element in list(doc.styles.element.iter(qn('w:pBdr'))) + list(doc._element.iter(qn('w:pBdr'))):
         element.getparent().remove(element)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -291,4 +315,6 @@ def build(output):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'docs/Memoria_defensa_Araceli_Proyecto1.docx')
-    build(parser.parse_args().output)
+    parser.add_argument('--integrar-eneb', action='store_true', help='Añado dos páginas con mis conexiones de ENEB')
+    args = parser.parse_args()
+    build(args.output, args.integrar_eneb)
