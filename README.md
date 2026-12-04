@@ -12,6 +12,8 @@ Desarrollo una previsión mensual por tecnología de propulsión y exploro su re
 
 ## Versión en castellano
 
+[Mi presentación editable en Canva](docs/presentacion_canva.md) · 10 diapositivas con notas para mi vídeo; versión de trabajo pendiente de mi revisión personal.
+
 ### Cómo lo ejecuto y lo explico paso a paso
 
 He preparado [mi notebook guiado](notebooks/01_analisis_y_prevision_guiada.ipynb), con explicaciones en primera persona, código y salidas reales de una ejecución local. Ejecuto mis módulos y añado preguntas para practicar la defensa. Documento [cómo preparo el entorno y qué he comprobado](notebooks/README.md).
@@ -135,6 +137,8 @@ Conecto este trabajo con [mi comparador documental RAG](https://github.com/Arace
 *Araceli Fradejas Muñoz · Proyecto académico personal · BIG school · 2026*
 
 ## English version
+
+I provide an [editable Canva presentation](docs/presentacion_canva.md) with 10 slides and Spanish speaker notes for my video. I still need my personal review, rehearsal and recording.
 
 ### How I demonstrate and learn the process
 
