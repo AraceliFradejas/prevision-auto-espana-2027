@@ -18,3 +18,7 @@ Mi notebook es `notebooks/01_analisis_y_prevision_guiada.ipynb`. Lo he ejecutado
 Mantengo explícito que mi selección no supera la referencia estacional en el total y que mis escenarios no son ventas validadas de pólizas. No he entregado el TFM al campus.
 
 Conservo cifras y referencias públicas en Git. Mantengo fuera de Git los PDF completos, dependencias locales y salidas regenerables; no necesito claves API para este proyecto. Encuentro las instrucciones de reproducción en el README.
+
+## Mi actualización del 4 de diciembre
+
+Fijo como objetivo entregar antes del 14 de diciembre, con cierre previsto el día 13. Conservo el calendario y las comprobaciones pendientes en `docs/plan_entrega_diciembre.md`.
