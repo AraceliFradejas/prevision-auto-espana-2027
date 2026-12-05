@@ -1,0 +1,101 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "estado": "Cierro la validación técnica; mantengo mi revisión personal, vídeo y entrega pendientes.",
+  "codigo_validado_commit": "d51b4f8",
+  "origen_datos": "Snapshot público versionado; no realizo una nueva descarga o auditoría de todos los PDF en esta comprobación.",
+  "instalacion_limpia": {
+    "python": "3.12.16",
+    "sistema": "Darwin",
+    "arquitectura": "arm64",
+    "dependencias": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "pandas": "3.1.1",
+      "matplotlib": "3.11.2",
+      "nbclient": "0.11.0",
+      "nbformat": "5.11.1",
+      "ipykernel": "7.4.0"
+    }
+  },
+  "pip_check": "No broken requirements found",
+  "notebook_local": {
+    "celdas_codigo": 11,
+    "errores": 0,
+    "kernel_nuevo": true
+  },
+  "reproduccion_local": {
+    "autora": "Araceli Fradejas Muñoz",
+    "resultado": "compatible",
+    "seleccion_identica": true,
+    "pruebas": 14,
+    "tolerancias": {
+      "recuentos_y_metricas_en_turismos": 0.1,
+      "WAPE_y_cobertura": 1e-06
+    },
+    "diferencia_maxima_por_bloque": {
+      "metricas_reserva": 0,
+      "prevision_anual": 1.1641532182693481e-10,
+      "prevision_mensual": 0.0,
+      "bandas": 3.637978807091713e-12,
+      "escenarios": 2.3283064365386963e-10
+    },
+    "total_anual_2027": 1190194.474860758,
+    "criterio": "Compruebo compatibilidad numérica; no una nueva validación estadística ni ventas de pólizas."
+  },
+  "colab": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "celdas_codigo": 11,
+    "reinicio_tras_instalar": true,
+    "proceso": "He ejecutado el notebook por interfaz de Colab; conservo capturas originales. He observado y resuelto la discrepancia entre NumPy cargado e instalado reiniciando la sesión.",
+    "reproduccion": {
+      "resultado": "compatible",
+      "seleccion_identica": true,
+      "pruebas": 14,
+      "diferencia_maxima_por_bloque": {
+        "metricas_reserva": 0.007702256899392523,
+        "prevision_anual": 0.0011085005244240165,
+        "prevision_mensual": 0.0003510138703859411,
+        "bandas": 0.04753187790629454,
+        "escenarios": 0.00023965624859556556
+      },
+      "total_anual_2027": 1190194.4741661022
+    }
+  },
+  "tolerancias": {
+    "recuentos_y_metricas_en_turismos": 0.1,
+    "WAPE_y_cobertura": 1e-06
+  },
+  "sha256_entradas_codigo": {
+    "docs/snapshot_anfac.json": "ff7a2c795a1f78f3215c9700fb44ffad794d505891d08880738063e8e2361f9a",
+    "docs/protocolo_evaluacion.json": "ddced9ed477a3bdaebcb10016ab0d67369453e28f6d7faa7e8478339abf21ddd",
+    "docs/candidatos_modelos_v1.json": "8f6c82652728d6ef8b78c67de61c727e47b8b853885fe74d9ed3bc7616ad0824",
+    "docs/seleccion_modelos_v1.json": "ca837a412d3b27f19910377e48f356986d26bb77a665093f609859f919a00a39",
+    "src/verificar_reproduccion.py": "8576c87c585c76bf76ab2fc00006dcc0e53f15c9c738bfb55f569bdaf40a5beb"
+  },
+  "capturas": {
+    "01_control_versiones_antes_reinicio.png": "d0dd15bb1d387d06e67d68e3b7b407645bb2602438270cb922d62eb97e5554ba",
+    "02_entorno_versiones_colab.png": "1ca46fdf55a5028c98ce85b9e575936e9763c0004ef76bf0ae4ee5464c156662",
+    "03_metricas_reserva_colab.png": "7584c65387df24860565ed4dfda4a8c74101ac7c74a094e1dc66ef11c1f9ddb9",
+    "04_prevision_2027_colab.png": "bc812384ad6b9de6ada4f10d13a1a67db163eb08615aa627c545c8b86c237c34",
+    "05_contraste_integral_colab.png": "1f77ca64a8c124296f0eb4d6b524f514d567023fc2cde13b24808f95118c63a1",
+    "06_celda_final_reproduccion_colab.png": "5d25ae94306a28d876c0aaa89f66f8f7f9153c15836be02e2cbea80477258e51"
+  },
+  "limites": [
+    "No realizo una nueva evaluación estadística ni cambio modelos tras observar la reserva.",
+    "No garantizo valores futuros, causalidad ni cobertura probabilística.",
+    "Mantengo escenarios históricos de primas de 2024; no confirmo ranking primario ICEA 2025.",
+    "La comprobación remota permite pequeñas diferencias numéricas de plataforma explícitas.",
+    "Mi revisión personal y los materiales audiovisuales no quedan completados por estas pruebas."
+  ],
+  "memoria": {
+    "archivo": "docs/Memoria_defensa_Araceli_Proyecto1.docx",
+    "paginas_renderizadas_revisadas": 28,
+    "capturas_integradas": 4,
+    "capturas_originales_conservadas": 6,
+    "sha256": "1f4bf3efceff6e866d0c6ca5538c5e2a05664ae2385064653763c9814aa3e980"
+  }
+}

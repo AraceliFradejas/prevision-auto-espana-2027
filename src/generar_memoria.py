@@ -159,6 +159,7 @@ def picture(doc, path, caption):
 
 def add_link(doc, label, url):
     para = doc.add_paragraph()
+    para.paragraph_format.space_after = Pt(2)
     relation = doc.part.relate_to(url, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink', is_external=True)
     link = OxmlElement('w:hyperlink')
     link.set(qn('r:id'), relation)
@@ -219,6 +220,8 @@ def build(output, integrar_eneb=False):
             doc.add_heading(line[3:], level=1)
         elif line.startswith('### '):
             doc.add_heading(line[4:], level=2)
+        elif line == '<!-- pagebreak -->':
+            doc.add_page_break()
         elif line.startswith('<!-- equation:'):
             equation(doc, line.split(':')[1].split()[0])
         elif line.startswith('!['):
@@ -245,6 +248,7 @@ def build(output, integrar_eneb=False):
         else:
             doc.add_paragraph(clean(line))
         i += 1
+    doc.add_page_break()
     doc.add_heading('Anexo numérico para reproducir mi defensa', level=1)
     doc.add_paragraph('Conservo más decimales en los archivos de cálculo. Redondeo aquí para facilitar la lectura; pequeñas diferencias al sumar cifras impresas proceden de ese redondeo.')
     examples = json.loads((ROOT / 'docs/ejemplos_defensa.json').read_text())
@@ -267,7 +271,9 @@ def build(output, integrar_eneb=False):
     table(doc, [['Propulsión', 'Componente de mayor magnitud', 'Media absoluta en turismos']] +
           [[name, values[0]['componente'], number(values[0]['media_contribucion_absoluta'], 3)]
            for name, values in examples['importancia_componentes_2027'].items()], [1.3, 3.1, 2.5])
+    doc.add_page_break()
     doc.add_heading('Dónde consulto mis referencias públicas', level=1)
+    doc.add_paragraph('Identifico las fuentes de datos y los recursos metodológicos que sostienen mi trabajo. Conservo las URL concretas, páginas y hashes de cada informe mensual en mi snapshot; los enlaces siguientes permiten consultar los portales y la bibliografía. Mis pesos aseguradores son históricos y no equivalen a cuotas de nuevas pólizas ni a un ranking vigente. Distingo bibliotecas utilizadas de documentación conceptual: implemento Ridge con NumPy y consulto Scikit learn como referencia explicativa.')
     refs = [
         ('ANFAC y los informes mensuales de matriculaciones', 'https://anfac.com/category/notas-de-matriculacion/'),
         ('GCO y la tabla histórica de Autos 2024 en página PDF 42', 'https://www.gco.com/doc/esp/gco/anexos-10-a-19-del-folleto--/29102025_anexos_10_a_19_folleto.pdf'),
@@ -277,7 +283,7 @@ def build(output, integrar_eneb=False):
         ('Scikit learn y la explicación conceptual de Ridge', 'https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification'),
         ('Forecasting Principles and Practice y el suavizado exponencial', 'https://otexts.com/fpp3/exponential-smoothing.html'),
         ('Mermaid y los diagramas de flujo editables', 'https://mermaid.js.org/syntax/flowchart.html'),
-        ('Mi repositorio y sus resultados versionados', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/tree/trabajo/base-reproducible'),
+        ('Mi repositorio y sus resultados versionados', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/tree/main'),
     ]
     for label, url in refs:
         add_link(doc, label, url)
@@ -302,9 +308,9 @@ def build(output, integrar_eneb=False):
         doc.add_paragraph('Uso este marco para explicar el trabajo realizado y el seguimiento previsto. No modifico retrospectivamente mis candidatos ni reutilizo la reserva ya evaluada como una prueba nueva.')
         picture(doc, ROOT / 'docs/diagramas_eneb/mi_proceso_crisp_dm.png', 'Relaciono las fases de mi trabajo con CRISP DM')
         doc.add_paragraph('Mi aportación une criterio de negocio y comprobación técnica. Puedo explicar por qué una mejora del desglose resulta útil para estudiar la composición del mercado, aunque el modelo no mejore el total. Antes de utilizarlo en campañas o capacidad necesitaría validar su relación con demanda y contrataciones observadas.')
-        doc.add_paragraph('En el segundo proyecto trasladaré estos aprendizajes a un RAG de condicionados públicos. Evaluaré por separado la recuperación de cláusulas y la fidelidad de las respuestas. No doy por implementado ese sistema ni atribuyo coberturas a entidades sin comprobar sus documentos y versiones.')
+        doc.add_paragraph('En el segundo proyecto he implementado un RAG de condicionados públicos y comparado versiones en desarrollo. Mantengo pendientes su contraste semántico completo y su test separado. Distingo recuperación de cláusulas de fidelidad de las respuestas y no atribuyo coberturas sin comprobar producto, documento y versión.')
         add_link(doc, 'Consulto la guía CRISP DM de IBM', 'https://www.ibm.com/docs/en/SS3RA7_19.0.0/pdf/ModelerCRISPDM.pdf')
-        add_link(doc, 'Consulto mi mapa completo de conexiones con ENEB', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/trabajo/base-reproducible/docs/conexiones_eneb.md')
+        add_link(doc, 'Consulto mi mapa completo de conexiones con ENEB', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/main/docs/conexiones_eneb.md')
     for element in list(doc.styles.element.iter(qn('w:pBdr'))) + list(doc._element.iter(qn('w:pBdr'))):
         element.getparent().remove(element)
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -53,8 +53,8 @@
     "Revisaré personalmente las decisiones y ensayaré su explicación antes de defender el trabajo.",
     "Mantengo pendiente contrastar la tabla primaria completa de grupos de Autos de 2025; por ahora identifico explícitamente los pesos históricos de 2024.",
     "Revisaré los materiales de presentación preparados en local, completaré el vídeo y comprobaré duración y canal de entrega.",
-    "Completaré el segundo proyecto antes de considerar concluida la entrega del TFM."
+    "Completaré el proyecto 2 antes de considerar terminada la entrega conjunta del TFM."
   ],
-  "cierre_tecnico": "He completado mi primera versión técnica reproducible y preparado la memoria ampliada de 23 páginas. No he finalizado la entrega ni los materiales de defensa.",
+  "cierre_tecnico": "He completado la instalación limpia, las 11 celdas del notebook en local y Colab, las 14 pruebas y la reproducción integral; documento el cierre y sus capturas en validacion_tecnica_final.md.",
   "ranking_2025": "Lo mantengo como mejora pendiente de contraste, no como requisito obligatorio del enunciado. Mis escenarios utilizan explícitamente pesos históricos de 2024."
 }

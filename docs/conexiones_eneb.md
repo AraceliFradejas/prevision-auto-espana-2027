@@ -83,4 +83,4 @@ Algunos ejercicios mezclan razonamientos académicos con referencias a experienc
 
 ## Cómo lo contaría en mi defensa
 
-Mi TFM conecta mi trayectoria en seguros con mi formación de dirección de empresas, analítica e IA. De ENEB recupero una forma de pensar el problema: destinatario, decisión, proceso, indicador y riesgo. En BIG school concreto esa perspectiva mediante datos públicos, código reproducible y evaluación. Distingo lo que he implementado en la previsión, lo que desarrollaré en el RAG y lo que planteo como evolución futura.
+Mi TFM conecta mi trayectoria en seguros con mi formación de dirección de empresas, analítica e IA. De ENEB recupero una forma de pensar el problema: destinatario, decisión, proceso, indicador y riesgo. En BIG school concreto esa perspectiva mediante datos públicos, código reproducible y evaluación. Distingo lo que he implementado en la previsión, lo que he implementado y mantengo pendiente de validar en el RAG y lo que planteo como evolución futura.

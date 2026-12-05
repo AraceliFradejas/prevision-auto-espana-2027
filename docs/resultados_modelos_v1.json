@@ -386,5 +386,6 @@
       "No dispongo todavía de intervalos de predicción evaluados.",
       "Mi estimación describe matriculaciones, no ventas de seguros."
     ]
-  }
+  },
+  "nota_cierre_2026_12_05": "Conservo las métricas y estimaciones de la evaluación puntual original. Las menciones a intervalos pendientes describen esa etapa; documento las bandas empíricas posteriores en resultados_bandas_escenarios_v1.json y la reproducción final en validacion_tecnica_final.json. No garantizo cobertura futura."
 }

@@ -364,3 +364,42 @@ python -m unittest discover -s tests -v
 Consulto `docs/snapshot_anfac.json` para las cifras originales y su procedencia, `docs/ejemplos_defensa.json` para los ejemplos numéricos de esta memoria y los archivos `docs/resultados_modelos_v1.json` y `docs/resultados_bandas_escenarios_v1.json` para resultados versionados. Los CSV detallados se regeneran en `results/`.
 
 Me apoyo en ANFAC para las observaciones; en los documentos públicos de GCO y Línea Directa para los supuestos históricos; en la documentación de NumPy y Statsmodels para la implementación; y en Forecasting Principles and Practice para la interpretación del suavizado. Los conceptos de EDA, regresión, series temporales, métricas y explicabilidad se relacionan con los bloques estudiados del máster. No incorporo material docente restringido al repositorio.
+
+
+<!-- pagebreak -->
+## Cómo cierro y documento la reproducción técnica
+
+El 5 de diciembre de 2026 he completado el notebook de 11 celdas en una instalación limpia local y en Google Colab, con 14 pruebas sin fallos. Regenero comparación, reserva, previsión, bandas y escenarios. Conservo el código comprobado en el commit d51b4f8 y el registro en docs/validacion_tecnica_final.json. No presento esta comprobación como una nueva evaluación estadística.
+
+Mi entorno local utiliza Python 3.12.16; el remoto utiliza Python 3.13.18. En ambos cargo NumPy 2.5.5 y pandas 3.1.1. He resuelto una discrepancia inicial entre bibliotecas cargadas e instaladas reiniciando la sesión de Colab; el cuaderno detecta esa situación y detiene la ejecución para evitar una mezcla silenciosa.
+
+![Evidencia 1. Capturo mi entorno real de Colab, con revisión de código y versiones cargadas después del reinicio. Fecha: 5 de diciembre de 2026.](evidencias/cierre_tecnico_2026_12_05/02_entorno_versiones_colab.png)
+
+Conservo los PNG originales sin retocar sus píxeles. La imagen documenta una ejecución concreta, no garantiza el comportamiento de futuras versiones del servicio. No he repetido en este cierre la descarga y auditoría visual de todos los PDF: parto del snapshot público versionado y auditado previamente.
+
+<!-- pagebreak -->
+### Cómo compruebo las métricas de reserva
+
+En Colab reconstruyo las métricas desde observaciones y predicciones. La selección obtiene MAE aproximado de 7.754,80 turismos por mes y WAPE de 7,67 %. Mantengo la referencia estacional de 6,03 % y no presento la reproducción como una mejora del total.
+
+![Evidencia 2. Capturo el código, la tabla de reserva y el cálculo de MAE y WAPE ejecutados en Colab. Mantengo visibles las referencias comparables.](evidencias/cierre_tecnico_2026_12_05/03_metricas_reserva_colab.png)
+
+He obtenido pequeñas diferencias de coma flotante entre plataformas. En el bloque de métricas de reserva, la diferencia absoluta máxima es 0,007703. Registro el valor completo en el informe y uso tolerancias declaradas; no modifico los resultados de referencia para hacerlos coincidir.
+
+<!-- pagebreak -->
+### Cómo compruebo los doce meses de previsión
+
+Regenero las doce filas mensuales por propulsión y el total anual. En local obtengo 1.190.194,474861 turismos y en Colab 1.190.194,474166. Ambas ejecuciones producen 1.190.194 al redondear a unidades. Las cifras son estimaciones, no observaciones de 2027 ni pólizas vendidas.
+
+![Evidencia 3. Capturo la tabla de enero a diciembre de 2027 y su total anual redondeado, con las etiquetas de propulsión y mes.](evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png)
+
+La mayor diferencia mensual observada es 0,000352 turismos y la mayor diferencia entre agregados anuales por serie es 0,001109. Conservo la misma selección por propulsión en ambos entornos.
+
+<!-- pagebreak -->
+### Cómo acepto la reproducción y delimito el cierre
+
+Mi verificador regenera las cinco fases, ejecuta las 14 pruebas y compara valores con los archivos documentados. Declaro tolerancias absolutas de 0,1 en recuentos y métricas en turismos y 0,000001 en WAPE y cobertura. En Colab la mayor diferencia del diagnóstico de bandas es 0,047532, dentro de la tolerancia de recuentos. No sumo diferencias de unidades distintas para construir un indicador de calidad.
+
+![Evidencia 4. Capturo la celda 11 completada y el informe de compatibilidad, selección idéntica, 14 pruebas y diferencias por bloque.](evidencias/cierre_tecnico_2026_12_05/06_celda_final_reproduccion_colab.png)
+
+Con estas comprobaciones cierro el alcance técnico del proyecto 1. Mantengo mi revisión personal, los materiales audiovisuales y el envío al campus pendientes. Mi reproducción no acredita ventas, precisión futura, cobertura garantizada de bandas o un despliegue productivo. Los guiones de preparación del vídeo permanecen fuera del repositorio.

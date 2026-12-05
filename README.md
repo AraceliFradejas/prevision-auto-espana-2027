@@ -6,7 +6,7 @@ Desarrollo una previsión mensual por tecnología de propulsión y exploro su re
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 5 de diciembre de 2026.** He completado una primera versión técnica con 70 meses de datos, comparación de modelos, evaluación temporal, escenarios y memoria. He comprobado 14 pruebas. Mantengo pendientes mi revisión personal, la ejecución remota en Colab, el vídeo y el cierre de entrega. Conservo el código y la documentación técnica en `main`; no he enviado el TFM al campus.
+**Mi versión actual — 5 de diciembre de 2026.** He cerrado técnicamente el proyecto: 70 meses de datos, comparación, evaluación temporal, escenarios y memoria. He comprobado instalación limpia, 11 celdas del notebook localmente y en Colab, 14 pruebas y reproducción de resultados. Mantengo pendientes mi revisión personal, el vídeo y la entrega. Conservo el código y la documentación técnica en `main`; no he enviado el TFM al campus.
 
 [Mi memoria en Word](docs/Memoria_defensa_Araceli_Proyecto1.docx) · [Mi memoria en texto](docs/memoria_defensa.md) · [Mis resultados](docs/comparacion_modelos.md) · [Mi estado de validación](docs/estado_validacion.md)
 
@@ -21,7 +21,7 @@ He preparado [mi notebook guiado](notebooks/01_analisis_y_prevision_guiada.ipynb
 
 [![Abro en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/prevision-auto-espana-2027/blob/main/notebooks/01_analisis_y_prevision_guiada.ipynb)
 
-He comprobado el recorrido local; todavía no he ejecutado la rama de Colab. El enlace facilita abrir el cuaderno, no demuestra una ejecución remota verificada.
+He comprobado el recorrido local con instalación limpia y una ejecución real de Colab. Documento las versiones, diferencias numéricas y capturas en [mi validación técnica final](docs/validacion_tecnica_final.md). Si Colab conserva versiones cargadas anteriores a la instalación, reinicio la sesión y ejecuto todo.
 
 ### Una historia personal
 
@@ -92,6 +92,7 @@ python src/evaluar_seleccion.py
 python src/incertidumbre.py
 python src/escenarios_aseguradores.py
 python -m unittest discover -s tests -v
+python src/verificar_reproduccion.py
 ```
 
 Reproduzco las cifras desde el snapshot incluido, sin claves API. Genero tablas en `data/processed/` y salidas en `results/`, excluidas de Git. No reemplazo automáticamente la selección congelada después de ver la reserva. En mis 14 pruebas compruebo, entre otros riesgos, invariancia frente a datos futuros, reconstrucción de contribuciones y conservación de volumen.
@@ -113,7 +114,7 @@ python src/graficos_memoria.py
 python src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1.docx
 ```
 
-Necesito Matplotlib para los gráficos. He renderizado y revisado la versión Word de 23 páginas; una regeneración posterior requiere revisar de nuevo su presentación.
+Necesito Matplotlib para los gráficos. Conservo mi memoria Word con las evidencias del cierre técnico; reviso su presentación renderizada tras regenerarla.
 
 ### Cómo encuentro mi documentación
 
@@ -142,7 +143,7 @@ Conecto este trabajo con [mi comparador documental RAG](https://github.com/Arace
 
 ### How I demonstrate and learn the process
 
-I provide a [guided executable notebook](notebooks/01_analisis_y_prevision_guiada.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have not executed the Colab branch or verified a fresh installation; I distinguish the opening link from a verified remote run.
+I provide a [guided executable notebook](notebooks/01_analisis_y_prevision_guiada.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have verified a fresh local installation and a real Colab run of all 11 code cells, including the 14 checks and the end-to-end reproduction verifier. I document numerical tolerances and original screenshots in my [technical validation record](docs/validacion_tecnica_final.md).
 
 ### My project and personal motivation
 
@@ -150,7 +151,7 @@ I develop a monthly forecast of new passenger-car registrations in Spain for 202
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to connect my professional experience with Data Science and AI. I focus on reproducible decisions, clear assumptions and measurable errors. I distinguish vehicle registrations from hypothetical opportunities and actual policy sales. I undertake this academic project personally and do not claim endorsement or validation by my employer.
 
-I have completed a first technical version, including data auditing, model comparison, temporal evaluation, scenarios and a 23-page Word report. I have checked 14 tests. I still need to complete my personal review, remote Colab verification, video and final submission. I maintain the code and technical documentation on `main`; I have not submitted it to the campus.
+I have completed the technical scope, including data auditing, model comparison, temporal evaluation, scenarios and my Word report with execution evidence. I have verified 14 checks, a clean installation and the notebook locally and in Colab. My personal review, video and submission remain pending. I maintain the code and technical documentation on `main`; I have not submitted it to the campus.
 
 ### What I built and measured
 

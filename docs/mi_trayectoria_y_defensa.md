@@ -4,7 +4,7 @@ Soy Araceli Fradejas Muñoz. Llevo más de 27 años de trayectoria en Línea Dir
 
 ## Qué hilo conductor doy a mis proyectos
 
-Quiero comprender mejor la oportunidad comercial del seguro de Autos y explicar con evidencia el producto que se ofrece. En el primer proyecto estudio el mercado de vehículos nuevos y su estacionalidad. En el segundo desarrollaré una consulta comparativa de condicionados públicos con respuestas trazables.
+Quiero comprender mejor la oportunidad comercial del seguro de Autos y explicar con evidencia el producto que se ofrece. En el primer proyecto estudio el mercado de vehículos nuevos y su estacionalidad. En el segundo he implementado una consulta de condicionados públicos con respuestas citadas; mantengo su validación semántica y test pendientes.
 
 Mi experiencia me ayuda a formular preguntas relevantes y a valorar si un resultado se entiende y puede apoyar una decisión. Justifico la calidad técnica mediante fuentes, cálculos y evaluación; no la doy por demostrada por mi antigüedad en el sector.
 
@@ -22,7 +22,7 @@ He elegido dos preguntas vinculadas con el seguro de Autos. La primera es cómo 
 
 En el primer proyecto he construido un proceso reproducible con datos públicos de matriculaciones. Mi evaluación muestra una mejora en el desglose por propulsión y un resultado peor en el total frente a una referencia estacional sencilla. Presento ambos porque necesito saber para qué sirve cada resultado antes de utilizarlo en una decisión.
 
-En el segundo proyecto desarrollaré un RAG con citas y evaluación de sus respuestas. Mi objetivo es que la tecnología ayude a comprender la documentación y reconozca cuándo no tiene evidencia suficiente.
+En el segundo proyecto he implementado un RAG con citas y evaluaciones de desarrollo; su cierre semántico y test siguen pendientes. Mi objetivo es que la tecnología ayude a comprender la documentación y reconozca cuándo no tiene evidencia suficiente.
 
 Mi experiencia orienta el problema; los datos y la evaluación sostienen las conclusiones. Desarrollo ambos proyectos a título personal y utilizo exclusivamente fuentes públicas.
 
@@ -34,7 +34,7 @@ Incluyo Línea Directa como referencia por mi vinculación profesional. Aplico l
 
 En mi publicación sobre KelseTS Talks describo mi recorrido por proyectos de negocio, transformación digital y experiencia de cliente, con definición de requisitos y colaboración con equipos tecnológicos. Conecto esa experiencia con la formulación del problema, la documentación del proceso y la definición de criterios de evaluación de mis dos proyectos. [Consulto mi publicación sobre negocio y desarrollo](https://es.linkedin.com/posts/araceli-fradejas-munoz-transformaciondigital_proyectos-transformaci%C3%B3ndigital-customerexperience-activity-7523270633338773505-nlJO).
 
-He compartido públicamente mi participación en una formación en Google en la que construimos un agente RAG con Gemini CLI y ADK. La relaciono con mi interés por recuperación documental y agentes; distingo aquella experiencia formativa del RAG de condicionados que todavía desarrollaré y evaluaré para este TFM. [Consulto mi publicación sobre la formación RAG](https://es.linkedin.com/posts/araceli-fradejas-munoz-transformaciondigital_ia-rag-geminicli-activity-7397242488232493056-ckko).
+He compartido públicamente mi participación en una formación en Google en la que construimos un agente RAG con Gemini CLI y ADK. La relaciono con mi interés por recuperación documental y agentes; distingo aquella experiencia formativa del RAG de condicionados implementado para este TFM, cuya evaluación final todavía debo completar. [Consulto mi publicación sobre la formación RAG](https://es.linkedin.com/posts/araceli-fradejas-munoz-transformaciondigital_ia-rag-geminicli-activity-7397242488232493056-ckko).
 
 También he divulgado en el Talent Day de MIOTI el trabajo en proyectos de IA de Línea Directa. Esa experiencia de comunicación me sirve como referencia para explicar el TFM a una audiencia que necesita comprender tanto su utilidad como sus límites. [Consulto mi publicación sobre MIOTI](https://es.linkedin.com/posts/araceli-fradejas-munoz-transformaciondigital_ia-talentday-mioti-activity-7265480170256420865-Ek9K).
 

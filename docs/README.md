@@ -12,6 +12,7 @@ Soy Araceli Fradejas Muñoz. Organizo mi documentación en una única ruta de le
 | Mis cálculos explicados | [Ejemplos numéricos](ejemplos_defensa.json) · [Diagramas](flujos_mermaid.md) |
 | Mi operación propuesta | [Operación conceptual](operacion_conceptual.md) |
 | Mi reproducción | [Notebook](../notebooks/01_analisis_y_prevision_guiada.ipynb) · [Preparación](../notebooks/README.md) |
+| Mi cierre técnico reproducido | [Registro y capturas](validacion_tecnica_final.md) · [Registro numérico](validacion_tecnica_final.json) |
 | Mi alcance comprobado | [Estado de validación](estado_validacion.md) |
 
 Conservo los protocolos y resultados con identificadores de versión porque documentan experimentos reproducibles, no porque sean borradores alternativos de entrega. Distingo documentación consolidada de trabajo académico completamente validado: mantengo las limitaciones y comprobaciones pendientes explícitas.

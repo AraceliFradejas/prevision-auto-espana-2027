@@ -1,4 +1,4 @@
-# Fijo mi entorno de modelado comprobado con Python 3.12.14.
+# Fijo mi entorno de modelado, comprobado con Python 3.12.16 local y 3.13.18 en Colab.
 formulaic==1.2.2
 interface_meta==2.0.1
 narwhals==2.29.0
