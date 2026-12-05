@@ -10,7 +10,7 @@ python -m pip install -r requirements-modelos.txt -r requirements-notebooks.txt
 
 Abro el cuaderno en Jupyter o en un editor con soporte para notebooks y selecciono ese entorno como kernel. `ipykernel` prepara el kernel, no instala por sí solo la aplicación JupyterLab. Si necesito esa aplicación la instalo por separado.
 
-He ejecutado las 11 celdas del cuaderno completo en un kernel local nuevo con instalación limpia y en Google Colab. He repetido allí el recorrido después de reiniciar para cargar las versiones instaladas. La última celda regenera las cinco fases del análisis, ejecuta las 14 pruebas y compara resultados con tolerancias explícitas. Conservo [mi registro de cierre y capturas](../docs/validacion_tecnica_final.md). Si el control detecta bibliotecas cargadas distintas de las instaladas, reinicio la sesión y ejecuto todo.
+He ejecutado las 11 celdas del cuaderno completo en un kernel local nuevo con instalación limpia y en Google Colab. He repetido allí el recorrido después de reiniciar para cargar las versiones instaladas. La última celda regenera las cinco fases del análisis, ejecuta las 14 pruebas y compara resultados con tolerancias explícitas. Conservo [mi registro de cierre y capturas](../docs/memoria_defensa.md#comprobación-técnica-y-evidencias-de-colab). Si el control detecta bibliotecas cargadas distintas de las instaladas, reinicio la sesión y ejecuto todo.
 
 No necesito claves API. Regenero salidas en `results/notebook/`, ignoradas por Git, sin reemplazar mi selección congelada en `docs/`. No presento el ajuste de los modelos como prueba de que superen la referencia; comparo sus errores.
 
@@ -20,4 +20,4 @@ He tomado como referencia el enfoque pedagógico de mi capstone anterior, con ex
 
 He añadido una duodécima celda de código que calcula la sensibilidad con `escenarios_politicas.py`, muestra los resultados y dibuja su gráfico. He ejecutado las doce celdas actuales localmente sin errores y las dieciocho pruebas de la versión ampliada. Mantengo la versión compartida sin salidas para ejecutarla de nuevo. La ejecución de once celdas en Colab y catorce pruebas que describo arriba corresponde al cierre original; no afirmo ejecución remota de la nueva celda.
 
-No atribuyo una elasticidad ni una probabilidad a un partido. Distingo una variación hipotética de demanda de un cambio de renta familiar. Explico fuentes y supuestos en [mi escenario económico](../docs/escenario_postelectoral_2027.md).
+No atribuyo una elasticidad ni una probabilidad a un partido. Distingo una variación hipotética de demanda de un cambio de renta familiar. Explico fuentes y supuestos en [mi escenario económico](../docs/memoria_defensa.md#ampliación-sensibilidad-económica-posterior-al-29n).

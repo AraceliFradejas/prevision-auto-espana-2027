@@ -92,3 +92,7 @@ flowchart TD
 ```
 
 [Consulto el archivo editable](diagramas/06_seguimiento_conceptual.mmd)
+
+## Sensibilidad económica posterior al 29N
+
+Conservo el flujo de esta ampliación en [su archivo Mermaid](diagramas/07_sensibilidad_economica.mmd).

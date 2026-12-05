@@ -13,4 +13,4 @@ He capturado estas pantallas directamente durante mis comprobaciones. Conservo l
 | [05 · Contraste](05_contraste_integral_colab.png) | Registro diferencias numéricas por bloque y resultado compatible. | No equivale a nueva validación estadística. |
 | [06 · Celda final](06_celda_final_reproduccion_colab.png) | Muestro la celda 11 completada y el informe de selección y 14 pruebas. | No sustituye la revisión personal de mi memoria. |
 
-Abro el [registro completo](../../validacion_tecnica_final.md) para interpretar tolerancias y límites. Las pequeñas diferencias de plataforma están documentadas. Mantengo separados el incidente previo al reinicio y la ejecución final.
+Abro el [registro completo](../../memoria_defensa.md#comprobación-técnica-y-evidencias-de-colab) para interpretar tolerancias y límites. Las pequeñas diferencias de plataforma están documentadas. Mantengo separados el incidente previo al reinicio y la ejecución final.

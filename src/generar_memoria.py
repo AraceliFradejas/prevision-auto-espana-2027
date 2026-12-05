@@ -176,7 +176,7 @@ def add_link(doc, label, url):
     para._p.append(link)
 
 
-def build(output, integrar_eneb=False):
+def build(output):
     doc = Document()
     section = doc.sections[0]
     section.page_width, section.page_height = Inches(8.5), Inches(11)
@@ -206,7 +206,7 @@ def build(output, integrar_eneb=False):
     footer._p.append(field)
     doc.core_properties.author = 'Araceli Fradejas Muñoz'
     doc.core_properties.last_modified_by = 'Araceli Fradejas Muñoz'
-    doc.core_properties.title = 'Cómo calculo mis previsiones de matriculaciones y mis escenarios de seguros para 2027'
+    doc.core_properties.title = 'Previsión de matriculaciones de turismos en España para 2027'
     lines = (ROOT / 'docs/memoria_defensa.md').read_text().splitlines()
     i = 0
     while i < len(lines):
@@ -249,30 +249,30 @@ def build(output, integrar_eneb=False):
             doc.add_paragraph(clean(line))
         i += 1
     doc.add_page_break()
-    doc.add_heading('Anexo numérico para reproducir mi defensa', level=1)
+    doc.add_heading('Anexo numérico: reconstrucción de los cálculos', level=1)
     doc.add_paragraph('Conservo más decimales en los archivos de cálculo. Redondeo aquí para facilitar la lectura; pequeñas diferencias al sumar cifras impresas proceden de ese redondeo.')
     examples = json.loads((ROOT / 'docs/ejemplos_defensa.json').read_text())
-    doc.add_heading('Cómo transformo las cinco entradas de BEV en enero de 2027', level=2)
+    doc.add_heading('Transformación de las cinco entradas de BEV en enero de 2027', level=2)
     steps = examples['ridge_BEV_enero_2027']['pasos']
     table(doc, [['Variable', 'Entrada', 'Media train', 'Desviación train']] +
           [[r['variable'], number(r['valor_original'], 6), number(r['media_train'], 6), number(r['desviacion_train'], 6)] for r in steps], [1.65, 1.55, 1.85, 1.85])
     doc.add_paragraph('Resto a cada entrada su media y divido por la desviación. Multiplico el resultado estandarizado por el coeficiente para obtener la contribución en turismos.')
     table(doc, [['Variable', 'Estandarizada', 'Coeficiente', 'Contribución']] +
           [[r['variable'], number(r['valor_estandarizado'], 6), number(r['coeficiente'], 6), number(r['contribucion'], 6)] for r in steps], [1.65, 1.75, 1.75, 1.75])
-    doc.add_heading('Cómo obtengo los diez errores del total en 2026', level=2)
+    doc.add_heading('Errores mensuales del total en la reserva de 2026', level=2)
     errors = examples['errores_total_reserva']
     table(doc, [['Mes', 'Observado', 'Predicción', 'Error con signo']] +
           [[r['mes'], number(r['observado'], 0), number(r['prediccion'], 3), number(r['error'], 3)] for r in errors], [1.05, 1.6, 2.1, 2.15])
     table(doc, [['Mes', 'Error absoluto', 'Error cuadrado']] +
           [[r['mes'], number(r['error_absoluto'], 3), number(r['error_cuadrado'], 3)] for r in errors], [1.05, 2.65, 3.2])
     doc.add_paragraph('Divido la suma de errores absolutos por diez para calcular MAE. La divido por el volumen observado para calcular WAPE. Para RMSE divido la suma de cuadrados por diez y tomo la raíz cuadrada.')
-    doc.add_heading('Qué componentes pesan más en mis predicciones de 2027', level=2)
+    doc.add_heading('Contribuciones de los componentes en 2027', level=2)
     doc.add_paragraph('Calculo la media de las contribuciones absolutas en los doce meses de 2027, excluyendo el nivel o intercepto y la corrección de no negatividad. Utilizo esta medida como descripción del modelo, sin atribuir causalidad ni equipararla con una pérdida de rendimiento al retirar variables.')
     table(doc, [['Propulsión', 'Componente de mayor magnitud', 'Media absoluta en turismos']] +
           [[name, values[0]['componente'], number(values[0]['media_contribucion_absoluta'], 3)]
            for name, values in examples['importancia_componentes_2027'].items()], [1.3, 3.1, 2.5])
     doc.add_page_break()
-    doc.add_heading('Dónde consulto mis referencias públicas', level=1)
+    doc.add_heading('Referencias públicas y bibliografía', level=1)
     doc.add_paragraph('Identifico las fuentes de datos y los recursos metodológicos que sostienen mi trabajo. Conservo las URL concretas, páginas y hashes de cada informe mensual en mi snapshot; los enlaces siguientes permiten consultar los portales y la bibliografía. Mis pesos aseguradores son históricos y no equivalen a cuotas de nuevas pólizas ni a un ranking vigente. Distingo bibliotecas utilizadas de documentación conceptual: implemento Ridge con NumPy y consulto Scikit learn como referencia explicativa.')
     refs = [
         ('ANFAC y los informes mensuales de matriculaciones', 'https://anfac.com/category/notas-de-matriculacion/'),
@@ -288,12 +288,12 @@ def build(output, integrar_eneb=False):
         ('Vox, programa de 2026, páginas PDF 9, 11, 12 y 51', 'https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf'),
         ('Banco de España, factores de consumo de los hogares, 28 de enero de 2025', 'https://www.bde.es/wbe/es/publicaciones/analisis-economico-investigacion/boletin-economico/2025t5-articulo-01-algunos-factores-explicativos-de-la-debilidad-del-consumo-de-los-hogares-despues-de-la-pandemia.html'),
         ('BCE, consumo, ahorro e incertidumbre, Boletín Económico 1 de 2026, páginas PDF 15 a 19', 'https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesBCE/BoletinEconomicoBCE/2026/Fich/bebce2601-2.pdf'),
-        ('Mi escenario postelectoral, fórmulas, fuentes y límites', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/main/docs/escenario_postelectoral_2027.md'),
+        ('Mi escenario postelectoral, fórmulas, fuentes y límites', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/main/docs/memoria_defensa.md#ampliación-sensibilidad-económica-posterior-al-29n'),
     ]
     for label, url in refs:
         add_link(doc, label, url)
     doc.add_page_break()
-    doc.add_heading('Cómo documento las fuentes de mi escenario posterior al 29N', level=1)
+    doc.add_heading('Referencias del escenario posterior al 29N', level=1)
     evidence = json.loads((ROOT / 'docs/referencias_escenario_postelectoral.json').read_text())
     doc.add_paragraph('Identifico cada referencia con un código para poder relacionarla con mi análisis. Distingo propuestas oficiales, estudios económicos y noticias de contexto. Todas las referencias tienen fecha de consulta 5 de diciembre de 2026. No atribuyo a estas fuentes los porcentajes de sensibilidad que he elegido como hipótesis propias [H01].')
     doc.add_paragraph(evidence['base_numerica'])
@@ -309,33 +309,32 @@ def build(output, integrar_eneb=False):
             run = doc.add_paragraph().add_run(source['sha256'])
             run.font.name = 'Courier New'
             run.font.size = Pt(8)
-    doc.add_heading('H01. Cómo identifico mis hipótesis numéricas propias', level=2)
+    doc.add_heading('H01. Supuestos numéricos de la sensibilidad', level=2)
     doc.add_paragraph('Elijo cambios netos de demanda de −5 %, −2 %, 0 %, +2 % y +5 %, y perfiles de transmisión todo el año o solo julio–diciembre. Mantengo pesos de mezcla iguales a uno por defecto. Ningún programa o noticia de mi registro estima esos porcentajes de matriculaciones ni fija julio como fecha efectiva. No los interpreto como probabilidades, elasticidades estimadas o intervalos de confianza.')
     doc.add_paragraph('Calculo las cifras condicionadas con mi base estadística y mi fórmula. Estas fuentes contextualizan mecanismos, sin estimar un efecto electoral.')
-    if integrar_eneb:
-        heading = doc.add_heading('Cómo integro mi formación de ENEB en este proyecto', level=1)
-        heading.paragraph_format.page_break_before = True
-        doc.add_paragraph('Mi formación en dirección de empresas, Big Data, Business Intelligence, marketing e IA empresarial complementa mi trayectoria en seguros. Recupero conceptos de mis ejercicios anteriores y los adapto a esta investigación. Elaboro una argumentación nueva, con datos públicos y resultados propios de este TFM; no incorporo enunciados, respuestas originales ni relatos de operativa interna.')
-        doc.add_heading('Qué decisiones fundamento con mis aprendizajes anteriores', level=2)
-        table(doc, [['Mi aprendizaje', 'Cómo lo aplico y qué evidencia conservo']] + [
-            ['Big Data y CRISP DM', 'Relaciono pregunta de negocio, comprensión, preparación, modelado, evaluación y operación conceptual.'],
-            ['Gestión de Datos y Bases de Datos', 'Identifico mes y propulsión y conservo URL, página, versión y hash de cada fuente.'],
-            ['Análisis e Interpretación de Datos', 'Distingo dispersión, error de estimación e incertidumbre de una predicción futura.'],
-            ['Business Intelligence', 'Defino unidades y denominadores y presento conjuntamente el error total y el del desglose.'],
-            ['Toma de Decisiones y Transformación Digital', 'Explico supuestos, escenarios, riesgos y condiciones antes de proponer el uso del resultado.'],
-            ['Project Management e IA Empresarial', 'Priorizo entregables verificables y separo funciones de consulta, evaluación y seguimiento.'],
-        ], [2.25, 4.65])
-        doc.add_heading('Cómo evito trasladar conclusiones que no he demostrado', level=2)
-        doc.add_paragraph('En mi ejercicio de estadística trabajé un intervalo de confianza de una media. En este proyecto predigo meses futuros con dependencia temporal: no traslado automáticamente aquel intervalo. Mis bandas empíricas mantienen las limitaciones que he explicado y no garantizan una cobertura futura del 90 %.')
-        doc.add_paragraph('Los objetivos de automatización, rapidez o impacto comercial de un caso académico anterior son antecedentes de diseño. No los presento como resultados medidos en seguros ni como ventas conseguidas. Tampoco convierto mi experiencia sectorial en evidencia de precisión del modelo.')
-        doc.add_page_break()
-        doc.add_heading('Cómo sitúo mi proceso dentro de CRISP DM', level=1)
-        doc.add_paragraph('Uso este marco para explicar el trabajo realizado y el seguimiento previsto. No modifico retrospectivamente mis candidatos ni reutilizo la reserva ya evaluada como una prueba nueva.')
-        picture(doc, ROOT / 'docs/diagramas_eneb/mi_proceso_crisp_dm.png', 'Relaciono las fases de mi trabajo con CRISP DM')
-        doc.add_paragraph('Mi aportación une criterio de negocio y comprobación técnica. Puedo explicar por qué una mejora del desglose resulta útil para estudiar la composición del mercado, aunque el modelo no mejore el total. Antes de utilizarlo en campañas o capacidad necesitaría validar su relación con demanda y contrataciones observadas.')
-        doc.add_paragraph('En el segundo proyecto he implementado un RAG de condicionados públicos y ejecutado una prueba reservada después de congelar el código. Conservo sus fallos y mantengo pendientes el contraste semántico exhaustivo y mi revisión personal. Distingo recuperación de cláusulas de fidelidad de respuestas y no atribuyo coberturas sin comprobar producto, documento y versión.')
-        add_link(doc, 'Consulto la guía CRISP DM de IBM', 'https://www.ibm.com/docs/en/SS3RA7_19.0.0/pdf/ModelerCRISPDM.pdf')
-        add_link(doc, 'Consulto mi mapa completo de conexiones con ENEB', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/main/docs/conexiones_eneb.md')
+    heading = doc.add_heading('Aplicación de mi formación previa de ENEB', level=1)
+    heading.paragraph_format.page_break_before = True
+    doc.add_paragraph('Mi formación en dirección de empresas, Big Data, Business Intelligence, marketing e IA empresarial complementa mi trayectoria en seguros. Recupero conceptos de mis ejercicios anteriores y los adapto a esta investigación. Elaboro una argumentación nueva, con datos públicos y resultados propios de este TFM; no incorporo enunciados, respuestas originales ni relatos de operativa interna.')
+    doc.add_heading('Decisiones apoyadas en la formación previa', level=2)
+    table(doc, [['Formación previa', 'Cómo lo aplico y qué evidencia conservo']] + [
+        ['Big Data y CRISP DM', 'Relaciono pregunta de negocio, comprensión, preparación, modelado, evaluación y operación conceptual.'],
+        ['Gestión de Datos y Bases de Datos', 'Identifico mes y propulsión y conservo URL, página, versión y hash de cada fuente.'],
+        ['Análisis e Interpretación de Datos', 'Distingo dispersión, error de estimación e incertidumbre de una predicción futura.'],
+        ['Business Intelligence', 'Defino unidades y denominadores y presento conjuntamente el error total y el del desglose.'],
+        ['Toma de Decisiones y Transformación Digital', 'Explico supuestos, escenarios, riesgos y condiciones antes de proponer el uso del resultado.'],
+        ['Project Management e IA Empresarial', 'Priorizo entregables verificables y separo funciones de consulta, evaluación y seguimiento.'],
+    ], [2.25, 4.65])
+    doc.add_heading('Límites de la transferencia entre proyectos', level=2)
+    doc.add_paragraph('En mi ejercicio de estadística trabajé un intervalo de confianza de una media. En este proyecto predigo meses futuros con dependencia temporal: no traslado automáticamente aquel intervalo. Mis bandas empíricas mantienen las limitaciones que he explicado y no garantizan una cobertura futura del 90 %.')
+    doc.add_paragraph('Los objetivos de automatización, rapidez o impacto comercial de un caso académico anterior son antecedentes de diseño. No los presento como resultados medidos en seguros ni como ventas conseguidas. Tampoco convierto mi experiencia sectorial en evidencia de precisión del modelo.')
+    doc.add_page_break()
+    doc.add_heading('Organización del proyecto con CRISP-DM', level=1)
+    doc.add_paragraph('Uso este marco para explicar el trabajo realizado y el seguimiento previsto. No modifico retrospectivamente mis candidatos ni reutilizo la reserva ya evaluada como una prueba nueva.')
+    picture(doc, ROOT / 'docs/diagramas_eneb/mi_proceso_crisp_dm.png', 'Relaciono las fases de mi trabajo con CRISP DM')
+    doc.add_paragraph('Mi aportación une criterio de negocio y comprobación técnica. Puedo explicar por qué una mejora del desglose resulta útil para estudiar la composición del mercado, aunque el modelo no mejore el total. Antes de utilizarlo en campañas o capacidad necesitaría validar su relación con demanda y contrataciones observadas.')
+    doc.add_paragraph('En el segundo proyecto he implementado un RAG de condicionados públicos y ejecutado una prueba reservada después de congelar el código. Conservo sus fallos y mantengo pendientes el contraste semántico exhaustivo y mi revisión personal. Distingo recuperación de cláusulas de fidelidad de respuestas y no atribuyo coberturas sin comprobar producto, documento y versión.')
+    add_link(doc, 'Consulto la guía CRISP DM de IBM', 'https://www.ibm.com/docs/en/SS3RA7_19.0.0/pdf/ModelerCRISPDM.pdf')
+    add_link(doc, 'Relación de conceptos y aplicaciones en esta memoria', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/main/docs/memoria_defensa.md#relación-con-los-conceptos-del-máster')
     for element in list(doc.styles.element.iter(qn('w:pBdr'))) + list(doc._element.iter(qn('w:pBdr'))):
         element.getparent().remove(element)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -346,6 +345,5 @@ def build(output, integrar_eneb=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=ROOT / 'docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx')
-    parser.add_argument('--integrar-eneb', action='store_true', help='Añado dos páginas con mis conexiones de ENEB')
     args = parser.parse_args()
-    build(args.output, args.integrar_eneb)
+    build(args.output)

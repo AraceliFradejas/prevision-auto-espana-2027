@@ -8,17 +8,17 @@ Desarrollo una previsión mensual por tecnología de propulsión y exploro su re
 
 **Mi versión actual — 5 de diciembre de 2026.** He cerrado técnicamente mi previsión con 70 meses de información pública y he añadido una sensibilidad económica condicionada, con fuentes y supuestos explícitos. He comprobado 18 pruebas y las 12 celdas actuales del notebook localmente. Mi ejecución real de Colab de once celdas corresponde a la versión base. Publico mi memoria completa de **35 páginas en PDF y Word**, con gráficos, cálculos, referencias y evidencias. Mantengo pendientes mi revisión personal, los materiales audiovisuales y el envío al campus.
 
-[Leo mi memoria completa en PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) · [Descargo mi memoria editable en Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) · [Mi memoria en texto](docs/memoria_defensa.md) · [Mis resultados](docs/comparacion_modelos.md) · [Mi estado de validación](docs/estado_validacion.md)
+[Memoria completa en PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) · [Memoria editable en Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) · [Fuente de la memoria](docs/memoria_defensa.md) · [Mis resultados](docs/memoria_defensa.md#comparación-y-selección-de-modelos) · [Mi estado de validación](docs/memoria_defensa.md#conclusiones-y-limitaciones)
 
-[Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/estado_validacion.md)
+[Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/memoria_defensa.md#conclusiones-y-limitaciones)
 
 ## Versión en castellano
 
-### Cómo consulto mi memoria completa y mis evidencias
+### Memoria completa y evidencias
 
-Publico una única memoria de 35 páginas en [PDF para lectura](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) y [texto consultable en GitHub](docs/memoria_defensa.md). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
+Consulto la memoria completa de 35 páginas en [PDF para lectura](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) y conservo el [relato de partida](docs/memoria_defensa.md) junto con el [generador y los anexos numéricos](src/generar_memoria.py). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
 
-Documento la ejecución real de mi versión base en Colab. Conservo el contraste completo y las tolerancias en [mi registro técnico](docs/validacion_tecnica_final.md). Estas capturas no acreditan una ejecución remota de la ampliación económica posterior; esa ampliación está comprobada localmente. Distingo previsiones de matriculaciones, escenarios hipotéticos y ventas de pólizas.
+Documento la ejecución real de mi versión base en Colab. Conservo el contraste completo y las tolerancias en [mi registro técnico](docs/memoria_defensa.md#comprobación-técnica-y-evidencias-de-colab). Estas capturas no acreditan una ejecución remota de la ampliación económica posterior; esa ampliación está comprobada localmente. Distingo previsiones de matriculaciones, escenarios hipotéticos y ventas de pólizas.
 
 **Compruebo mis métricas en Colab.**
 
@@ -32,17 +32,17 @@ Abro cada captura para ampliar sus detalles; conservo las imágenes originales y
 
 
 
-### Cómo lo ejecuto y lo explico paso a paso
+### Notebook y ejecución paso a paso
 
 He preparado [mi notebook guiado](notebooks/01_analisis_y_prevision_guiada.ipynb), con explicaciones en primera persona, código y salidas reales de una ejecución local. Ejecuto mis módulos y añado preguntas para practicar la defensa. Documento [cómo preparo el entorno y qué he comprobado](notebooks/README.md).
 
 [![Abro en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/prevision-auto-espana-2027/blob/main/notebooks/01_analisis_y_prevision_guiada.ipynb)
 
-He comprobado el recorrido local con instalación limpia y una ejecución real de Colab. Documento las versiones, diferencias numéricas y capturas en [mi validación técnica final](docs/validacion_tecnica_final.md). Si Colab conserva versiones cargadas anteriores a la instalación, reinicio la sesión y ejecuto todo.
+He comprobado el recorrido local con instalación limpia y una ejecución real de Colab. Documento las versiones, diferencias numéricas y capturas en [mi validación técnica final](docs/memoria_defensa.md#comprobación-técnica-y-evidencias-de-colab). Si Colab conserva versiones cargadas anteriores a la instalación, reinicio la sesión y ejecuto todo.
 
-### Cómo añado un escenario económico posterior al 29N
+### Sensibilidad económica posterior al 29N
 
-Conservo mi previsión estadística original de 1.190.194 turismos y añado [un escenario condicionado y sus cálculos](docs/escenario_postelectoral_2027.md), con programas públicos, mecanismos de renta, ahorro y compra y sensibilidad al calendario. No interpreto una propuesta como ley ni estimo una subida de matriculaciones a partir del nombre de un partido.
+Conservo mi previsión estadística original de 1.190.194 turismos y añado [un escenario condicionado y sus cálculos](docs/memoria_defensa.md#ampliación-sensibilidad-económica-posterior-al-29n), con programas públicos, mecanismos de renta, ahorro y compra y sensibilidad al calendario. No interpreto una propuesta como ley ni estimo una subida de matriculaciones a partir del nombre de un partido.
 
 Exploro cambios **hipotéticos netos de demanda** de −5 %, −2 %, 0 %, +2 % y +5 %. Si supongo +2 % todo el año, obtengo 1.213.998 turismos; si solo se transmite en julio–diciembre, 1.201.516. Son ejemplos de cálculo, no una previsión del efecto PP/Vox ni un intervalo de confianza. Mantengo la mezcla por propulsión por defecto y recalculo oportunidades aseguradoras con los mismos pesos históricos.
 
@@ -50,15 +50,15 @@ Conservo [las hipótesis y fuentes](docs/hipotesis_escenario_postelectoral_v1.js
 
 ![Comparo sensibilidad de impacto y calendario, sin probabilidades políticas](docs/figures/sensibilidad_postelectoral_2027.png)
 
-### Una historia personal
+### Motivación y trayectoria profesional
 
 Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, quiero conectar mi experiencia con las herramientas de Data Science e IA. Me interesa anticipar cambios del mercado y explicar qué decisiones puedo fundamentar con una previsión.
 
 Mi experiencia comercial me lleva a preguntar cuándo aparece una oportunidad; mi experiencia en proyectos me lleva a exigir trazabilidad, supuestos y métricas. Por eso distingo matriculaciones, oportunidades hipotéticas y ventas de pólizas. Desarrollo este trabajo a título personal: no atribuyo su aprobación o validación a mi empresa.
 
-Conecto también mi formación anterior en estrategia, Big Data y gestión con [mi mapa de aprendizajes de ENEB](docs/conexiones_eneb.md) y [mi trayectoria y defensa](docs/mi_trayectoria_y_defensa.md).
+Conecto también mi formación anterior en estrategia, Big Data y gestión con [mi mapa de aprendizajes de ENEB](docs/memoria_defensa.md#relación-con-los-conceptos-del-máster) y [mi trayectoria profesional](docs/memoria_defensa.md#motivación-y-trayectoria-profesional).
 
-### Qué he construido y qué muestran mis resultados
+### Método y resultados
 
 Trabajo con 70 meses de informes públicos de ANFAC, de enero de 2021 a octubre de 2026. He contrastado programáticamente las tablas con sus PDF y armonizado once categorías originales en siete series de propulsión. No he revisado visualmente todas las páginas ni incorporado microdatos de DGT al modelo.
 
@@ -78,7 +78,7 @@ Comparo último valor, referencia estacional de doce meses, Ridge con calendario
 
 *Utilizo el histórico para explicar estacionalidad y cambios de tendencia. Documento periodos, unidades y procedencia en mi [snapshot de ANFAC](docs/snapshot_anfac.json).*
 
-He preparado también un [informe HTML local de solo lectura](docs/evidencias/informe_local.html). Para verlo descargo el repositorio y abro el archivo en mi navegador; GitHub puede mostrar su código. Mantengo [la procedencia de mis evidencias](docs/evidencias/README.md) y no lo presento como una web desplegada.
+Reúno los resultados y las capturas en la [memoria única](docs/memoria_defensa.md). Conservo la [procedencia de las evidencias](docs/evidencias/README.md) para distinguir las ejecuciones y sus versiones.
 
 ### Cómo organizo mi proceso
 
@@ -99,11 +99,11 @@ Explico mis cálculos, métricas y decisiones en [mi memoria](docs/memoria_defen
 
 ### Qué límites mantengo explícitos
 
-Construyo bandas empíricas a partir de 24 residuos de desarrollo. Su cobertura observada es descriptiva: no garantizo un 90 % de cobertura futura. Explico la reutilización de datos y las decisiones posteriores a observar la reserva en [mis bandas y escenarios](docs/incertidumbre_y_escenarios.md).
+Construyo bandas empíricas a partir de 24 residuos de desarrollo. Su cobertura observada es descriptiva: no garantizo un 90 % de cobertura futura. Explico la reutilización de datos y las decisiones posteriores a observar la reserva en [mis bandas y escenarios](docs/memoria_defensa.md#bandas-empíricas-e-incertidumbre).
 
 Para explorar el negocio asegurador utilizo pesos históricos por primas de 2024: MAPFRE, Mutua Madrileña, Allianz, Generali y AXA. No los presento como ranking vigente ni como cuotas de nuevas pólizas. Mantengo un ejercicio separado de Línea Directa sobre electrificados, sin sumarlo al reparto anterior. La verificación de la tabla primaria ICEA 2025 sigue como mejora pendiente; no condiciona la reproducción del ejercicio histórico.
 
-Mi [operación y seguimiento](docs/operacion_conceptual.md) es una propuesta conceptual. No he desplegado un servicio de producción.
+Mi [operación y seguimiento](docs/memoria_defensa.md#propuesta-de-actualización-y-seguimiento) es una propuesta conceptual. No he desplegado un servicio de producción.
 
 ### Cómo reproduzco mi trabajo
 
@@ -130,7 +130,7 @@ Si descargo los PDF desde las referencias del snapshot, los nombro `YYYY-MM.pdf`
 python src/prevision_auto.py --pdf-root /ruta/a/mis/pdf
 ```
 
-Detengo la auditoría si cambia un hash. No redistribuyo los PDF completos. Para regenerar mis figuras instalo `matplotlib==3.11.2` y ejecuto `src/graficar_modelos.py`, `src/graficar_incertidumbre.py` o `src/graficos_memoria.py`, según la figura. Regenero mi informe local con `python src/generar_informe_readme.py`.
+Detengo la auditoría si cambia un hash. No redistribuyo los PDF completos. Para regenerar mis figuras instalo `matplotlib==3.11.2` y ejecuto `src/graficar_modelos.py`, `src/graficar_incertidumbre.py` o `src/graficos_memoria.py`, según la figura.
 
 Para reconstruir mis ejemplos y mi memoria ampliada ejecuto:
 
@@ -138,7 +138,7 @@ Para reconstruir mis ejemplos y mi memoria ampliada ejecuto:
 python -m pip install -r requirements-documentos.txt
 python src/preparar_defensa.py
 python src/graficos_memoria.py
-python src/generar_memoria.py --integrar-eneb --output docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx
+python src/generar_memoria.py --output docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx
 ```
 
 Necesito Matplotlib para los gráficos. Conservo mi memoria Word con las evidencias del cierre técnico; reviso su presentación renderizada tras regenerarla.
@@ -154,7 +154,7 @@ Necesito Matplotlib para los gráficos. Conservo mi memoria Word con las evidenc
 | [Hipótesis aseguradoras](docs/hipotesis_aseguradoras_v1.json) | Identifico fuentes y supuestos de mis escenarios. |
 | [Revisión de requisitos](docs/revision_requisitos.json) | Relaciono mi trabajo con el enunciado. |
 
-### Mi autoría, fuentes y continuidad
+### Autoría, fuentes y continuidad
 
 Soy **Araceli Fradejas Muñoz**, autora de este TFM. Utilizo asistencia de IA para desarrollar y documentar el trabajo y asumo la revisión de mis decisiones y conclusiones. Identifico fuentes, bibliotecas y adaptaciones; documento esa asistencia conforme a los requisitos académicos aplicables. No incorporo información interna de aseguradoras ni materiales privados del campus. Respeto los derechos de los documentos y las marcas de terceros.
 
@@ -169,12 +169,12 @@ Conecto este trabajo con [mi comparador documental RAG](https://github.com/Arace
 
 ### How I read my complete report
 
-I publish my complete 35-page report in Spanish as [PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf), [editable Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) and [repository text](docs/memoria_defensa.md). I show original execution screenshots in [my evidence gallery](#cómo-consulto-mi-memoria-completa-y-mis-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
+I provide my complete 35-page report in Spanish as [PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) and [editable Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx). I retain the [source narrative](docs/memoria_defensa.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
 
 
 ### How I add a conditional post-election economic scenario
 
-I retain the original statistical forecast of 1,190,194 registrations. I add a [documented conditional sensitivity](docs/escenario_postelectoral_2027.md) based on public proposals and explicit transmission assumptions, rather than estimating a causal party effect. An assumed net market-demand increase of 2% gives 1,213,998 registrations with full-year transmission or 1,201,516 if it only applies from July to December. I do not interpret those assumptions as an estimated income change, policy forecast or confidence interval. I retain the original propulsion mix by default and recompute the hypothetical insurance opportunities with the same historical weights.
+I retain the original statistical forecast of 1,190,194 registrations. I add a [documented conditional sensitivity](docs/memoria_defensa.md#ampliación-sensibilidad-económica-posterior-al-29n) based on public proposals and explicit transmission assumptions, rather than estimating a causal party effect. An assumed net market-demand increase of 2% gives 1,213,998 registrations with full-year transmission or 1,201,516 if it only applies from July to December. I do not interpret those assumptions as an estimated income change, policy forecast or confidence interval. I retain the original propulsion mix by default and recompute the hypothetical insurance opportunities with the same historical weights.
 
 I have checked 18 tests and 12 code cells locally after the extension. The earlier remote eleven-cell Colab run remains evidence of the original baseline version; I do not claim remote execution of the new cell.
 
@@ -183,7 +183,7 @@ I have checked 18 tests and 12 code cells locally after the extension. The earli
 
 ### How I demonstrate and learn the process
 
-I provide a [guided executable notebook](notebooks/01_analisis_y_prevision_guiada.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I verified a fresh local installation and a real Colab run of my baseline eleven-cell notebook, including its 14 checks and the end-to-end reproduction verifier. I document numerical tolerances and original screenshots in my [technical validation record](docs/validacion_tecnica_final.md).
+I provide a [guided executable notebook](notebooks/01_analisis_y_prevision_guiada.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I verified a fresh local installation and a real Colab run of my baseline eleven-cell notebook, including its 14 checks and the end-to-end reproduction verifier. I document numerical tolerances and original screenshots in my [technical validation record](docs/memoria_defensa.md#comprobación-técnica-y-evidencias-de-colab).
 
 ### My project and personal motivation
 
@@ -209,7 +209,7 @@ I compare last value, a twelve-month seasonal baseline, calendar-based Ridge reg
 
 *I generate this figure from recorded January–October 2026 results. I show measured forecasting behaviour, rather than a screenshot of a deployed application.*
 
-I also provide a [local read-only HTML report](docs/evidencias/informe_local.html), which I open in a browser after downloading the repository. GitHub may display its source. I document [evidence provenance](docs/evidencias/README.md).
+I consolidate results and screenshots in [one report](docs/memoria_defensa.md). I retain [evidence provenance](docs/evidencias/README.md) to identify each execution and version.
 
 ### How I make the work reproducible
 
@@ -233,15 +233,15 @@ I reproduce the figures from the included [public-data snapshot](docs/snapshot_a
 
 For an independent PDF audit, I download the originals from their recorded URLs, name them `YYYY-MM.pdf`, install Poppler and run `python src/prevision_auto.py --pdf-root /path/to/my/pdfs`. I stop if a hash changes and do not redistribute full third-party PDFs.
 
-I install `matplotlib==3.11.2` to regenerate figures with `src/graficos_memoria.py`, `src/graficar_modelos.py` or `src/graficar_incertidumbre.py`. I regenerate the local report with `python src/generar_informe_readme.py`. For the Word report I additionally install `requirements-documentos.txt`, run `src/preparar_defensa.py`, regenerate the report figures and run `src/generar_memoria.py --integrar-eneb --output docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx`. I review the rendered layout after regeneration.
+I install `matplotlib==3.11.2` to regenerate figures with `src/graficos_memoria.py`, `src/graficar_modelos.py` or `src/graficar_incertidumbre.py`. For the Word report I additionally install `requirements-documentos.txt`, run `src/preparar_defensa.py`, regenerate the report figures and run `src/generar_memoria.py --output docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx`. I review the rendered layout after regeneration.
 
 ### Limitations and documentation
 
-I build exploratory empirical bands using 24 development residuals. I report descriptive coverage and do not guarantee 90% future coverage. I explain data reuse and decisions made after observing the holdout in [my uncertainty analysis](docs/incertidumbre_y_escenarios.md).
+I build exploratory empirical bands using 24 development residuals. I report descriptive coverage and do not guarantee 90% future coverage. I explain data reuse and decisions made after observing the holdout in [my uncertainty analysis](docs/memoria_defensa.md#bandas-empíricas-e-incertidumbre).
 
-I use historical 2024 premium weights for MAPFRE, Mutua Madrileña, Allianz, Generali and AXA as explicit insurance scenarios. I do not treat them as current rankings or new-policy market shares. I keep my separate Línea Directa electrified-vehicle exercise outside that allocation. Verification of the primary ICEA 2025 table remains an optional improvement to this historical exercise. I describe [operations and monitoring](docs/operacion_conceptual.md) conceptually; I have not deployed a production service.
+I use historical 2024 premium weights for MAPFRE, Mutua Madrileña, Allianz, Generali and AXA as explicit insurance scenarios. I do not treat them as current rankings or new-policy market shares. I keep my separate Línea Directa electrified-vehicle exercise outside that allocation. Verification of the primary ICEA 2025 table remains an optional improvement to this historical exercise. I describe [operations and monitoring](docs/memoria_defensa.md#propuesta-de-actualización-y-seguimiento) conceptually; I have not deployed a production service.
 
-I keep my detailed technical documentation in Spanish: [Word report](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx), [text report](docs/memoria_defensa.md), [evaluation protocol](docs/protocolo_evaluacion.json), [model comparison](docs/comparacion_modelos.md), [versioned metrics](docs/resultados_modelos_v1.json), [editable Mermaid flows](docs/flujos_mermaid.md), [ENEB learning connections](docs/conexiones_eneb.md) and [validation status](docs/estado_validacion.md). I maintain implementation scripts in `src/` and checks in `tests/`.
+I keep my detailed technical documentation in Spanish: [Word report](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx), [text report](docs/memoria_defensa.md), [evaluation protocol](docs/protocolo_evaluacion.json), [model comparison](docs/memoria_defensa.md#comparación-y-selección-de-modelos), [versioned metrics](docs/resultados_modelos_v1.json), [editable Mermaid flows](docs/flujos_mermaid.md), [ENEB learning connections](docs/memoria_defensa.md#relación-con-los-conceptos-del-máster) and [validation status](docs/memoria_defensa.md#conclusiones-y-limitaciones). I maintain implementation scripts in `src/` and checks in `tests/`.
 
 ### My authorship and links
 
