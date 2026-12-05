@@ -6,13 +6,14 @@ Desarrollo una previsión mensual por tecnología de propulsión y exploro su re
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 29 de noviembre de 2026.** He completado una primera versión técnica con 70 meses de datos, comparación de modelos, evaluación temporal, escenarios y memoria. He comprobado 14 pruebas. Mantengo pendientes mi revisión personal, la presentación, el vídeo y el cierre de entrega. Trabajo en una rama y una propuesta en borrador; no he enviado el TFM al campus.
+**Mi versión actual — 5 de diciembre de 2026.** He completado una primera versión técnica con 70 meses de datos, comparación de modelos, evaluación temporal, escenarios y memoria. He comprobado 14 pruebas. Mantengo pendientes mi revisión personal, la ejecución remota en Colab, el vídeo y el cierre de entrega. Conservo el código y la documentación técnica en `main`; no he enviado el TFM al campus.
 
-[Mi memoria en Word](docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx) · [Mi memoria en texto](docs/memoria_defensa.md) · [Mis resultados](docs/comparacion_modelos.md) · [Mi lista de cierre](docs/cierre_proyecto1.md)
+[Mi memoria en Word](docs/Memoria_defensa_Araceli_Proyecto1.docx) · [Mi memoria en texto](docs/memoria_defensa.md) · [Mis resultados](docs/comparacion_modelos.md) · [Mi estado de validación](docs/estado_validacion.md)
+
+[Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/estado_validacion.md)
 
 ## Versión en castellano
 
-[Mi presentación editable en Canva](docs/presentacion_canva.md) · 26 diapositivas ampliadas con notas para mi vídeo; versión de trabajo pendiente de mi revisión personal.
 
 ### Cómo lo ejecuto y lo explico paso a paso
 
@@ -109,7 +110,7 @@ Para reconstruir mis ejemplos y mi memoria ampliada ejecuto:
 python -m pip install -r requirements-documentos.txt
 python src/preparar_defensa.py
 python src/graficos_memoria.py
-python src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx
+python src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1.docx
 ```
 
 Necesito Matplotlib para los gráficos. He renderizado y revisado la versión Word de 23 páginas; una regeneración posterior requiere revisar de nuevo su presentación.
@@ -138,7 +139,6 @@ Conecto este trabajo con [mi comparador documental RAG](https://github.com/Arace
 
 ## English version
 
-I provide an [editable Canva presentation](docs/presentacion_canva.md) with 26 expanded slides and Spanish speaker notes for my video. I still need my personal review, rehearsal and recording.
 
 ### How I demonstrate and learn the process
 
@@ -150,7 +150,7 @@ I develop a monthly forecast of new passenger-car registrations in Spain for 202
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to connect my professional experience with Data Science and AI. I focus on reproducible decisions, clear assumptions and measurable errors. I distinguish vehicle registrations from hypothetical opportunities and actual policy sales. I undertake this academic project personally and do not claim endorsement or validation by my employer.
 
-I have completed a first technical version, including data auditing, model comparison, temporal evaluation, scenarios and a 23-page Word report. I have checked 14 tests. I still need to complete my personal review, presentation, video and final submission. My work remains on a draft branch and pull request; I have not submitted it to the campus.
+I have completed a first technical version, including data auditing, model comparison, temporal evaluation, scenarios and a 23-page Word report. I have checked 14 tests. I still need to complete my personal review, remote Colab verification, video and final submission. I maintain the code and technical documentation on `main`; I have not submitted it to the campus.
 
 ### What I built and measured
 
@@ -192,7 +192,7 @@ I reproduce the figures from the included [public-data snapshot](docs/snapshot_a
 
 For an independent PDF audit, I download the originals from their recorded URLs, name them `YYYY-MM.pdf`, install Poppler and run `python src/prevision_auto.py --pdf-root /path/to/my/pdfs`. I stop if a hash changes and do not redistribute full third-party PDFs.
 
-I install `matplotlib==3.11.2` to regenerate figures with `src/graficos_memoria.py`, `src/graficar_modelos.py` or `src/graficar_incertidumbre.py`. I regenerate the local report with `python src/generar_informe_readme.py`. For the Word report I additionally install `requirements-documentos.txt`, run `src/preparar_defensa.py`, regenerate the report figures and run `src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx`. I review the rendered layout after regeneration.
+I install `matplotlib==3.11.2` to regenerate figures with `src/graficos_memoria.py`, `src/graficar_modelos.py` or `src/graficar_incertidumbre.py`. I regenerate the local report with `python src/generar_informe_readme.py`. For the Word report I additionally install `requirements-documentos.txt`, run `src/preparar_defensa.py`, regenerate the report figures and run `src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1.docx`. I review the rendered layout after regeneration.
 
 ### Limitations and documentation
 
@@ -200,7 +200,7 @@ I build exploratory empirical bands using 24 development residuals. I report des
 
 I use historical 2024 premium weights for MAPFRE, Mutua Madrileña, Allianz, Generali and AXA as explicit insurance scenarios. I do not treat them as current rankings or new-policy market shares. I keep my separate Línea Directa electrified-vehicle exercise outside that allocation. Verification of the primary ICEA 2025 table remains an optional improvement to this historical exercise. I describe [operations and monitoring](docs/operacion_conceptual.md) conceptually; I have not deployed a production service.
 
-I keep my detailed technical documentation in Spanish: [Word report](docs/Memoria_defensa_Araceli_Proyecto1_ENEB.docx), [text report](docs/memoria_defensa.md), [evaluation protocol](docs/protocolo_evaluacion.json), [model comparison](docs/comparacion_modelos.md), [versioned metrics](docs/resultados_modelos_v1.json), [editable Mermaid flows](docs/flujos_mermaid.md), [ENEB learning connections](docs/conexiones_eneb.md) and [submission checklist](docs/cierre_proyecto1.md). I maintain implementation scripts in `src/` and checks in `tests/`.
+I keep my detailed technical documentation in Spanish: [Word report](docs/Memoria_defensa_Araceli_Proyecto1.docx), [text report](docs/memoria_defensa.md), [evaluation protocol](docs/protocolo_evaluacion.json), [model comparison](docs/comparacion_modelos.md), [versioned metrics](docs/resultados_modelos_v1.json), [editable Mermaid flows](docs/flujos_mermaid.md), [ENEB learning connections](docs/conexiones_eneb.md) and [validation status](docs/estado_validacion.md). I maintain implementation scripts in `src/` and checks in `tests/`.
 
 ### My authorship and links
 

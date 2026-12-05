@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-29",
+  "fecha": "2026-12-05",
   "autora": "Araceli Fradejas Muñoz",
   "referencia": "He contrastado los apartados del Proyecto 1 del enunciado del TFM, sin redistribuir el material docente.",
   "criterios": [
@@ -40,7 +40,7 @@
     },
     {
       "requisito": "Código fuentes resultados y visualizaciones en GitHub",
-      "evidencia": "Conservo scripts, fuentes públicas con hashes, resultados versionados y gráficos en una rama y una propuesta de cambios para revisión.",
+      "evidencia": "Conservo scripts, fuentes públicas con hashes, resultados versionados y gráficos en main, con protocolos y resultados identificados.",
       "estado": "preparado_para_revision_no_entregado_al_campus"
     },
     {
@@ -52,7 +52,7 @@
   "pendiente": [
     "Revisaré personalmente las decisiones y ensayaré su explicación antes de defender el trabajo.",
     "Mantengo pendiente contrastar la tabla primaria completa de grupos de Autos de 2025; por ahora identifico explícitamente los pesos históricos de 2024.",
-    "Prepararé presentación y vídeo y confirmaré duración y canal de entrega con la escuela.",
+    "Revisaré los materiales de presentación preparados en local, completaré el vídeo y comprobaré duración y canal de entrega.",
     "Completaré el segundo proyecto antes de considerar concluida la entrega del TFM."
   ],
   "cierre_tecnico": "He completado mi primera versión técnica reproducible y preparado la memoria ampliada de 23 páginas. No he finalizado la entrega ni los materiales de defensa.",

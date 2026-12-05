@@ -1,0 +1,17 @@
+# Mi documentación técnica
+
+Soy Araceli Fradejas Muñoz. Organizo mi documentación en una única ruta de lectura, sin versiones alternativas de mi memoria ni materiales de preparación del vídeo.
+
+| Qué documento | Dónde lo consulto |
+| --- | --- |
+| Mi memoria | [Word](Memoria_defensa_Araceli_Proyecto1.docx) · [Texto](memoria_defensa.md) |
+| Mis datos y auditoría | [Snapshot ANFAC](snapshot_anfac.json) · [Auditoría](auditoria_snapshot.json) |
+| Mi método | [Protocolo temporal](protocolo_evaluacion.json) · [Candidatos](candidatos_modelos_v1.json) · [Selección congelada](seleccion_modelos_v1.json) |
+| Mis resultados | [Comparación](comparacion_modelos.md) · [Métricas](resultados_modelos_v1.json) |
+| Mi incertidumbre y escenarios | [Explicación](incertidumbre_y_escenarios.md) · [Resultados](resultados_bandas_escenarios_v1.json) |
+| Mis cálculos explicados | [Ejemplos numéricos](ejemplos_defensa.json) · [Diagramas](flujos_mermaid.md) |
+| Mi operación propuesta | [Operación conceptual](operacion_conceptual.md) |
+| Mi reproducción | [Notebook](../notebooks/01_analisis_y_prevision_guiada.ipynb) · [Preparación](../notebooks/README.md) |
+| Mi alcance comprobado | [Estado de validación](estado_validacion.md) |
+
+Conservo los protocolos y resultados con identificadores de versión porque documentan experimentos reproducibles, no porque sean borradores alternativos de entrega. Distingo documentación consolidada de trabajo académico completamente validado: mantengo las limitaciones y comprobaciones pendientes explícitas.
