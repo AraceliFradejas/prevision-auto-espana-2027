@@ -325,7 +325,7 @@ def build(output):
         heading = doc.add_heading(source['id'] + '. ' + source['tipo'], level=2)
         citation = doc.add_paragraph(source['autor'] + '. ' + source['titulo'] + '. ' + source['fecha_publicacion'] + '. ' + source['localizador'] + '. Consulta: ' + source['fecha_consulta'] + '.')
         citation.paragraph_format.keep_with_next = True
-        add_link(doc, source['id'] + ': abro el documento o noticia original', source['url'])
+        add_link(doc, source['id'] + ': documento o noticia original', source['url'])
         doc.add_paragraph(source['uso'] + ' ' + source['limite'])
         if source.get('sha256'):
             para = doc.add_paragraph('SHA-256 de mi copia pública conservada:')

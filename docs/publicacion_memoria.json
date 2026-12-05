@@ -5,11 +5,11 @@
   "paginas": 35,
   "memoria_word": {
     "archivo": "Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx",
-    "sha256": "c02f4dd23317dca02a19245e82fac5d6bb70cb691c3964b0424a9ef697e5869c"
+    "sha256": "8fc252f89d323102620cdb0ceda60a42546d9b6e9a14e7eab10fc989aa06e2c7"
   },
   "memoria_pdf": {
     "archivo": "Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf",
-    "sha256": "cb46c3d61f9756cdbf164b4d0de8898406a44b5926c8a397af29105dc7479fe3"
+    "sha256": "c0b831aef5e5389d4e9b7c046338dcf4de3e4713c2719743918bdab889691b6f"
   },
   "fuente_texto": "memoria_defensa.md",
   "comprobacion": "Revisión editorial asistida de párrafos, listas, títulos y pies de figura. Inspecciono las páginas modificadas y verifico identidad visual con páginas ya revisadas en las restantes, además de la numeración completa. Conservo los resultados experimentales; la revisión personal de autora sigue pendiente.",

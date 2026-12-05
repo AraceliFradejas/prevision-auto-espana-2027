@@ -28,7 +28,7 @@ Documento la ejecución real de mi versión base en Colab. Conservo el contraste
 
 <a href="docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png"><img src="docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png" alt="Previsión mensual de 2027 obtenida en Colab" width="800"></a>
 
-Abro cada captura para ampliar sus detalles; conservo las imágenes originales y su procedencia.
+Las capturas se pueden ampliar pulsando sobre ellas. Conservo las imágenes originales y su procedencia.
 
 
 
@@ -36,7 +36,7 @@ Abro cada captura para ampliar sus detalles; conservo las imágenes originales y
 
 He preparado [mi notebook guiado](notebooks/01_analisis_y_prevision_guiada.ipynb), con explicaciones en primera persona, código y salidas reales de una ejecución local. Ejecuto mis módulos y añado preguntas para practicar la defensa. Documento [cómo preparo el entorno y qué he comprobado](notebooks/README.md).
 
-[![Abro en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/prevision-auto-espana-2027/blob/main/notebooks/01_analisis_y_prevision_guiada.ipynb)
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AraceliFradejas/prevision-auto-espana-2027/blob/main/notebooks/01_analisis_y_prevision_guiada.ipynb)
 
 He comprobado el recorrido local con instalación limpia y una ejecución real de Colab. Documento las versiones, diferencias numéricas y capturas en [mi validación técnica final](docs/memoria_defensa.md#comprobación-técnica-y-evidencias-de-colab). Si Colab conserva versiones cargadas anteriores a la instalación, reinicio la sesión y ejecuto todo.
 
