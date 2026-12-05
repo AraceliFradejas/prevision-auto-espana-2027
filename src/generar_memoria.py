@@ -320,7 +320,7 @@ def build(output, integrar_eneb=False):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/Memoria_defensa_Araceli_Proyecto1.docx')
+    parser.add_argument('--output', type=Path, default=ROOT / 'docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx')
     parser.add_argument('--integrar-eneb', action='store_true', help='Añado dos páginas con mis conexiones de ENEB')
     args = parser.parse_args()
     build(args.output, args.integrar_eneb)

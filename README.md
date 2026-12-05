@@ -8,7 +8,7 @@ Desarrollo una previsión mensual por tecnología de propulsión y exploro su re
 
 **Mi versión actual — 5 de diciembre de 2026.** He cerrado técnicamente el proyecto: 70 meses de datos, comparación, evaluación temporal, escenarios y memoria. He comprobado instalación limpia, 11 celdas del notebook localmente y en Colab, 14 pruebas y reproducción de resultados. Mantengo pendientes mi revisión personal, el vídeo y la entrega. Conservo el código y la documentación técnica en `main`; no he enviado el TFM al campus.
 
-[Mi memoria en Word](docs/Memoria_defensa_Araceli_Proyecto1.docx) · [Mi memoria en texto](docs/memoria_defensa.md) · [Mis resultados](docs/comparacion_modelos.md) · [Mi estado de validación](docs/estado_validacion.md)
+[Mi memoria en Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) · [Mi memoria en texto](docs/memoria_defensa.md) · [Mis resultados](docs/comparacion_modelos.md) · [Mi estado de validación](docs/estado_validacion.md)
 
 [Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/estado_validacion.md)
 
@@ -111,7 +111,7 @@ Para reconstruir mis ejemplos y mi memoria ampliada ejecuto:
 python -m pip install -r requirements-documentos.txt
 python src/preparar_defensa.py
 python src/graficos_memoria.py
-python src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1.docx
+python src/generar_memoria.py --integrar-eneb --output docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx
 ```
 
 Necesito Matplotlib para los gráficos. Conservo mi memoria Word con las evidencias del cierre técnico; reviso su presentación renderizada tras regenerarla.
@@ -193,7 +193,7 @@ I reproduce the figures from the included [public-data snapshot](docs/snapshot_a
 
 For an independent PDF audit, I download the originals from their recorded URLs, name them `YYYY-MM.pdf`, install Poppler and run `python src/prevision_auto.py --pdf-root /path/to/my/pdfs`. I stop if a hash changes and do not redistribute full third-party PDFs.
 
-I install `matplotlib==3.11.2` to regenerate figures with `src/graficos_memoria.py`, `src/graficar_modelos.py` or `src/graficar_incertidumbre.py`. I regenerate the local report with `python src/generar_informe_readme.py`. For the Word report I additionally install `requirements-documentos.txt`, run `src/preparar_defensa.py`, regenerate the report figures and run `src/generar_memoria.py --integrar-eneb --output docs/Memoria_defensa_Araceli_Proyecto1.docx`. I review the rendered layout after regeneration.
+I install `matplotlib==3.11.2` to regenerate figures with `src/graficos_memoria.py`, `src/graficar_modelos.py` or `src/graficar_incertidumbre.py`. I regenerate the local report with `python src/generar_informe_readme.py`. For the Word report I additionally install `requirements-documentos.txt`, run `src/preparar_defensa.py`, regenerate the report figures and run `src/generar_memoria.py --integrar-eneb --output docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx`. I review the rendered layout after regeneration.
 
 ### Limitations and documentation
 
@@ -201,7 +201,7 @@ I build exploratory empirical bands using 24 development residuals. I report des
 
 I use historical 2024 premium weights for MAPFRE, Mutua Madrileña, Allianz, Generali and AXA as explicit insurance scenarios. I do not treat them as current rankings or new-policy market shares. I keep my separate Línea Directa electrified-vehicle exercise outside that allocation. Verification of the primary ICEA 2025 table remains an optional improvement to this historical exercise. I describe [operations and monitoring](docs/operacion_conceptual.md) conceptually; I have not deployed a production service.
 
-I keep my detailed technical documentation in Spanish: [Word report](docs/Memoria_defensa_Araceli_Proyecto1.docx), [text report](docs/memoria_defensa.md), [evaluation protocol](docs/protocolo_evaluacion.json), [model comparison](docs/comparacion_modelos.md), [versioned metrics](docs/resultados_modelos_v1.json), [editable Mermaid flows](docs/flujos_mermaid.md), [ENEB learning connections](docs/conexiones_eneb.md) and [validation status](docs/estado_validacion.md). I maintain implementation scripts in `src/` and checks in `tests/`.
+I keep my detailed technical documentation in Spanish: [Word report](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx), [text report](docs/memoria_defensa.md), [evaluation protocol](docs/protocolo_evaluacion.json), [model comparison](docs/comparacion_modelos.md), [versioned metrics](docs/resultados_modelos_v1.json), [editable Mermaid flows](docs/flujos_mermaid.md), [ENEB learning connections](docs/conexiones_eneb.md) and [validation status](docs/estado_validacion.md). I maintain implementation scripts in `src/` and checks in `tests/`.
 
 ### My authorship and links
 
