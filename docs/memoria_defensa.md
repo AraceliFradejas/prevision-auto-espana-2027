@@ -6,80 +6,58 @@ Máster de Data Science con IA de BIG school
 
 ## Resumen
 
-En este trabajo estimo las matriculaciones mensuales de turismos nuevos en España durante 2027, con un desglose de siete tecnologías de propulsión y un proceso de cálculo reproducible. Parto de 70 meses de información pública de ANFAC, de enero de 2021 a octubre de 2026.
+He desarrollado este proyecto para estudiar cómo podría evolucionar la matriculación de turismos nuevos en España durante 2027 y qué utilidad tendría esa información para el seguro de Autos. He trabajado con 70 meses de datos públicos de ANFAC, de enero de 2021 a octubre de 2026, agrupados en siete tecnologías de propulsión.
 
-Comparo dos referencias sencillas, una regresión Ridge con calendario y un modelo de suavizado exponencial con tendencia amortiguada y estacionalidad aditiva.
+He comparado dos referencias sencillas con una regresión Ridge y un modelo de suavizado exponencial. Para elegir el método de cada propulsión he utilizado los periodos de desarrollo de 2024 y 2025. Después he evaluado esa elección en enero–octubre de 2026, un periodo separado que no he utilizado para cambiar los modelos.
 
-Para cada propulsión selecciono un método con los datos de desarrollo de 2024 y 2025. Una vez fijada la selección, la evalúo en enero–octubre de 2026 sin modificarla a la vista de sus resultados.
+El resultado tiene dos lecturas que son relevantes para la planificación:
 
-La reserva ofrece dos resultados distintos:
+- **Volumen total:** mi selección obtiene un WAPE del 7,67 %, frente al 6,03 % de la referencia estacional. Para esta tarea, la referencia sencilla funciona mejor.
+- **Distribución por propulsión:** mi selección reduce un 7,48 % la suma de errores absolutos. El desglose mejora aunque el total no lo haga.
 
-- **Total del mercado:** obtengo un WAPE del 7,67 %, frente al 6,03 % de la referencia estacional. Mi selección no mejora esa referencia.
-- **Desglose por propulsión:** reduzco un 7,48 % la suma de errores absolutos.
+A partir de estos resultados he preparado la previsión de 2027, ejemplos de cálculo, bandas orientativas y escenarios de oportunidad aseguradora. La previsión suma aproximadamente 1.190.194 turismos. Los escenarios permiten explorar cómo se repartiría un volumen bajo determinados supuestos; no son una predicción de pólizas vendidas por compañía.
 
-Presento ambos porque responden a necesidades de planificación diferentes.
-
-He generado estimaciones de 2027, explicaciones numéricas de sus componentes, bandas empíricas orientativas y escenarios de oportunidad aseguradora. No he entrenado un modelo de ventas de pólizas por compañía, porque no dispongo de una serie pública mensual suficiente para hacerlo. Utilizo únicamente información pública y separo las observaciones, las predicciones y las hipótesis de negocio.
-
-Las decisiones metodológicas se apoyan en ejemplos numéricos de la ejecución. Los archivos JSON y CSV conservan las cifras completas y permiten comprobar los resultados junto con el código.
+El repositorio incluye el código, el notebook y los registros numéricos necesarios para seguir el análisis desde la fuente hasta el resultado.
 
 ## Motivación y trayectoria profesional
 
-He elegido el seguro de Autos por mi trayectoria de más de 27 años en Línea Directa. Empecé vendiendo pólizas y he evolucionado hasta liderar proyectos estratégicos, con responsabilidades relacionadas con negocio, transformación digital y experiencia de cliente.
+Después de más de 27 años en Línea Directa, quería dedicar este TFM a un problema cercano a mi trayectoria. Empecé vendiendo pólizas y he llegado a liderar proyectos estratégicos relacionados con negocio, transformación digital y experiencia de cliente. Esa evolución me ha permitido conocer tanto la actividad comercial como el trabajo necesario para convertir una idea en un proyecto.
 
-Esa combinación de experiencia comercial y colaboración con tecnología explica mi interés por aplicar Data Science a un problema del sector.
+Mi punto de partida ha sido una pregunta sencilla: si cambia el número de coches nuevos y también cambia el tipo de vehículo que se compra, ¿cómo podría utilizar esa información para preparar la actividad del seguro de Autos? Conocer el total ayuda a dimensionar un mercado, pero saber cuánto corresponde a eléctricos, híbridos o combustión aporta otra perspectiva.
 
-Desde la venta de pólizas aprendí a valorar qué representa una oportunidad para quien debe atenderla. Al liderar proyectos incorporé otra perspectiva: qué decisión permite tomar un resultado y con qué evidencia puedo sostenerlo. Por eso distingo matriculaciones, oportunidades y pólizas durante todo el estudio: cada magnitud responde a una pregunta distinta.
-
-Planteo este trabajo como un proyecto académico personal. Utilizo mi experiencia para formular preguntas y valorar la utilidad de las respuestas; todos los datos y documentos que incorporo proceden de fuentes públicas. No atribuyo a Línea Directa la promoción, aprobación ni validación del proyecto.
+He querido trabajar esa pregunta con las herramientas del máster y con información que cualquiera pueda consultar. Mi experiencia aporta el contexto del problema; los datos proceden exclusivamente de fuentes públicas. El proyecto es académico y personal, sin promoción ni validación de Línea Directa.
 
 ## Objetivo y alcance del estudio
 
-Quiero anticipar el volumen y la composición de la demanda asociada a vehículos nuevos para orientar la planificación comercial del seguro de Autos. Me interesa distinguir el tamaño total del mercado de su distribución por propulsión: una estimación correcta del total puede ocultar errores relevantes entre eléctricos, híbridos y vehículos de combustión.
+Mi objetivo ha sido estimar las matriculaciones mensuales de 2027 por propulsión y valorar el resultado desde una perspectiva comercial. Para ello he organizado el trabajo en tres partes:
 
-Defino como variable objetivo el número mensual de matriculaciones. Abordo el problema como una previsión de series temporales y comparo también una formulación de regresión basada en tiempo y calendario. El objetivo es estimar un volumen; no clasifico personas según su probabilidad de contratar un seguro.
+- Preparar un histórico mensual comparable.
+- Comparar modelos y obtener una previsión por propulsión.
+- Aplicar supuestos de negocio para explorar oportunidades aseguradoras.
 
-El impacto que puedo medir es la calidad de la planificación en unidades de vehículos. Puedo calcular cuántas unidades de error absoluto reduzco o aumento y cómo se modifica un escenario al cambiar su alcance.
+La variable que predigo es el número de turismos matriculados cada mes. Una matriculación puede representar una oportunidad para el sector, pero no equivale automáticamente a una póliza de una compañía concreta. Para estimar esas ventas necesitaría contratos observados, conversiones y un histórico comparable que no he encontrado en las fuentes públicas utilizadas.
 
-No puedo demostrar ingresos incrementales, beneficio, retorno de una campaña o ahorro real sin datos adicionales sobre precios, costes, conversiones y decisiones ejecutadas.
+Esta diferencia determina el alcance del proyecto. Puedo medir el error en vehículos y estudiar cómo cambia una simulación; no puedo calcular ingresos, rentabilidad o ahorro real de una campaña sin información adicional. Por eso he separado la previsión estadística de los escenarios comerciales.
 
-Desde mi experiencia, utilizaría el resultado para plantear preguntas sobre el calendario de actividad comercial y la composición del mercado por propulsión. Antes de convertirlo en una decisión de capacidad o de campaña, necesitaría validar la relación entre ese mercado y la demanda efectivamente atendida.
-
-El TFM permite fundamentar esa conversación con datos públicos, sin atribuirle un impacto económico que no he medido.
-
-Organizo el análisis en tres niveles:
-
-- Observo las matriculaciones históricas que recogen las fuentes públicas.
-- Estimo su evolución futura con los modelos seleccionados.
-- Exploro oportunidades aseguradoras con supuestos de alcance y reparto.
-
-Mantengo separados estos niveles para no presentar el último como una previsión validada de pólizas.
+Desde mi trayectoria, utilizaría el análisis como punto de partida para revisar el calendario de actividad y la evolución del mercado por propulsión. Su aplicación a una campaña concreta requeriría comprobar después la relación con la demanda que esa campaña atiende.
 
 ## Fuentes de información
 
-Antes de comparar modelos necesito tener claro qué estoy contando. Una cifra de vehículos puede incluir segmentos distintos, y un cambio en el modo de agrupar propulsiones puede parecer una variación del mercado. Por eso empiezo por fijar la fuente, el ámbito de turismos y las definiciones que mantendré durante toda la serie.
+He utilizado las tablas nacionales de turismos por fuente de energía publicadas por ANFAC. Los informes indican que IEA elabora los datos a partir de información de DGT. He elegido la tabla de turismos porque el total de vehículos también puede incluir comerciales, industriales, autobuses y otros segmentos que no forman parte de este estudio.
 
-Esta decisión condiciona lo que después puedo interpretar como crecimiento o cambio de composición.
+Para poder volver a cada cifra he guardado el enlace al PDF, la fecha de consulta, la página de la tabla y un hash SHA-256. Este último funciona como una huella del archivo: permite detectar que una descarga ha cambiado, aunque no certifica por sí solo la calidad o la vigencia de su contenido.
 
-He utilizado las tablas nacionales de turismos por fuente de energía publicadas por ANFAC. En los informes aparece la elaboración de datos por IEA a partir de información de DGT. Selecciono la tabla de turismos y no el total de vehículos, porque este último puede incluir comerciales, industriales, autobuses u otros segmentos.
+He contrastado mediante código las cifras de los 70 PDF conservados: mes, año, presencia de las categorías y suma del total mensual. La revisión visual se ha realizado sobre una muestra de tablas. Esta combinación me permite documentar los controles ejecutados sin confundirlos con una lectura manual completa de los 70 informes.
 
-Para cada mes guardo el enlace oficial al PDF, la fecha de consulta, la página de la tabla y un hash SHA256. El hash identifica el contenido binario descargado: si cambia, sé que debo revisar la versión. No demuestra por sí solo que el documento sea verdadero ni que sea la primera versión publicada.
+Para los escenarios aseguradores he utilizado dos referencias de 2024: una tabla de grupos de Autos incluida en un folleto público de GCO que cita ICEA y una publicación corporativa de Línea Directa sobre el segmento electrificado. Son referencias históricas. La tabla primaria completa de grupos de 2025 sigue pendiente y, por tanto, la de 2024 no se presenta como un ranking vigente.
 
-He contrastado programáticamente las cifras de los 70 PDF conservados. He comprobado que coinciden el mes y el año de la columna, que están presentes las categorías originales y que su suma coincide con el total mensual.
-
-También he revisado visualmente una muestra de tablas; no presento esa muestra como una revisión visual de las 70 páginas.
-
-Para los escenarios aseguradores me apoyo en dos documentos públicos adicionales: una tabla histórica de grupos de Autos de 2024 incluida en un folleto de GCO que cita ICEA, y una referencia corporativa de Línea Directa sobre su segmento electrificado en 2024. Identifico sus periodos y limitaciones.
-
-Mantengo pendiente la tabla primaria completa de grupos de 2025 y no presento la de 2024 como un ranking vigente.
-
-He consultado la documentación oficial de las bibliotecas y bibliografía de previsión para justificar la implementación. Utilizo el material del máster como apoyo de estudio conceptual, sin copiar sus notebooks, transcripciones o documentos docentes al repositorio público.
+Las decisiones de implementación se apoyan en la documentación oficial de las bibliotecas y en bibliografía de previsión. Los materiales del campus han servido como apoyo de estudio y permanecen fuera del repositorio público.
 
 ## Unidad de análisis y preparación de los datos
 
-Trabajo con una observación por mes y propulsión: periodo mensual, categoría y número de matriculaciones. Añado la URL, la página y el hash del PDF para poder seguir el origen de cada cifra. Utilizo estos campos como referencias de auditoría, no como variables predictoras.
+He preparado una fila por mes y propulsión, con el periodo, la categoría y el número de matriculaciones. Junto a esos datos he conservado la URL, la página y el hash del documento de origen. Estos campos sirven para revisar la procedencia; no entran como variables en los modelos.
 
-He armonizado once categorías originales en siete grupos estables. Mantengo los recuentos originales para poder revisar la transformación. No utilizo los subtotales históricos de BEV y PHEV sin comprobar sus definiciones, porque el tratamiento de EREV cambia entre publicaciones.
+Una de las primeras decisiones ha sido conseguir que las categorías signifiquen lo mismo a lo largo de toda la serie. Los informes contienen once categorías originales y el tratamiento de EREV cambia entre publicaciones. Para evitar saltos debidos únicamente a la presentación del informe, he sumado las categorías originales en siete grupos estables:
 
 | Categoría armonizada | Categorías que sumo desde el origen |
 |---|---|
@@ -91,320 +69,257 @@ He armonizado once categorías originales en siete grupos estables. Mantengo los
 | Gas | GLP y GNC o GNL |
 | Hidrógeno | Hidrógeno |
 
-Conservo EREV como categoría original y lo agrupo siempre con PHEV en mi serie armonizada. Así evito que un cambio editorial en el subtotal produzca una variación artificial del objetivo.
+He mantenido EREV junto a PHEV y he conservado los recuentos de origen. Así puedo revisar una agrupación sin perder el dato publicado.
 
-En octubre de 2026, por ejemplo, calculo PHEV–EREV sumando 13.902, 420 y 297: obtengo 14.619. Calculo HEV sumando 39.931 y 3.383: obtengo 43.314. Después sumo gasolina 17.131, diésel 2.602, BEV 16.425, PHEV–EREV 14.619, HEV 43.314, gas 4.396 e hidrógeno 0: obtengo 98.487 turismos. Este resultado coincide con el total mensual del documento.
+Por ejemplo, en octubre de 2026 la preparación queda de esta forma:
 
-No he encontrado meses ausentes en el periodo reunido. No he imputado valores ni eliminado picos por su aspecto visual. Distingo una observación rara de un error: una caída mensual puede ser información real del mercado.
+- **PHEV–EREV:** 13.902 + 420 + 297 = 14.619 turismos.
+- **HEV:** 39.931 + 3.383 = 43.314 turismos.
+- **Total:** gasolina 17.131, diésel 2.602, BEV 16.425, PHEV–EREV 14.619, HEV 43.314, gas 4.396 e hidrógeno 0. La suma es 98.487 y coincide con el informe mensual.
 
-Si faltara una categoría o no cuadrara una suma, detendría el proceso para revisar la fuente en lugar de completar el dato con una estimación no identificada.
+No he encontrado meses ausentes ni he necesitado imputar valores. También he conservado los picos de las series: una subida o una caída puede describir el mercado y no es, por sí sola, un error que deba eliminarse. Si una categoría faltase o una suma no cuadrase, el proceso se detendría para revisar la fuente.
 
-He conservado pequeñas diferencias entre la suma de documentos mensuales y el acumulado de diciembre. Por ejemplo, en 2025 sumo 1.148.581 vehículos en los documentos mensuales y encuentro 1.148.650 en el acumulado publicado. La diferencia es −69.
-
-No conozco una causa verificada para cada diferencia, por lo que no reparto esos 69 vehículos entre meses para forzar una igualdad.
+Sí aparecen pequeñas diferencias entre la suma de los informes mensuales y algunos acumulados de diciembre. En 2025, por ejemplo, los meses suman 1.148.581 vehículos y el acumulado publicado indica 1.148.650: hay una diferencia de −69. He conservado ambos valores, en lugar de repartir esa diferencia entre los meses sin una causa verificada.
 
 ## Análisis exploratorio de las series
 
-En la exploración aplico los conceptos de EDA, limpieza, agregación y visualización. Trato la propulsión como una categoría nominal y el mes como una variable temporal ordenada. De este modo evito introducir una distancia artificial entre categorías mediante códigos numéricos.
-
-En el histórico observo cambios de nivel y de composición. No afirmo que una subida sea consecuencia de una ayuda, un precio o una campaña sin incorporar evidencia adicional. Un gráfico describe una asociación temporal; no identifica automáticamente una causa.
-
-Distingo estacionalidad de estacionariedad. Con estacionalidad me refiero a patrones que se repiten con un periodo, por ejemplo doce meses. Con estacionariedad me refiero a propiedades de un proceso que se mantienen en el tiempo bajo determinados supuestos. Una serie puede ser estacional y cambiar de tendencia.
-
-No he realizado una prueba ADF ni afirmo haber demostrado estacionariedad.
-
-Mis 490 registros no equivalen a 490 meses independientes: tengo 70 periodos y varias series relacionadas por el mismo mercado. Esta diferencia importa al valorar la cantidad de evidencia disponible. Tampoco completo diciembre de 2026 con un dato inventado para disponer de años enteros.
+He comenzado por representar las siete series para conocer su evolución antes de ajustar modelos. El mes tiene un orden temporal y la propulsión es una categoría nominal; no he convertido las tecnologías en una escala numérica que sugiera distancias entre ellas.
 
 ![Evolución mensual de las matriculaciones por propulsión](figures/historico_memoria.png)
 
-La evolución muestra un cambio en la composición del mercado: los híbridos no enchufables ganan volumen y el diésel pierde peso. BEV y PHEV–EREV también crecen respecto al inicio del periodo. Por ello, modelo cada propulsión por separado; proyectar únicamente el total ocultaría necesidades comerciales diferentes.
+El gráfico muestra que la composición del mercado cambia. Los híbridos no enchufables ganan volumen, el diésel pierde peso y BEV y PHEV–EREV crecen respecto al inicio del periodo. Esta observación me llevó a comparar modelos por propulsión: trabajar solo con el total ocultaría parte de esa evolución.
 
-Estas curvas describen el pasado. Para valorar la capacidad predictiva utilizo después meses que no intervienen en el ajuste ni en la selección del modelo.
+También he tenido en cuenta que estacionalidad y estacionariedad son conceptos distintos. La primera describe patrones que se repiten, por ejemplo cada doce meses; la segunda se refiere a propiedades que se mantienen en el tiempo bajo determinados supuestos. En este trabajo no he realizado una prueba ADF ni he demostrado estacionariedad.
+
+El histórico contiene 490 registros, pero corresponde a 70 meses compartidos por las siete series. Esa es la cantidad de periodos disponible para aprender y evaluar. El corte está en octubre de 2026; los meses posteriores todavía no observados no se han completado con estimaciones dentro del histórico.
+
+La exploración describe cambios y asociaciones temporales. Para explicar sus causas harían falta variables y evidencia adicional; para valorar la capacidad predictiva he utilizado los cortes temporales del apartado siguiente.
 
 ## Diseño del proceso
 
-Para que el resultado pueda revisarse, organizo el trabajo de modo que cada fase tenga una entrada y una salida identificables. Si aparece una diferencia en la previsión, necesito poder averiguar si procede del dato, de su preparación, del método elegido o de un supuesto posterior.
+He dividido el análisis en fases para poder revisar de dónde sale cada resultado. Si cambia una previsión, necesito saber si el motivo está en la fuente, en la preparación, en el modelo o en un supuesto de negocio.
 
-Esta separación también permite conservar la previsión base al ampliar el estudio con escenarios.
-
-Divido el proceso en fases que puedo ejecutar y revisar por separado:
-
-- **Auditoría:** compruebo las cifras y su procedencia.
-- **Comparación:** evalúo los modelos con los periodos de desarrollo.
-- **Reserva:** compruebo la selección congelada en un periodo posterior.
-- **Interpretación:** reconstruyo las previsiones y examino su incertidumbre.
-- **Escenarios:** aplico hipótesis de negocio sin alterar la previsión base.
-
-Esta organización permite localizar una diferencia sin cambiar silenciosamente las demás fases.
+- **Auditoría:** preparación y contraste de las cifras públicas.
+- **Comparación:** ajuste de los candidatos y evaluación en desarrollo.
+- **Reserva:** evaluación posterior de la selección ya fijada.
+- **Interpretación:** reconstrucción de los cálculos y bandas orientativas.
+- **Escenarios:** aplicación de hipótesis comerciales sobre la previsión.
 
 ![Fases del análisis: preparación, validación, previsión y escenarios](diagramas/01_flujo_completo.png)
 
-Implemento la auditoría y las referencias en `src/prevision_auto.py`. Comparo candidatos en `src/comparar_modelos.py`. Evalúo la selección ya guardada en `src/evaluar_seleccion.py`. Estudio bandas en `src/incertidumbre.py` y escenarios en `src/escenarios_aseguradores.py`. Genero ejemplos de esta defensa con `src/preparar_defensa.py`.
+Cada fase tiene su módulo. `src/prevision_auto.py` prepara los datos y las referencias; `src/comparar_modelos.py` compara candidatos y `src/evaluar_seleccion.py` evalúa la elección guardada. Las bandas, los escenarios y los ejemplos numéricos se generan con `src/incertidumbre.py`, `src/escenarios_aseguradores.py` y `src/preparar_defensa.py`.
 
-Conservo el código editable de los seis diagramas en `docs/diagramas/` y sus versiones Mermaid en `docs/flujos_mermaid.md`. Distingo el proceso ejecutado del seguimiento que solo planteo conceptualmente.
+Esta organización permite ampliar el estudio sin sustituir sus resultados anteriores. Los seis diagramas principales están en `docs/diagramas/` y `docs/flujos_mermaid.md`; el seguimiento mensual es una propuesta de evolución, no un servicio desplegado.
 
 ## Entrenamiento, desarrollo y reserva temporal
 
-Aplico validación temporal porque el orden importa. Si mezclara aleatoriamente meses pasados y futuros, podría aprender con información que no habría estado disponible al hacer la previsión. Por eso filtro las observaciones antes de calcular medias, desviaciones, coeficientes o estados del modelo.
+He utilizado validación temporal porque quiero reproducir una situación de previsión: aprender con el pasado y estimar meses que todavía no se conocen. Una partición aleatoria mezclaría ambos momentos y podría dar una impresión demasiado favorable del modelo.
 
-Para desarrollo utilizo dos orígenes. Desde octubre de 2023 evalúo enero–diciembre de 2024. Desde octubre de 2024 evalúo enero–diciembre de 2025. Dispongo de 24 meses de evaluación por serie, procedentes de dos orígenes, no de 24 modelos entrenados de manera independiente.
+Para comparar candidatos he preparado dos cortes de desarrollo:
 
-Desde octubre de 2026, noviembre de 2026 es el horizonte uno y diciembre es el dos. Por tanto, enero de 2027 es el horizonte tres y diciembre de 2027 el catorce. Reproduzco esta distancia en desarrollo para no evaluar una tarea más fácil que la que realmente necesito resolver.
+- Con datos hasta octubre de 2023, evaluación de enero a diciembre de 2024.
+- Con datos hasta octubre de 2024, evaluación de enero a diciembre de 2025.
+
+De esta forma dispongo de 24 meses de evaluación por serie, procedentes de dos orígenes. Para cada ajuste calculo medias, desviaciones, coeficientes y estados utilizando únicamente los datos anteriores al corte.
 
 ![Separación cronológica del entrenamiento, desarrollo y reserva](diagramas/02_validacion_temporal.png)
 
-Después de seleccionar los modelos guardo la elección por propulsión y los hashes del protocolo, del snapshot y de los candidatos. Solo entonces evalúo enero–octubre de 2026 desde octubre de 2025. Esta reserva reciente permite comprobar diez meses y horizontes tres a doce.
+El horizonte también importa. Desde octubre de 2026, noviembre es el paso uno y diciembre el dos; enero de 2027 es el tres y diciembre de 2027 el catorce. He reproducido esa distancia en desarrollo para comparar una tarea equivalente a la previsión final.
 
-No puedo afirmar una validación reciente de los horizontes trece y catorce porque sus observaciones todavía no estaban disponibles.
+Una vez elegido el método de cada propulsión, he guardado la selección y las huellas del protocolo, los datos y los candidatos. Después he evaluado enero–octubre de 2026 desde octubre de 2025. Esta reserva permite revisar diez meses y horizontes tres a doce; los horizontes trece y catorce todavía no tienen observaciones recientes con las que contrastarse.
 
-He comprobado mediante pruebas que cambiar a valores extremos los datos posteriores al origen no modifica ni el escalado ni las predicciones. También rechazo evaluar una selección con un snapshot incompatible. Estos controles comprueban riesgos concretos de fuga de información; no garantizan por sí solos que toda la metodología sea óptima.
+Las pruebas comprueban que alterar los datos posteriores al origen no modifica el escalado ni las predicciones. También impiden evaluar una selección con un conjunto de datos incompatible.
 
-Trabajo con documentos descargados en noviembre de 2026. Aunque corte las observaciones por mes, no dispongo de un archivo completo de primeras publicaciones que demuestre qué versión exacta habría conocido en cada fecha histórica. Declaro esta limitación de la simulación retrospectiva.
+Hay una limitación en esta simulación histórica: los documentos se descargaron en noviembre de 2026. Aunque el código corta las observaciones por fecha, no dispongo de un archivo completo de las primeras publicaciones que permita reconstruir todas las revisiones conocidas en cada momento.
 
 ## Modelos de referencia
 
-Antes de añadir complejidad necesito una respuesta sencilla con la que comparar. En un mercado con patrones de calendario, una previsión que repite el mes equivalente puede ser una referencia exigente.
+Antes de utilizar modelos ajustados he preparado dos referencias. Me interesaba saber cuánto aporta la complejidad frente a una regla que pueda explicarse de forma inmediata.
 
-Incluirla me permite valorar si la tendencia y la regularización aportan algo al uso que planteo, en lugar de considerar mejor un método por ser más elaborado.
+La primera repite el último valor conocido para todos los meses futuros. La segunda, o referencia estacional, repite el último valor disponible del mismo mes del año. Por ejemplo, para enero de 2027 utiliza enero de 2026.
 
-Mi primera referencia repite el último valor conocido en el origen para todos los meses futuros. Es útil como comparación mínima: si un modelo complejo no la mejora, necesito justificar su utilidad. No presupone una repetición anual ni aprende una tendencia.
+El segundo caso exige cuidado cuando la previsión supera doce meses. Desde octubre de 2026 todavía no conozco noviembre de ese año, de modo que noviembre de 2027 debe tomar noviembre de 2025. He programado el retroceso de doce en doce meses hasta encontrar una observación disponible; diciembre sigue la misma regla.
 
-La segunda referencia repite el último valor conocido del mismo mes del año. Por ejemplo, para enero de 2027 utiliza enero de 2026. Para noviembre de 2027 no utiliza noviembre de 2026 porque ese dato era futuro desde octubre de 2026: retrocede hasta noviembre de 2025. El mismo principio se aplica a diciembre.
-
-He programado ese retroceso de doce en doce meses hasta encontrar un mes conocido en el origen. Esta regla evita un error frecuente cuando el horizonte supera un año. No relleno noviembre de 2026 con su valor real durante el backtest y después lo utilizo indirectamente para predecir noviembre de 2027.
-
-En desarrollo, la referencia estacional reduce el MAE del mercado total de 15.619,46 a 10.720,08 vehículos mensuales, un 31,37 %. Sin embargo, empeora el MAE frente al último valor en cinco categorías. Este resultado me llevó a comparar métodos que pudieran recoger tendencia, sin descartar la referencia sencilla.
+En desarrollo, la referencia estacional reduce el MAE del mercado total de 15.619,46 a 10.720,08 vehículos mensuales, un 31,37 %. Sin embargo, funciona peor que repetir el último valor en cinco categorías. Este resultado me llevó a estudiar modelos con tendencia y a conservar las referencias durante toda la comparación.
 
 ## Regresión Ridge con variables de calendario
 
-Con este método quiero representar una evolución gradual y un patrón anual utilizando entradas conocidas al hacer la previsión. El tiempo y el calendario cumplen ese requisito: puedo calcularlos para 2027 sin observar matriculaciones futuras.
+He elegido Ridge para combinar una evolución gradual con un patrón anual y poder explicar después el peso de cada entrada. Con un histórico corto, una estructura de pocas variables resulta más fácil de revisar que un modelo con muchos parámetros.
 
-Evito introducir renta, precios o ayudas como si conociera sus valores futuros, porque necesitaría datos adicionales y escenarios explícitos para utilizarlos correctamente.
+Las cinco entradas se calculan a partir del calendario:
 
-Elijo una regresión regularizada que pueda explicar término a término. Con un histórico corto, me interesa mantener una estructura acotada y comprobar su utilidad frente a las referencias. Fijo la penalización antes de comparar; no sostengo que ese valor sea óptimo.
+- **Tendencia:** años transcurridos desde enero de 2021.
+- **Primer armónico anual:** seno y coseno de un ciclo de doce meses.
+- **Segundo armónico anual:** otro seno y coseno que permiten una forma estacional más flexible.
 
-Así puedo atribuir los resultados al procedimiento registrado y conservar la reserva para su evaluación.
+El seno y el coseno representan un calendario circular: diciembre y enero quedan próximos, en lugar de aparecer como extremos de una escala del uno al doce. Para enero de 2027 han pasado 72 meses, por lo que la tendencia vale seis; ambos senos valen cero y los cosenos uno.
 
-Con Ridge aplico regresión lineal múltiple, estandarización y regularización L2 para estimar un recuento. Su formulación me permite reconstruir la predicción a partir de las entradas y los coeficientes.
+He utilizado estas entradas porque sus valores futuros son conocidos. Incorporar renta, precios o ayudas exigiría disponer también de sus valores futuros o plantear escenarios.
 
-Utilizo cinco entradas conocidas para cualquier mes futuro:
+Antes del ajuste estandarizo las variables:
 
-- **Tendencia:** tiempo transcurrido desde enero de 2021, expresado en años.
-- **Primer armónico anual:** un seno y un coseno para representar una oscilación de doce meses.
-- **Segundo armónico anual:** otro seno y coseno para permitir una forma estacional más flexible.
+- Resto la media calculada en entrenamiento.
+- Divido por la desviación típica de ese mismo entrenamiento, con divisor n.
+- Guardo ambos parámetros y los reutilizo para transformar los meses futuros.
 
-Estas entradas codifican calendario. No las interpreto como causas de la demanda.
+El objetivo es trabajar con escalas comparables. La estandarización no convierte los datos en normales ni elimina los valores extremos. En BEV, por ejemplo, la entrada de tendencia tiene media 2,875 y desviación 1,683766 al entrenar hasta octubre de 2026. Para enero de 2027, su valor estandarizado es aproximadamente 1,855958.
 
-En enero de 2027 han transcurrido 72 meses desde enero de 2021, por lo que mi entrada de tendencia vale seis. El seno del primer y segundo armónico vale cero, y ambos cosenos valen uno. Así evito tratar diciembre y enero como extremos numéricos arbitrariamente alejados de un calendario cíclico.
+Ridge minimiza la suma de errores cuadrados y añade una penalización L2 sobre los coeficientes. He fijado su intensidad en diez antes de comparar los modelos. Este valor limita el tamaño de los coeficientes, pero no lo he presentado como un óptimo obtenido mediante una búsqueda de hiperparámetros.
 
-Estandarizo cada entrada con los datos de entrenamiento:
+En la implementación centro las entradas y la salida, dejo el intercepto sin penalizar y resuelvo el sistema con `numpy.linalg.solve`. El intercepto corresponde a la media del objetivo en entrenamiento. Así puedo reconstruir la predicción sumando sus contribuciones.
 
-- Calculo su media y la resto a cada valor.
-- Divido por la desviación típica de entrenamiento; en mi implementación utilizo divisor n.
-- Reutilizo esos mismos parámetros para transformar los meses futuros.
+Para BEV en enero de 2027, el cálculo es:
 
-Así cambio centro y escala sin introducir información futura. El procedimiento no convierte una distribución en normal ni elimina valores extremos.
+- Intercepto: 5.455,442857.
+- Tendencia: 5.249,630421.
+- Primer seno y coseno: 3,719975 y −160,082693.
+- Segundo seno y coseno: 10,265526 y −452,399225.
+- Resultado: **10.106,576862 turismos**.
 
-En BEV, con entrenamiento hasta octubre de 2026, la media de la entrada de tendencia es 2,875 y su desviación 1,683766. Para enero de 2027 calculo aproximadamente 1,855958 unidades estandarizadas. Multiplico ese valor por su coeficiente y obtengo la contribución de tendencia.
+El anexo numérico conserva las cinco entradas originales, sus medias, desviaciones y contribuciones. He mantenido los decimales durante las operaciones y he redondeado al comunicar el resultado, después de sumar las categorías. Las predicciones negativas se limitarían a cero, dejando registrada la corrección.
 
-En el anexo numérico muestro las cinco entradas originales, sus medias, desviaciones, valores estandarizados y contribuciones sin perder el vínculo con el código.
-
-Ridge ajusta coeficientes minimizando la suma de errores cuadrados más una penalización sobre la suma de cuadrados de los coeficientes. Fijo la intensidad de penalización en diez antes de comparar. No he demostrado que diez sea el valor óptimo ni he realizado una búsqueda de hiperparámetros con la reserva.
-
-Centro la matriz de entradas y la salida. Dejo el intercepto sin penalizar y lo calculo como la media del objetivo de entrenamiento. Resuelvo el sistema lineal con `numpy.linalg.solve`, sin calcular explícitamente una inversa.
-
-La penalización ayuda a controlar el tamaño de los coeficientes y la inestabilidad, pero no garantiza generalización ni elimina automáticamente observaciones anómalas.
-
-Para BEV en enero de 2027 parto de un intercepto de 5.455,442857. Sumo tendencia 5.249,630421, seno uno 3,719975, coseno uno −160,082693, seno dos 10,265526 y coseno dos −452,399225. Obtengo 10.106,576862 turismos.
-
-Mantengo decimales durante el cálculo porque una predicción numérica de un recuento puede representar una estimación media; redondeo al comunicar, no antes de sumar las categorías.
-
-Si la predicción fuera negativa, la limitaría a cero y guardaría el importe de esa corrección. No interpreto un coeficiente negativo como evidencia de una causa que reduzca las ventas. Su lectura depende de la escala, del resto de entradas y del periodo de entrenamiento.
+Estas contribuciones explican el funcionamiento del modelo. El signo de un coeficiente depende de la escala, las demás entradas y el periodo de ajuste; no demuestra una causa de compra.
 
 ## Suavizado exponencial con tendencia amortiguada
 
-Comparo este enfoque con Ridge porque representa la evolución de la serie de otra manera. En lugar de ajustar una única relación entre entradas y recuentos, actualiza nivel, tendencia y estacionalidad a partir del histórico.
+He comparado Ridge con un modelo que actualiza el estado de la serie a partir del histórico. El suavizado exponencial permite separar tres componentes:
 
-La amortiguación permite que la contribución de la tendencia se reduzca al alejarme del último dato, algo relevante cuando debo generar hasta catorce pasos. Lo someto a la misma evaluación temporal para comprobar si esa representación resulta útil en cada propulsión.
+- **Nivel:** posición actual de la serie.
+- **Tendencia:** evolución de ese nivel.
+- **Estacionalidad:** variación periódica asociada a cada mes.
 
-Aplico los conceptos de nivel, tendencia y estacionalidad de series temporales. Amplío esa base con bibliografía de previsión y la implementación oficial de Statsmodels. Distingo este desarrollo del contenido exacto de una clase: no atribuyo al curso una configuración que he fijado para mi proyecto.
+He utilizado la implementación de Statsmodels, con componentes aditivos, periodo estacional de doce meses, inicialización estimada y tendencia amortiguada. La amortiguación reduce la contribución de la tendencia a medida que se aleja la previsión. Me interesaba esta característica porque el proyecto necesita llegar hasta catorce pasos.
 
-En este modelo separo tres componentes:
+Para estabilizar la escala numérica divido la serie por su media de entrenamiento, o por uno si la media es menor. Después de predecir recupero las unidades de vehículos. Statsmodels estima los parámetros de suavizado y los estados iniciales con los datos del ajuste; el proceso rechaza resultados no finitos o sin convergencia.
 
-- **Nivel:** resume la posición actual de la serie.
-- **Tendencia:** recoge su evolución.
-- **Estacionalidad:** representa las desviaciones periódicas de cada mes.
+La predicción suma el nivel final, la tendencia amortiguada acumulada hasta el horizonte elegido y la estacionalidad del mes. Por ejemplo, para gasolina en enero de 2027, horizonte tres:
 
-Utilizo componentes aditivos, expresados en unidades que se suman. La amortiguación reduce progresivamente la contribución de la tendencia al avanzar el horizonte.
+- Nivel: 21.396,932373.
+- Contribución de tendencia amortiguada: −270,452727.
+- Contribución estacional: −9.119,660514.
+- Resultado: **12.006,819132 turismos**.
 
-Divido el objetivo por la media de entrenamiento, o por uno si esa media fuera menor. Esto estabiliza la escala numérica del ajuste. No aplico una transformación logarítmica ni cambio la definición del objetivo. Restauro las unidades de vehículos después de predecir.
-
-Fijo un periodo estacional de doce meses, inicialización estimada, tendencia aditiva y amortiguación. Statsmodels optimiza los parámetros de suavizado y los estados iniciales utilizando los datos del entrenamiento. Esa estimación interna de parámetros no equivale a seleccionar familias o hiperparámetros con la reserva. Rechazo un ajuste si no converge o produce valores no finitos.
-
-Para un horizonte h sumo el nivel final, la tendencia final multiplicada por la suma de los factores de amortiguación de los pasos uno a h y el componente estacional correspondiente. Cuanto más pequeño sea el factor de amortiguación dentro de su intervalo operativo, antes se reduce el crecimiento adicional atribuido a la tendencia.
-
-En gasolina, enero de 2027 corresponde al horizonte tres. Mi explicación parte de un nivel de 21.396,932373, suma una contribución amortiguada de −270,452727 y añade la contribución estacional de −9.119,660514. Obtengo 12.006,819132 turismos. Compruebo que la suma reconstruye la predicción que devuelve la biblioteca dentro de la tolerancia numérica.
+La suma reproduce la salida de la biblioteca dentro de la tolerancia numérica. He utilizado la documentación de Statsmodels y bibliografía de previsión para justificar esta configuración, a partir de los conceptos de nivel, tendencia y estacionalidad trabajados en el máster.
 
 ![Cálculo de las predicciones con Ridge y suavizado exponencial](diagramas/03_calculo_prediccion.png)
 
 ## Comparación y selección de modelos
 
-La mezcla del mercado cambia de forma desigual entre propulsiones. Por eso comparo las mismas alternativas para cada serie y permito una selección distinta por categoría, en lugar de imponer un único método al conjunto.
+He comparado los cuatro métodos para cada una de las siete series: 28 combinaciones evaluadas desde los dos cortes de desarrollo. Las referencias aplican sus reglas y los modelos ajustados aprenden solo con observaciones anteriores a cada corte.
 
-Esa decisión tiene una consecuencia que debo comprobar: la mejor composición por categorías no tiene por qué producir el menor error en el total, porque los errores pueden compensarse al agregarlos.
+Para seleccionar he utilizado el menor MAE en los 24 meses de desarrollo de cada propulsión. Elegí esta métrica porque expresa la desviación en vehículos, una unidad fácil de relacionar con la planificación. También he guardado RMSE, WAPE y sesgo para revisar el resultado desde otras perspectivas.
 
-Comparo los cuatro métodos para cada una de las siete series. Obtengo 28 combinaciones método–propulsión y las evalúo desde los dos orígenes de desarrollo. En los métodos estimados ajusto únicamente con datos anteriores a cada origen; en las referencias aplico su regla sin estimar coeficientes.
+La selección ha sido suavizado amortiguado para gasolina, HEV, gas e hidrógeno, y Ridge para diésel, BEV y PHEV–EREV. Los candidatos quedaron fijados en el commit 02b5d52 y la elección se guardó antes de evaluar la reserva, en ed8eed0. El registro `docs/seleccion_modelos_v1.json` conserva las huellas correspondientes.
 
-Selecciono por categoría el menor MAE de los 24 meses de desarrollo. Elijo MAE porque expresa el error en vehículos y facilita su interpretación en una planificación de volumen. Conservo también RMSE, WAPE y sesgo para no reducir la comparación a una sola perspectiva.
+He permitido que cada tecnología tenga su propio método porque sus series evolucionan de forma diferente. Después he sumado sus previsiones para obtener el total. Como se verá en los resultados, elegir bien por categoría no garantiza el menor error agregado: unos errores pueden compensar otros.
 
-He fijado mis candidatos en el commit 02b5d52 y he congelado la selección antes de evaluar la reserva en ed8eed0. Conservo los hashes en `docs/seleccion_modelos_v1.json`. Estos registros muestran el orden de mis decisiones; no sustituyen una revisión metodológica.
-
-En desarrollo selecciono suavizado amortiguado para gasolina, HEV, gas e hidrógeno, y Ridge para diésel, BEV y PHEV–EREV. En esta primera versión no he probado SARIMA, Prophet, bosques, boosting o redes neuronales. Puedo describirlos como alternativas futuras, pero no presento comparaciones que no he ejecutado.
-
-Solo dispongo de dos orígenes de desarrollo. Por eso una pequeña diferencia de MAE puede ser inestable. No aseguro que el ganador de esa muestra sea el mejor método universal ni que un algoritmo complejo tenga más mérito académico por su complejidad.
+El número de cortes es reducido y una diferencia pequeña de MAE puede ser inestable. Esta primera comparación se limita a las cuatro alternativas descritas; SARIMA, Prophet, bosques, boosting o redes neuronales quedarían para una ampliación con su propio protocolo.
 
 ## Métricas de evaluación
 
-Para planificar volumen necesito interpretar el error en vehículos y compararlo con el tamaño del mercado. Utilizo MAE como criterio de selección y lo acompaño de otras tres medidas:
+He evaluado el error con cuatro medidas complementarias:
 
-- **MAE:** desviación absoluta media, en vehículos.
-- **RMSE:** medida que da más peso a los errores grandes.
-- **WAPE:** error absoluto en relación con el volumen observado.
-- **Sesgo:** indica si tiendo a sobreestimar o subestimar.
+- **MAE:** desviación absoluta media, en vehículos. Sumo los errores en valor absoluto y divido por el número de meses.
+- **RMSE:** raíz de la media de errores cuadrados. Da más peso a las desviaciones grandes y vuelve a expresarse en vehículos.
+- **WAPE:** suma de errores absolutos dividida entre el volumen observado, multiplicada por cien.
+- **Sesgo:** media de los errores con signo. Permite ver si la previsión tiende a quedar por encima o por debajo de lo observado.
 
-El siguiente ejemplo permite reconstruir las métricas a partir de los errores de la reserva.
-
-Defino el error como predicción menos observado. Un error positivo significa sobreestimación y uno negativo significa subestimación. El sesgo es la media de esos errores con signo: me ayuda a identificar una desviación sistemática, pero puede ocultar compensaciones.
-
-Calculo MAE sumando los errores absolutos y dividiendo por el número de meses. Así mido la desviación media en vehículos sin permitir que un error positivo cancele uno negativo. Calculo RMSE elevando al cuadrado los errores, promediándolos y tomando su raíz.
-
-Esta segunda métrica penaliza con más fuerza los errores grandes y vuelve a expresarse en vehículos.
-
-Calculo WAPE dividiendo la suma de errores absolutos entre la suma de matriculaciones observadas. Para comunicarlo como porcentaje multiplico por cien. Si la suma observada fuera cero, no publicaría un cero ficticio: declararía la métrica no definida.
-
-No interpreto un WAPE del 7,67 % como una exactitud del 92,33 %, porque no estoy contando aciertos y fallos de clasificación.
+He definido el error como predicción menos observado. Por tanto, un valor positivo indica sobreestimación y uno negativo, subestimación. En MAE y WAPE utilizo valores absolutos para que un exceso no compense una falta.
 
 <!-- equation:mae -->
 <!-- equation:rmse -->
 <!-- equation:wape -->
 
-Para reconstruir las métricas del total en los diez meses de reserva, parto de 77.548,041763 unidades de error absoluto y 1.010.545 matriculaciones observadas. Calculo:
+Para reconstruir el resultado del total en los diez meses de reserva parto de 77.548,041763 unidades de error absoluto y de 1.010.545 matriculaciones observadas:
 
-- **MAE:** divido 77.548,041763 entre diez y obtengo 7.754,804176 vehículos por mes.
-- **WAPE:** divido la misma suma entre 1.010.545 y multiplico por cien. Obtengo 7,673883 %.
-- **RMSE:** parto de una suma de errores cuadrados de 1.001.084.294,294691; la divido entre diez y tomo la raíz. Obtengo 10.005,420003.
+- **MAE:** 77.548,041763 / 10 = 7.754,804176 vehículos por mes.
+- **WAPE:** 77.548,041763 / 1.010.545 × 100 = 7,673883 %.
+- **RMSE:** la suma de errores cuadrados es 1.001.084.294,294691. Al dividir entre diez y tomar la raíz obtengo 10.005,420003.
 
-El sesgo medio del total es −5.172,915673 vehículos mensuales. Por tanto, en promedio subestimo el total en esta reserva. Eso no significa que todos los meses tengan error negativo: en el anexo presento los diez errores individuales para poder verificarlo.
+El sesgo medio es −5.172,915673 vehículos mensuales. En conjunto, la selección subestima el total durante la reserva, aunque no todos los meses tengan que mostrar el mismo signo. Los diez errores individuales figuran en el anexo.
+
+Un WAPE del 7,67 % relaciona error y volumen; no equivale a una exactitud del 92,33 % de clasificación. Si el volumen observado fuese cero, el cociente quedaría sin definir.
 
 ## Resultados del total y del desglose por propulsión
 
-Mi total se calcula sumando las predicciones de las categorías. Este enfoque de abajo arriba, o bottom up, garantiza coherencia aritmética. No ajusto después un total diferente y lo reparto sin explicar cómo.
-
-Sin embargo, el error absoluto del total no equivale a sumar los errores absolutos de las categorías. En un ejemplo didáctico, si sobreestimo gasolina en diez y subestimo BEV en diez, el error total es cero, pero acumulo veinte unidades de error en la composición.
-
-Este ejemplo ilustra una propiedad aritmética, no es una observación adicional del dataset.
-
-En la reserva real, mi selección obtiene MAE total de 7.754,80 frente a 6.095,20 de la referencia estacional. Por tanto, empeoro el total. Al sumar los errores absolutos de cada propulsión antes de agregarlos, paso de 226.068 unidades de error en diez meses con la referencia a 209.150,76 con mi selección.
-
-Reduzco aproximadamente 16.917,24 unidades, un 7,48 %.
-
-La segunda medida puede ser útil para planificar recursos diferenciados por propulsión. Aun así, no demuestra que una campaña real vaya a vender más seguros ni que ese ahorro de error equivalga a euros. No elijo retrospectivamente la medida que me favorece: presento juntas la ganancia de composición y la pérdida de precisión total.
+La comparación de la reserva muestra que la referencia estacional resulta más precisa para el total. Mi selección obtiene un MAE de 7.754,80 vehículos mensuales, frente a 6.095,20 de esa referencia.
 
 ![Matriculaciones observadas y predicciones en la reserva temporal](figures/reserva_memoria.png)
 
+La lectura cambia al revisar cada propulsión antes de agregar sus errores. La referencia acumula 226.068 unidades de error absoluto y mi selección, 209.150,76. La reducción es de aproximadamente 16.917,24 unidades, un 7,48 %.
+
+Para entender por qué ambos resultados pueden darse a la vez, basta un ejemplo: si sobreestimo gasolina en diez vehículos y subestimo BEV en diez, el error del total es cero. Sin embargo, el reparto acumula veinte unidades de error. Al sumar categorías se compensan desviaciones que siguen siendo relevantes para quien planifica por tecnología.
+
+Esta ha sido una conclusión central del trabajo. Para dimensionar el mercado total, la referencia sencilla es preferible en la reserva; para preparar un desglose por propulsión, mi selección aporta una mejora. He conservado ambas lecturas porque responden a necesidades diferentes. Esa mejora en unidades de error todavía no representa ventas adicionales ni ahorro económico de una campaña.
+
 ## Interpretación de las predicciones
 
-Relaciono esta fase con explicabilidad global y local. En una regresión lineal puedo explicar la predicción local mediante el intercepto y la contribución de cada entrada estandarizada. En el suavizado exponencial puedo mostrar nivel, tendencia y estación. Estas descomposiciones son exactas respecto a la forma del modelo, salvo redondeo y tolerancias numéricas.
+He elegido modelos cuyos cálculos pueda seguir hasta el resultado. En Ridge puedo descomponer una predicción en intercepto y contribuciones de las entradas; en el suavizado, en nivel, tendencia y estacionalidad. Es una forma de explicabilidad intrínseca: la explicación sale de la propia estructura del modelo.
 
-No he ejecutado SHAP, LIME o PDP en esta versión. He utilizado explicabilidad intrínseca porque la estructura de los modelos permite reconstruir el cálculo. No presento mis contribuciones como valores Shapley.
+Para resumir 2027 he calculado la media del valor absoluto de cada contribución en sus doce meses, excluyendo intercepto o nivel y la corrección de no negatividad. Dos ejemplos ayudan a interpretar la diferencia entre series:
 
-Para resumir 2027 calculo la media del valor absoluto de cada contribución durante sus doce meses. Excluyo el intercepto o nivel y la corrección de no negatividad.
+- **BEV:** domina la tendencia, con una contribución absoluta media aproximada de 6.019,58 turismos.
+- **Gasolina:** domina la estacionalidad, con 5.625,79 turismos.
 
-Los componentes dominantes en dos ejemplos son:
+El anexo recoge las siete series. Estas cifras indican qué componentes tienen más presencia en el cálculo; no miden cuánto empeoraría el modelo al retirar una variable ni permiten comparar coeficientes de distintas escalas como si fueran equivalentes.
 
-- **BEV:** la tendencia, con una contribución absoluta media aproximada de 6.019,58 turismos.
-- **Gasolina:** la estacionalidad, con 5.625,79 turismos.
-
-Conservo las siete series en el anexo numérico. Esta medida describe los componentes del modelo: no mide causalidad ni cuánto empeoraría al retirar una variable.
-
-Tampoco comparo coeficientes de modelos diferentes como si sus unidades y escalas fueran idénticas. Incluso dentro de Ridge, una contribución local depende tanto del coeficiente como del valor de la entrada.
-
-Puedo explicar por qué una predicción es mayor en un mes según el modelo; no puedo concluir que cambiar el mes o intervenir sobre una variable cause un aumento comercial.
-
-Esta descomposición permite explicar el valor de cada término del modelo. La interpreto como una explicación del cálculo, sin atribuirle causalidad ni comportamientos de clientes que no he observado.
+No he utilizado SHAP, LIME ni PDP. La descomposición permite explicar por qué el modelo da una cifra mayor en un mes, pero no atribuir ese cambio a una causa comercial o al comportamiento de un cliente.
 
 ## Bandas empíricas e incertidumbre
 
-Construyo las bandas a partir de los 24 errores absolutos de desarrollo de la selección congelada:
+Una cifra puntual puede resultar demasiado cerrada para planificar. Por eso he añadido bandas orientativas construidas con los errores de desarrollo de la selección fijada.
 
-- Ordeno los errores de menor a mayor.
-- Calculo (n + 1) × 0,90: con n = 24 obtengo 22,5.
-- Redondeo hacia arriba y tomo el error de la posición 23 como radio.
-- Sumo y resto ese radio a cada previsión, limitando el extremo inferior a cero.
+El procedimiento es:
 
-El resultado es una banda empírica orientativa. Su interpretación y sus límites se explican a continuación.
-
-Este cálculo usa un estadístico de orden, relacionado con cuantiles y percentiles. No asigno automáticamente una interpretación probabilística válida. He usado la misma fase de desarrollo para seleccionar modelos y construir los radios, hay dependencia temporal y pueden cambiar las distribuciones. Estas circunstancias impiden prometer una cobertura futura del 90 %.
-
-Además, ya conocía los errores puntuales de 2026 al diseñar el diagnóstico de bandas. Aunque no he ajustado el radio con esos errores, no presento la cobertura como una nueva validación independiente. Describo que el total queda dentro en nueve de diez meses y BEV en siete de diez.
-
-Diez observaciones permiten variaciones grandes y no sostienen una garantía.
-
-Calculo una banda propia para el total con sus errores agregados. No sumo bandas marginales para presentar una banda conjunta ni sumo extremos mensuales para afirmar un intervalo anual.
-
-Agrupo horizontes porque solo tengo dos errores de desarrollo por horizonte; con este criterio no dispongo de una banda finita fiable del 90 % al calibrar separadamente con solo dos valores.
+- Ordenar los 24 errores absolutos de menor a mayor.
+- Calcular (n + 1) × 0,90: con n = 24, el resultado es 22,5.
+- Redondear hacia arriba y tomar el error de la posición 23 como radio.
+- Restar y sumar ese radio a la previsión, limitando el extremo inferior a cero.
 
 ![Evaluación del error y construcción de las bandas empíricas](diagramas/04_metricas_y_bandas.png)
 
+He calculado una banda propia para el total a partir de sus errores agregados. Sumar las bandas de cada propulsión no produciría automáticamente una banda conjunta válida, y sumar extremos mensuales tampoco daría un intervalo anual.
+
+La construcción se relaciona con cuantiles y estadísticos de orden. Su alcance en este proyecto es orientativo: he utilizado el mismo desarrollo para seleccionar modelos y obtener radios, existe dependencia temporal y las distribuciones pueden cambiar. Además, solo hay dos errores por horizonte, por lo que los he agrupado en lugar de intentar una calibración fiable con dos valores.
+
+En el diagnóstico de 2026, el total queda dentro de la banda en nueve de diez meses y BEV en siete de diez. Ya conocía los errores puntuales de esa reserva cuando diseñé este diagnóstico, aunque no los utilicé para ajustar el radio. Por ese motivo, la cobertura observada es descriptiva y no una nueva validación independiente ni una garantía futura del 90 %.
+
 ## Escenarios de oportunidad aseguradora
 
-Mi trayectoria comercial me lleva a preguntar qué podría significar el mercado estimado para el seguro de Autos. Para predecir pólizas por compañía necesitaría:
+Después de obtener las matriculaciones me interesaba acercar el resultado al problema de negocio. He preparado una simulación que combina volumen previsto, alcance y pesos históricos de grupos aseguradores.
 
-- Contratos mensuales observados.
-- Tasas de conversión.
-- Un desglose comparable por propulsión.
+La simulación utiliza dos bases: 1.207.681 turismos de la referencia estacional y aproximadamente 1.190.194 de mi selección por propulsión. Son dos estimaciones, no los extremos de un intervalo de confianza.
 
-No dispongo de una serie pública suficiente con esos datos. Por eso planteo una simulación con pesos y alcances explícitos, útil para explorar sensibilidad y distinta de una previsión validada de ventas.
+Los pesos proceden de una referencia pública de primas de Autos de 2024: MAPFRE 18,7 %, Grupo Mutua Madrileña 17,8 %, Allianz 12,4 %, Generali 8,9 % y Grupo AXA 7,7 %. Los he utilizado como hipótesis de reparto uniforme, porque no dispongo de contratos mensuales, conversiones y distribución por propulsión suficientes para predecir ventas de cada compañía.
 
-He mantenido dos bases de matriculaciones para 2027: mi referencia estacional y mi selección por propulsión. La primera suma 1.207.681 turismos y la segunda aproximadamente 1.190.194. No trato su diferencia como un intervalo de confianza. Son resultados de dos métodos y no sé todavía cuál se aproximará más a los datos futuros.
+Los porcentajes redondeados suman 65,5 %, aunque la tabla publicada indica 65,4 %. He mantenido la diferencia y un resto del 34,5 % con los pesos empleados. Normalizar solo los cinco grupos al cien por cien eliminaría al resto del mercado.
 
-Para los grupos utilizo una referencia histórica pública de 2024: MAPFRE 18,7 %, Grupo Mutua Madrileña 17,8 %, Allianz 12,4 %, Generali 8,9 % y Grupo AXA 7,7 %. Proceden de primas del ramo de Autos y no de nuevas pólizas de turismos.
-
-Aplico esos porcentajes solo como pesos hipotéticos uniformes, sin atribuirles diferencias de calendario o combustible que no he medido.
-
-La suma de las cuotas redondeadas es 65,5 %, aunque la tabla muestra un total del 65,4 %. Conservo esa diferencia de redondeo y calculo un resto del 34,5 % con los pesos utilizados.
-
-No normalizo los cinco grupos al cien por cien, porque eliminaría a los demás participantes del mercado y exageraría las oportunidades de los seleccionados.
-
-Defino alcances ilustrativos del 50 %, 75 % y 100 % del volumen estimado. Son hipótesis sobre el perímetro de oportunidad, no conversiones observadas ni probabilidades.
-
-Para el ejemplo de MAPFRE utilizo:
+He planteado alcances ilustrativos del 50 %, 75 % y 100 %. Por ejemplo, para MAPFRE, con un alcance del 75 %:
 
 - Previsión total: 1.190.194,474861 turismos.
 - Alcance supuesto: 0,75.
 - Peso histórico: 0,187.
-
-Multiplico las tres cifras y obtengo 166.924,775099 unidades de oportunidad ponderada. Al comunicar el resultado redondeo a 166.925.
-
-Incluyo Línea Directa como referencia adicional por mi vinculación profesional y por su interés para contextualizar el ejercicio. Mantengo los mismos criterios de trazabilidad y prudencia que aplico al resto de entidades: mi experiencia no sustituye la evidencia documental.
-
-Para Línea Directa utilizo por separado una referencia corporativa de 2024 de aproximadamente el 8 % de nuevas matriculaciones del segmento eléctrico e híbrido enchufable. La aplico como hipótesis a la suma BEV más PHEV–EREV. Declaro que el texto corporativo también menciona coches y motos y no demuestra equivalencia exacta con mis categorías de turismos.
-
-Con mi selección sumo aproximadamente 288.804,10 turismos de esas dos categorías. Con alcance 0,75 y referencia 0,08, obtengo 17.328,25 oportunidades hipotéticas. No las llamo ventas futuras validadas de Línea Directa. Tampoco las sumo al reparto anterior, porque ese mercado ya está incluido entre los grupos y el resto.
+- Oportunidad ponderada: 1.190.194,474861 × 0,75 × 0,187 = 166.924,775099; redondeada, **166.925 unidades**.
 
 ![Conversión de matriculaciones previstas en escenarios de oportunidad aseguradora](diagramas/05_escenarios_seguros.png)
 
+He incluido Línea Directa como referencia adicional por mi trayectoria y la he tratado por separado. Su publicación de 2024 menciona aproximadamente un 8 % de nuevas matriculaciones del segmento eléctrico e híbrido enchufable. Al aplicarlo como hipótesis sobre BEV más PHEV–EREV, sumo aproximadamente 288.804,10 turismos; con alcance 0,75 y peso 0,08, el resultado es 17.328,25 oportunidades hipotéticas.
+
+Esta referencia corporativa también menciona coches y motos, por lo que su denominador no coincide exactamente con mis categorías de turismos. Además, Línea Directa ya forma parte del mercado distribuido entre grupos y resto: sumar otra vez su escenario produciría doble cómputo.
+
+El resultado de este apartado sirve para estudiar supuestos. No son conversiones observadas ni ventas futuras validadas; la utilidad está en ver cuánto cambia una oportunidad al modificar el volumen o el alcance.
+
 ## Propuesta de actualización y seguimiento
 
-Planteo un proceso por lotes mensual, después de que ANFAC publique datos. Validaría la nueva tabla, conservaría su versión y revisaría diferencias antes de actualizar el snapshot. Después recalcularía el origen y los horizontes: si cambiara el corte, no mantendría por costumbre los horizontes tres a catorce.
+Como evolución del proyecto, plantearía una actualización mensual después de cada publicación de ANFAC. El primer paso sería validar la nueva tabla y guardar su versión; después actualizaría los datos, el origen de la previsión y sus horizontes.
 
-Reajustaría los parámetros de las familias fijadas con las nuevas observaciones y compararía errores, sesgo y resultados por propulsión frente a la referencia estacional. Vigilaría también categorías nuevas, cambios de definición, meses ausentes y fallos de convergencia. Distinguiría deriva de los datos de deterioro del rendimiento: una puede aparecer antes de disponer del objetivo observado.
-
-No fijo umbrales de alerta como si hubieran sido validados en una operación real. Los definiría según el uso comercial y los documentaría antes de utilizarlos. Si modificara familias o variables a partir de los errores de 2026, dejaría de presentar esa misma reserva como independiente y necesitaría nuevos periodos de evaluación.
-
-Conservaría el snapshot, los parámetros, el código y el entorno de cada ejecución para poder recuperar una versión anterior. No he desplegado una API ni un servicio productivo: el requisito del TFM es explicar conceptualmente cómo lo haría. No incorporaría información privada para mejorar el escenario.
+Reajustaría las familias ya seleccionadas y seguiría errores, sesgo y resultados por propulsión frente a la referencia estacional. También revisaría meses ausentes, nuevas categorías, cambios de definición y problemas de convergencia. Una variación en los datos puede detectarse antes de conocer si ha empeorado la predicción; por eso separaría ambos controles.
 
 ![Propuesta de actualización y seguimiento del modelo](diagramas/06_seguimiento_conceptual.png)
+
+Conservaría datos, parámetros, código y entorno de cada ejecución para recuperar una versión anterior. Los umbrales de alerta se definirían según el uso comercial y antes de ponerlos en marcha. Si cambiase las familias o las variables utilizando los errores de 2026, necesitaría nuevos periodos para evaluar esa elección.
+
+Este seguimiento es una propuesta conceptual. La entrega actual reproduce el análisis mediante scripts y notebook; no incluye una API ni un servicio productivo.
 
 ## Relación con los conceptos del máster
 
@@ -421,35 +336,30 @@ Conservaría el snapshot, los parámetros, el código y el entorno de cada ejecu
 | Métricas y negocio | Traduzco errores a unidades de planificación sin inventar rentabilidad |
 | Visualización y narrativa | Identifico fuentes, unidades, periodos, observaciones e hipótesis |
 
-Mi elección de armónicos de calendario, mi configuración de suavizado y mis bandas concretas son decisiones de este proyecto. Las justifico con el código y bibliografía, en lugar de afirmar que he reproducido literalmente una práctica del curso.
+Los conceptos del máster me han servido para ordenar el problema y revisar los resultados. La configuración concreta de los armónicos, el suavizado y las bandas corresponde a las decisiones de este trabajo, apoyadas en el código y en las referencias citadas.
 
 ## Conclusiones y limitaciones
 
-Puedo afirmar que he implementado un proceso reproducible, con fuentes públicas identificadas, coherencia aritmética, comparación temporal, una selección congelada y explicaciones de cada predicción. Puedo mostrar que mi selección reduce el error absoluto del desglose en la reserva, aunque no mejora el total frente a una referencia sencilla.
+El proyecto me ha permitido recorrer un análisis de previsión completo: preparar datos públicos, comparar alternativas, evaluar una selección en meses posteriores y explicar sus resultados con cálculos reproducibles.
 
-Con los datos y las pruebas realizados no puedo afirmar:
+La conclusión que considero más útil es que mejorar el reparto por propulsión y mejorar el total son tareas diferentes. En la reserva, mi selección reduce el error del desglose, mientras que la referencia estacional conserva ventaja en el total. Para un uso comercial, empezaría por decidir cuál de esas dos necesidades quiero atender.
 
-- Precisión garantizada en 2027 ni causalidad.
-- Cobertura futura del 90 % para las bandas.
-- Un ranking primario completo de 2025 confirmado.
-- Ventas de pólizas por compañía validadas ni ahorro económico real.
-- Un despliegue productivo o una revisión visual completa de los 70 PDF.
+El trabajo también tiene límites que condicionan su aplicación:
 
-Estos límites acotan el uso del resultado y las mejoras que propongo.
+- **Histórico y evaluación:** dispongo de 70 meses y dos cortes de desarrollo. Los documentos históricos se descargaron en 2026 y no permiten reconstruir todas las revisiones de primeras publicaciones.
+- **Incertidumbre:** las bandas son orientativas y la cobertura de 2026 es descriptiva. No garantizan la precisión de 2027.
+- **Escenarios aseguradores:** empleo referencias de 2024 y supuestos de alcance, sin contratos observados ni una tabla primaria completa de 2025 confirmada.
+- **Aplicación:** no he medido ventas, ingresos o rentabilidad reales ni desplegado un servicio productivo. La revisión visual de los informes se ha realizado sobre una muestra.
 
-Como mejoras estudiaría más orígenes temporales y nuevas observaciones, sensibilidad de la selección a las ventanas y una búsqueda de parámetros delimitada antes de una nueva prueba. Consideraría calendario laboral u otras variables solo si conozco su valor o su escenario al predecir.
+Como siguiente paso ampliaría los cortes de evaluación y estudiaría la estabilidad de la selección con nuevas observaciones. También podría probar calendario laboral y una búsqueda acotada de parámetros, siempre antes de utilizar una nueva reserva.
 
-No incorporaría una variable futura real que en producción todavía no podría observar.
-
-El resultado principal del estudio es haber separado dos necesidades de planificación: estimar el total y anticipar su composición. La comparación muestra cuándo aporta valor la selección por propulsión y cuándo una referencia estacional sencilla sigue siendo preferible.
+He preparado el código y la documentación con asistencia de IA, identificada en la entrega. Mi revisión personal de autora y la preparación audiovisual siguen pendientes. Los cálculos de esta memoria proceden de los modelos numéricos descritos, no de una previsión redactada por un LLM.
 
 ## Reproducción del análisis
 
-Elijo Python para que la preparación, el ajuste y la evaluación puedan ejecutarse como un mismo proceso. Implemento Ridge con NumPy y utilizo Statsmodels para el suavizado; en ambos casos conservo entradas, parámetros y resultados para reconstruir una cifra.
+He utilizado Python para reunir preparación, ajuste y evaluación en un mismo recorrido. Ridge está implementado con NumPy y el suavizado utiliza Statsmodels. Las entradas, los parámetros y las salidas quedan disponibles para reconstruir los ejemplos de la memoria.
 
-La asistencia de IA me ayuda a preparar código y documentación, pero las previsiones proceden de estas operaciones numéricas, no de una respuesta generada por un LLM.
-
-El notebook organiza la demostración en el orden del análisis. Puedo partir de una tabla pública, revisar su transformación, ejecutar los métodos y llegar a las métricas y a la previsión sin saltar directamente al gráfico final.
+He organizado el notebook para seguir el mismo orden: tabla pública, preparación, modelos, evaluación y previsión. Así puedo revisar cada paso y utilizarlo también como apoyo para explicar el trabajo.
 
 Colab permite recorrerlo desde un navegador y comprobar su portabilidad; la ejecución local conserva el entorno utilizado como referencia. Las diferencias entre plataformas se contrastan con tolerancias documentadas.
 
@@ -473,6 +383,7 @@ Los conceptos de EDA, regresión, series temporales, métricas y explicabilidad 
 
 
 <!-- pagebreak -->
+
 ## Comprobación técnica y evidencias de Colab
 
 El 5 de diciembre de 2026 he completado el notebook de 11 celdas en una instalación limpia local y en Google Colab, con 14 pruebas sin fallos. Regenero comparación, reserva, previsión, bandas y escenarios. Conservo el código comprobado en el commit d51b4f8 y el registro en docs/validacion_tecnica_final.json.
@@ -483,7 +394,7 @@ Mi entorno local utiliza Python 3.12.16; el remoto utiliza Python 3.13.18. En am
 
 ![Entorno de Colab: revisión de código y versiones tras el reinicio, 5 de diciembre de 2026.](evidencias/cierre_tecnico_2026_12_05/02_entorno_versiones_colab.png)
 
-Conservo los PNG originales sin retocar sus píxeles. La imagen documenta una ejecución concreta, no garantiza el comportamiento de futuras versiones del servicio. No he repetido en este cierre la descarga y auditoría visual de todos los PDF: parto del snapshot público versionado y auditado previamente.
+La ejecución parte del snapshot público versionado y auditado previamente; en este cierre no he repetido la descarga ni la revisión visual de todos los PDF. Las capturas conservan la salida original de esa ejecución.
 
 <!-- pagebreak -->
 ### Métricas de la reserva temporal
@@ -512,13 +423,13 @@ No sumo diferencias de unidades distintas para construir un indicador de calidad
 
 ![Informe de reproducción en Colab: celda 11 completada, selección idéntica, 14 pruebas y diferencias por bloque.](evidencias/cierre_tecnico_2026_12_05/06_celda_final_reproduccion_colab.png)
 
-Con estas comprobaciones cierro el alcance técnico de la versión base. Mantengo mi revisión personal, los materiales audiovisuales y el envío al campus pendientes. Mi reproducción no acredita ventas, precisión futura, cobertura garantizada de bandas o un despliegue productivo. Los guiones de preparación del vídeo permanecen fuera del repositorio.
+Con estas comprobaciones he cerrado la reproducción técnica de la versión base. Los resultados mantienen el alcance descrito en la evaluación y en las limitaciones. La revisión personal, los materiales audiovisuales y el envío al campus siguen pendientes.
 
 
 <!-- pagebreak -->
 ## Ampliación: sensibilidad económica posterior al 29N
 
-El 5 de diciembre de 2026 amplío el trabajo con información pública posterior al corte de datos de octubre. Conservo la previsión y la evaluación congeladas; añado una capa de análisis de escenarios, sin reentrenar ni modificar retrospectivamente mi reserva.
+He añadido esta ampliación el 5 de diciembre de 2026 para estudiar cómo podría cambiar la previsión ante un contexto económico posterior al corte de octubre. La base estadística y su evaluación se conservan; el nuevo cálculo aplica supuestos sobre esa base, sin volver a entrenar los modelos.
 
 ### Escenario base y escenario condicionado
 
@@ -548,11 +459,9 @@ Consulto [el programa oficial del PP](https://www.pp.es/wp-content/uploads/2026/
 
 ### Renta disponible, ahorro y compra de vehículos
 
-Distingo **ahorro fiscal** —menos impuestos pagados— de **ahorro de los hogares** —parte de su renta disponible que no consumen—. En términos contables, Yd = C + S y, por tanto, ΔS = ΔYd − ΔC.
+Para plantear los escenarios he empezado por separar dos ideas: pagar menos impuestos y ahorrar una parte mayor de la renta disponible. No significan lo mismo. La relación contable es Yd = C + S y, por tanto, ΔS = ΔYd − ΔC.
 
-Una subida de renta puede elevar simultáneamente consumo y ahorro; no demuestra que la compra de coches aumente en el mismo porcentaje.
-
-No tomo más ahorro agregado como señal automática de más matriculaciones. Puede reflejar acumulación para una entrada, prudencia ante riesgos, inversión financiera o futura vivienda. Reducir deuda también cambia la posición financiera del hogar.
+Si aumenta la renta, un hogar puede consumir más y también ahorrar más. Ese ahorro puede destinarse a la entrada de un coche, pero también a vivienda, inversión, reducción de deuda o prudencia ante la incertidumbre. Por eso una mejora de renta no se traduce directamente en el mismo porcentaje de matriculaciones.
 
 La compra de un coche es un gasto duradero, discontinuo y a menudo financiado: importan renta esperada, riqueza, empleo, acceso a crédito, coste de financiación y precio neto del vehículo.
 
@@ -562,9 +471,7 @@ El [BCE, recuadro sobre consumo, ahorro e incertidumbre de 2026](https://www.bde
 
 Examino mecanismos con signos contrapuestos: renta disponible y ayudas podrían favorecer la compra; incertidumbre, espera de incentivos o mayor atractivo de ahorrar podrían aplazarla. El efecto neto depende también de cómo se financien las medidas y de qué hogares las reciban. Los tipos de crédito no se deducen del nombre del partido.
 
-No presupongo una bajada de financiación, energía o precios del coche.
-
-Mi base incluye turismos de particulares, empresas y alquiler. Una mejora de renta familiar no afecta automáticamente a todos los canales por igual.
+He mantenido sin cambios los costes de financiación, energía y vehículo en esta simulación. Además, la base incluye particulares, empresas y alquiler; una medida dirigida a hogares no tendría necesariamente el mismo efecto sobre los tres canales.
 
 Si dispusiera de parámetros, plantearía una aproximación como: impacto de mercado ≈ cuota de particulares × elasticidad-renta × variación de renta real, más efectos de precio, crédito, flotas, oferta y expectativas, evitando solapamientos.
 
@@ -599,7 +506,7 @@ Comparo dos calendarios:
 
 El segundo perfil permite ver cuánto importa un retraso. No predigo que una ley entre en vigor o se cobre en julio.
 
-Mi cálculo no reproduce anticipaciones con signo contrario antes y después de una medida, efectos distintos por renta o un equilibrio macroeconómico completo. No afirmo haber estimado crecimiento del PIB, ahorro nacional o elasticidades causales. Esta ampliación sirve para cuantificar qué ocurriría **si** se produjera un cambio neto de demanda de determinado tamaño.
+He acotado el ejercicio a un cambio neto de demanda y su calendario. Quedan fuera los efectos de anticipación, las diferencias por renta y un modelo macroeconómico completo. Los porcentajes permiten calcular qué ocurriría **si** se produjera ese cambio; no son estimaciones del PIB, del ahorro nacional ni de una elasticidad causal.
 
 ### Resultados bajo los supuestos planteados
 
@@ -648,9 +555,7 @@ Guardo el hash del CSV base, de la configuración y del código. Añado cuatro p
 
 Reproduzco también mi cálculo anterior para verificar que conservo selección, métricas y previsiones; no vuelvo a seleccionar modelos con información posterior a la reserva.
 
-No añado un indicador «PP/Vox» como si hubiese aprendido su efecto de 2027: el histórico termina en octubre de 2026 y no contiene observaciones posteriores a estas elecciones. Para estimar causalidad necesitaría datos, controles y una estrategia de identificación, además de evaluar estabilidad y posibles efectos de anticipación.
-
-Una variable exógena necesita valores futuros o escenarios explícitos; el programa electoral no proporciona por sí solo esos valores.
+He optado por una sensibilidad separada porque el histórico termina en octubre de 2026 y no contiene observaciones posteriores a las elecciones. Añadir una etiqueta «PP/Vox» al modelo no permitiría aprender un efecto que todavía no está observado. Para estimarlo necesitaría datos posteriores, controles y una estrategia causal; para proyectar una variable exógena, sus valores futuros o escenarios explícitos.
 
 Mantengo la versión técnica original identificada con su etiqueta `tfm1-v1.0.0` y presento este análisis como ampliación posterior. No afirmo que haya mejorado MAE, RMSE o WAPE, ni que la sensibilidad sea una nueva previsión estadística validada.
 

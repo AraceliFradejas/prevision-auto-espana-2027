@@ -250,7 +250,8 @@ def build(output):
             match = re.match(r'!\[([^\]]+)\]\(([^)]+)\)', line)
             picture(doc, ROOT / 'docs' / match[2], match[1])
         elif line.startswith('- '):
-            prose(doc, line[2:], bullet=True)
+            para = prose(doc, line[2:], bullet=True)
+            para.paragraph_format.keep_with_next = i + 1 < len(lines) and lines[i + 1].strip().startswith('- ')
         elif line.startswith('|'):
             rows = []
             while i < len(lines) and lines[i].strip().startswith('|'):
@@ -274,7 +275,7 @@ def build(output):
         i += 1
     doc.add_page_break()
     doc.add_heading('Anexo numérico: reconstrucción de los cálculos', level=1)
-    doc.add_paragraph('Conservo más decimales en los archivos de cálculo. Redondeo aquí para facilitar la lectura; pequeñas diferencias al sumar cifras impresas proceden de ese redondeo.')
+    doc.add_paragraph('He reunido aquí los datos que permiten reconstruir los ejemplos de la memoria. Las tablas están redondeadas para facilitar su lectura; los archivos de cálculo conservan los decimales completos.')
     examples = json.loads((ROOT / 'docs/ejemplos_defensa.json').read_text())
     doc.add_heading('Transformación de las cinco entradas de BEV en enero de 2027', level=2)
     steps = examples['ridge_BEV_enero_2027']['pasos']
@@ -297,7 +298,7 @@ def build(output):
            for name, values in examples['importancia_componentes_2027'].items()], [1.3, 3.1, 2.5])
     doc.add_page_break()
     doc.add_heading('Referencias públicas y bibliografía', level=1)
-    doc.add_paragraph('Identifico las fuentes de datos y los recursos metodológicos que sostienen mi trabajo. Conservo las URL concretas, páginas y hashes de cada informe mensual en mi snapshot; los enlaces siguientes permiten consultar los portales y la bibliografía. Mis pesos aseguradores son históricos y no equivalen a cuotas de nuevas pólizas ni a un ranking vigente. Distingo bibliotecas utilizadas de documentación conceptual: implemento Ridge con NumPy y consulto Scikit learn como referencia explicativa.')
+    doc.add_paragraph('He utilizado las siguientes fuentes para preparar los datos y justificar los métodos. El snapshot conserva los enlaces, páginas y hashes de cada informe mensual. Ridge está implementado con NumPy; la documentación de Scikit learn se utiliza como referencia conceptual.')
     refs = [
         ('ANFAC y los informes mensuales de matriculaciones', 'https://anfac.com/category/notas-de-matriculacion/'),
         ('GCO y la tabla histórica de Autos 2024 en página PDF 42', 'https://www.gco.com/doc/esp/gco/anexos-10-a-19-del-folleto--/29102025_anexos_10_a_19_folleto.pdf'),
@@ -319,7 +320,7 @@ def build(output):
     doc.add_page_break()
     doc.add_heading('Referencias del escenario posterior al 29N', level=1)
     evidence = json.loads((ROOT / 'docs/referencias_escenario_postelectoral.json').read_text())
-    doc.add_paragraph('Identifico cada referencia con un código para poder relacionarla con mi análisis. Distingo propuestas oficiales, estudios económicos y noticias de contexto. Todas las referencias tienen fecha de consulta 5 de diciembre de 2026. No atribuyo a estas fuentes los porcentajes de sensibilidad que he elegido como hipótesis propias [H01].')
+    doc.add_paragraph('He asignado un código a cada referencia para relacionarla con el análisis: programas oficiales, estudios económicos y noticias de contexto. La fecha de consulta es el 5 de diciembre de 2026. Los porcentajes de sensibilidad son supuestos propios, identificados como H01.')
     doc.add_paragraph(evidence['base_numerica'])
     for source in evidence['referencias']:
         heading = doc.add_heading(source['id'] + '. ' + source['tipo'], level=2)

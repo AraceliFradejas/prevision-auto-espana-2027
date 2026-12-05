@@ -2,11 +2,11 @@
 
 **Araceli Fradejas Muñoz · Trabajo Fin de Máster · Máster de Data Science con IA, BIG school**
 
-Desarrollo una previsión mensual por tecnología de propulsión y exploro su relación con el seguro de autos, utilizando exclusivamente información pública.
+He desarrollado una previsión mensual de matriculaciones para estudiar cómo podría cambiar el mercado de vehículos nuevos y qué utilidad tendría esa información para el seguro de Autos. El análisis utiliza exclusivamente datos públicos.
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 5 de diciembre de 2026.** He cerrado técnicamente mi previsión con 70 meses de información pública y he añadido una sensibilidad económica condicionada, con fuentes y supuestos explícitos. He comprobado 18 pruebas y las 12 celdas actuales del notebook localmente. Mi ejecución real de Colab de once celdas corresponde a la versión base. Publico mi memoria completa de **35 páginas en PDF y Word**, con gráficos, cálculos, referencias y evidencias. Mantengo pendientes mi revisión personal, los materiales audiovisuales y el envío al campus.
+**Versión de entrega — 5 de diciembre de 2026.** El análisis reúne 70 meses de información pública, previsión por propulsión y sensibilidad económica con supuestos explícitos. He comprobado 18 pruebas y las 12 celdas actuales del notebook localmente. Las capturas de Colab corresponden a la versión base de once celdas. La memoria completa está disponible en PDF y Word; la revisión personal, los materiales audiovisuales y el envío al campus siguen pendientes.
 
 [Memoria completa en PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) · [Memoria editable en Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) · [Fuente de la memoria](docs/memoria_defensa.md) · [Mis resultados](docs/memoria_defensa.md#comparación-y-selección-de-modelos) · [Mi estado de validación](docs/memoria_defensa.md#conclusiones-y-limitaciones)
 
@@ -16,7 +16,7 @@ Desarrollo una previsión mensual por tecnología de propulsión y exploro su re
 
 ### Memoria completa y evidencias
 
-Consulto la memoria completa de 35 páginas en [PDF para lectura](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) y conservo el [relato de partida](docs/memoria_defensa.md) junto con el [generador y los anexos numéricos](src/generar_memoria.py). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
+He reunido el análisis en la memoria de 32 páginas en [PDF para lectura](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) y conservo el [relato de partida](docs/memoria_defensa.md) junto con el [generador y los anexos numéricos](src/generar_memoria.py). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
 
 Documento la ejecución real de mi versión base en Colab. Conservo el contraste completo y las tolerancias en [mi registro técnico](docs/memoria_defensa.md#comprobación-técnica-y-evidencias-de-colab). Estas capturas no acreditan una ejecución remota de la ampliación económica posterior; esa ampliación está comprobada localmente. Distingo previsiones de matriculaciones, escenarios hipotéticos y ventas de pólizas.
 
@@ -52,10 +52,9 @@ Conservo [las hipótesis y fuentes](docs/hipotesis_escenario_postelectoral_v1.js
 
 ### Motivación y trayectoria profesional
 
-Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, quiero conectar mi experiencia con las herramientas de Data Science e IA. Me interesa anticipar cambios del mercado y explicar qué decisiones puedo fundamentar con una previsión.
+Después de más de 27 años en Línea Directa, quería dedicar este TFM a un problema cercano a mi trayectoria. Empecé vendiendo pólizas y he llegado a liderar proyectos estratégicos relacionados con negocio, transformación digital y experiencia de cliente.
 
-Mi experiencia comercial me lleva a preguntar cuándo aparece una oportunidad; mi experiencia en proyectos me lleva a exigir trazabilidad, supuestos y métricas. Por eso distingo matriculaciones, oportunidades hipotéticas y ventas de pólizas. Desarrollo este trabajo a título personal: no atribuyo su aprobación o validación a mi empresa.
-
+La pregunta de partida es cómo preparar la actividad del seguro de Autos si cambia el número de coches nuevos y también su propulsión. He trabajado con fuentes públicas para estudiar esa evolución y separar la previsión de mercado de los supuestos comerciales. Es un proyecto académico personal, sin validación de mi empresa.
 
 ### Método y resultados
 
@@ -79,7 +78,7 @@ Comparo último valor, referencia estacional de doce meses, Ridge con calendario
 
 Reúno los resultados y las capturas en la [memoria única](docs/memoria_defensa.md). Conservo la [procedencia de las evidencias](docs/evidencias/README.md) para distinguir las ejecuciones y sus versiones.
 
-### Cómo organizo mi proceso
+### Organización del proceso
 
 ```mermaid
 flowchart TD
@@ -96,7 +95,7 @@ flowchart TD
 
 Explico mis cálculos, métricas y decisiones en [mi memoria](docs/memoria_defensa.md), con ejemplos reconstruibles en [mi archivo de cálculos](docs/ejemplos_defensa.json). Conservo [seis flujos Mermaid editables](docs/flujos_mermaid.md) y el flujo de sensibilidad económica de esta investigación.
 
-### Qué límites mantengo explícitos
+### Alcance y limitaciones
 
 Construyo bandas empíricas a partir de 24 residuos de desarrollo. Su cobertura observada es descriptiva: no garantizo un 90 % de cobertura futura. Explico la reutilización de datos y las decisiones posteriores a observar la reserva en [mis bandas y escenarios](docs/memoria_defensa.md#bandas-empíricas-e-incertidumbre).
 
@@ -142,7 +141,7 @@ python src/generar_memoria.py --output docs/Memoria_Prevision_matriculaciones_tu
 
 Necesito Matplotlib para los gráficos. Conservo mi memoria Word con las evidencias del cierre técnico; reviso su presentación renderizada tras regenerarla.
 
-### Cómo encuentro mi documentación
+### Documentación
 
 | Carpeta o documento | Para qué lo utilizo |
 | --- | --- |
@@ -166,9 +165,9 @@ Conecto este trabajo con [mi comparador documental RAG](https://github.com/Arace
 
 ## English version
 
-### How I read my complete report
+### Complete report
 
-I provide my complete 35-page report in Spanish as [PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) and [editable Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx). I retain the [source narrative](docs/memoria_defensa.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
+I provide my complete 32-page report in Spanish as [PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) and [editable Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx). I retain the [source narrative](docs/memoria_defensa.md), the generator and the numerical records used to compose it. I show original execution screenshots in [my evidence gallery](#memoria-completa-y-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
 
 
 ### How I add a conditional post-election economic scenario
