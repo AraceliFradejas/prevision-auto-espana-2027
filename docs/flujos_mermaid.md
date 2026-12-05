@@ -1,15 +1,15 @@
-# Cómo explico mi proyecto con Mermaid
+# Diagramas del proceso de previsión
 
-Conservo seis diagramas editables para defender el flujo ejecutado y distinguirlo del seguimiento conceptual. Los relaciono con mi memoria y mis scripts.
+Conservo siete diagramas editables para defender el flujo ejecutado y distinguirlo del seguimiento conceptual. Los relaciono con mi memoria y mis scripts.
 
-## Explico el proceso completo
+## Proceso completo
 
 ```mermaid
 flowchart TD
   A["Documento 70 informes públicos"] --> B["Valido y armonizo siete series"]
   B --> C["Comparo y congelo mis modelos"]
   C --> D["Evalúo 2026 y predigo 2027"]
-  D --> E["Explico y exploro bandas"]
+  D --> E["Interpretación y bandas empíricas"]
   D --> F["Construyo escenarios de seguros"]
   E --> G["Comunico y planteo seguimiento"]
   F --> G
@@ -17,7 +17,7 @@ flowchart TD
 
 [Consulto el archivo editable](diagramas/01_flujo_completo.mmd)
 
-## Explico mis cortes temporales
+## Cortes temporales
 
 ```mermaid
 flowchart TD
@@ -32,7 +32,7 @@ flowchart TD
 
 [Consulto el archivo editable](diagramas/02_validacion_temporal.mmd)
 
-## Explico cómo obtengo una predicción
+## Cálculo de una predicción
 
 ```mermaid
 flowchart TD
@@ -48,7 +48,7 @@ flowchart TD
 
 [Consulto el archivo editable](diagramas/03_calculo_prediccion.mmd)
 
-## Explico errores y bandas
+## Errores y bandas
 
 ```mermaid
 flowchart TD
@@ -62,7 +62,7 @@ flowchart TD
 
 [Consulto el archivo editable](diagramas/04_metricas_y_bandas.mmd)
 
-## Explico los escenarios aseguradores
+## Escenarios aseguradores
 
 ```mermaid
 flowchart TD
@@ -78,7 +78,7 @@ flowchart TD
 
 [Consulto el archivo editable](diagramas/05_escenarios_seguros.mmd)
 
-## Explico mi seguimiento conceptual
+## Propuesta de seguimiento
 
 ```mermaid
 flowchart TD
@@ -93,6 +93,19 @@ flowchart TD
 
 [Consulto el archivo editable](diagramas/06_seguimiento_conceptual.mmd)
 
-## Sensibilidad económica posterior al 29N
+## Sensibilidad económica
 
-Conservo el flujo de esta ampliación en [su archivo Mermaid](diagramas/07_sensibilidad_economica.mmd).
+```mermaid
+flowchart TD
+  A[Conservo mi previsión estadística congelada] --> B[Escenario 1: base original]
+  C[Contrasto propuestas públicas y su estado] --> D[Identifico renta, ahorro, crédito, precio y mezcla]
+  D --> E[Declaro impacto neto y calendario como hipótesis]
+  A --> F[Escenario 2: sensibilidad condicionada]
+  E --> F
+  F --> G[Conservo total mensual y desglose por tecnología]
+  G --> H[Recalculo oportunidades aseguradoras con los mismos pesos]
+  B --> I[Comparo sin sustituir el backtest]
+  H --> I
+```
+
+[Consulto el archivo editable](diagramas/07_sensibilidad_economica.mmd)

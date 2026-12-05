@@ -19,7 +19,7 @@ def draw():
     for name, parts in source['armonizacion'].items():
         ax.plot([datetime.strptime(r['month'], '%Y-%m') for r in source['meses']],
                 [sum(r['atomic'][k] for k in parts) for r in source['meses']], label=name, linewidth=1.5)
-    ax.set_title('Analizo la evolución por propulsión', loc='left', fontsize=14, weight='bold')
+    ax.set_title('Evolución de las matriculaciones por propulsión', loc='left', fontsize=14, weight='bold')
     ax.set_ylabel('Turismos por mes')
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:.0f} mil'))
     ax.legend(ncol=3, frameon=False, fontsize=9)
@@ -38,7 +38,7 @@ def draw():
     fig, ax = plt.subplots(figsize=(7.2, 4.3), constrained_layout=True)
     for values, label, style in [(observed, 'Observado', '-'), (prediction, 'Selección congelada', '-'), (baseline, 'Referencia estacional', '--')]:
         ax.plot(dates, values, label=label, linestyle=style)
-    ax.set_title('Compruebo el total en la reserva de 2026', loc='left', fontsize=14, weight='bold')
+    ax.set_title('Matriculaciones observadas y previstas en 2026', loc='left', fontsize=14, weight='bold')
     ax.set_xticks(dates, ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct'])
     ax.set_ylabel('Turismos por mes')
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:.0f} mil'))

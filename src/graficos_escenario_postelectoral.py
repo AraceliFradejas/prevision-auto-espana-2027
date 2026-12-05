@@ -19,7 +19,7 @@ def build():
                 [r['diferencia_unidades'] for r in rows],label=label,color=color,marker=marker,lw=2)
     ax.axhline(0,color='#777777',lw=1)
     ax.axvline(0,color='#aaaaaa',lw=.8,ls=':')
-    ax.set(title='Comparo cómo cambian mis matriculaciones bajo supuestos explícitos',
+    ax.set(title='Variación de las matriculaciones bajo supuestos de impacto y calendario',
            xlabel='Cambio neto hipotético de mercado en meses activos (%)',
            ylabel='Diferencia anual frente a mi base (turismos)')
     ax.grid(axis='y',alpha=.2);ax.legend(loc='upper left')

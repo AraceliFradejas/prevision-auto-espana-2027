@@ -20,13 +20,13 @@ Consulto la memoria completa de 35 páginas en [PDF para lectura](docs/Memoria_P
 
 Documento la ejecución real de mi versión base en Colab. Conservo el contraste completo y las tolerancias en [mi registro técnico](docs/memoria_defensa.md#comprobación-técnica-y-evidencias-de-colab). Estas capturas no acreditan una ejecución remota de la ampliación económica posterior; esa ampliación está comprobada localmente. Distingo previsiones de matriculaciones, escenarios hipotéticos y ventas de pólizas.
 
-**Compruebo mis métricas en Colab.**
+**Métricas de la reserva calculadas en Colab.**
 
-<a href="docs/evidencias/cierre_tecnico_2026_12_05/03_metricas_reserva_colab.png"><img src="docs/evidencias/cierre_tecnico_2026_12_05/03_metricas_reserva_colab.png" alt="Compruebo mis métricas en Colab" width="800"></a>
+<a href="docs/evidencias/cierre_tecnico_2026_12_05/03_metricas_reserva_colab.png"><img src="docs/evidencias/cierre_tecnico_2026_12_05/03_metricas_reserva_colab.png" alt="Métricas de la reserva calculadas en Colab" width="800"></a>
 
-**Ejecuto mi previsión mensual de 2027 en Colab.**
+**Previsión mensual de 2027 obtenida en Colab.**
 
-<a href="docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png"><img src="docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png" alt="Ejecuto mi previsión mensual de 2027 en Colab" width="800"></a>
+<a href="docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png"><img src="docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png" alt="Previsión mensual de 2027 obtenida en Colab" width="800"></a>
 
 Abro cada captura para ampliar sus detalles; conservo las imágenes originales y su procedencia.
 
@@ -48,7 +48,7 @@ Exploro cambios **hipotéticos netos de demanda** de −5 %, −2 %, 0 %, +2 % y
 
 Conservo [las hipótesis y fuentes](docs/hipotesis_escenario_postelectoral_v1.json), [los resultados](docs/resultados_escenario_postelectoral_v1.json) y la ampliación en mi memoria y notebook. Con las cuatro pruebas adicionales compruebo 18 pruebas y ejecuto 12 celdas localmente. La ejecución remota anterior de once celdas corresponde al cierre de la versión base, no a esta ampliación. No cambio selección, métricas o previsión base después de evaluar la reserva.
 
-![Comparo sensibilidad de impacto y calendario, sin probabilidades políticas](docs/figures/sensibilidad_postelectoral_2027.png)
+![Sensibilidad al impacto y al calendario de aplicación, sin probabilidades políticas](docs/figures/sensibilidad_postelectoral_2027.png)
 
 ### Motivación y trayectoria profesional
 
@@ -56,7 +56,6 @@ Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta
 
 Mi experiencia comercial me lleva a preguntar cuándo aparece una oportunidad; mi experiencia en proyectos me lleva a exigir trazabilidad, supuestos y métricas. Por eso distingo matriculaciones, oportunidades hipotéticas y ventas de pólizas. Desarrollo este trabajo a título personal: no atribuyo su aprobación o validación a mi empresa.
 
-Conecto también mi formación anterior en estrategia, Big Data y gestión con [mi mapa de aprendizajes de ENEB](docs/memoria_defensa.md#relación-con-los-conceptos-del-máster) y [mi trayectoria profesional](docs/memoria_defensa.md#motivación-y-trayectoria-profesional).
 
 ### Método y resultados
 
@@ -95,7 +94,7 @@ flowchart TD
   H --> I
 ```
 
-Explico mis cálculos, métricas y decisiones en [mi memoria](docs/memoria_defensa.md), con ejemplos reconstruibles en [mi archivo de cálculos](docs/ejemplos_defensa.json). Conservo [seis flujos Mermaid editables](docs/flujos_mermaid.md) y un flujo adicional de CRISP-DM en mi ampliación ENEB.
+Explico mis cálculos, métricas y decisiones en [mi memoria](docs/memoria_defensa.md), con ejemplos reconstruibles en [mi archivo de cálculos](docs/ejemplos_defensa.json). Conservo [seis flujos Mermaid editables](docs/flujos_mermaid.md) y el flujo de sensibilidad económica de esta investigación.
 
 ### Qué límites mantengo explícitos
 
@@ -205,7 +204,7 @@ I compare last value, a twelve-month seasonal baseline, calendar-based Ridge reg
 | Sum of absolute errors across propulsion categories | I reduce it by 7.48% | I do not interpret this as a total-market or financial improvement. |
 | Estimated registrations in 2027 | Approximately 1,190,194 passenger cars | I forecast registrations, not insurance policies. |
 
-![I compare my selected models and seasonal baseline against the 2026 holdout](docs/figures/reserva_memoria.png)
+![Selected models and seasonal baseline against the 2026 holdout](docs/figures/reserva_memoria.png)
 
 *I generate this figure from recorded January–October 2026 results. I show measured forecasting behaviour, rather than a screenshot of a deployed application.*
 
@@ -241,7 +240,7 @@ I build exploratory empirical bands using 24 development residuals. I report des
 
 I use historical 2024 premium weights for MAPFRE, Mutua Madrileña, Allianz, Generali and AXA as explicit insurance scenarios. I do not treat them as current rankings or new-policy market shares. I keep my separate Línea Directa electrified-vehicle exercise outside that allocation. Verification of the primary ICEA 2025 table remains an optional improvement to this historical exercise. I describe [operations and monitoring](docs/memoria_defensa.md#propuesta-de-actualización-y-seguimiento) conceptually; I have not deployed a production service.
 
-I keep my detailed technical documentation in Spanish: [Word report](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx), [text report](docs/memoria_defensa.md), [evaluation protocol](docs/protocolo_evaluacion.json), [model comparison](docs/memoria_defensa.md#comparación-y-selección-de-modelos), [versioned metrics](docs/resultados_modelos_v1.json), [editable Mermaid flows](docs/flujos_mermaid.md), [ENEB learning connections](docs/memoria_defensa.md#relación-con-los-conceptos-del-máster) and [validation status](docs/memoria_defensa.md#conclusiones-y-limitaciones). I maintain implementation scripts in `src/` and checks in `tests/`.
+I keep my detailed technical documentation in Spanish: [Word report](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx), [text report](docs/memoria_defensa.md), [evaluation protocol](docs/protocolo_evaluacion.json), [model comparison](docs/memoria_defensa.md#comparación-y-selección-de-modelos), [versioned metrics](docs/resultados_modelos_v1.json), [editable Mermaid flows](docs/flujos_mermaid.md) and [validation status](docs/memoria_defensa.md#conclusiones-y-limitaciones). I maintain implementation scripts in `src/` and checks in `tests/`.
 
 ### My authorship and links
 

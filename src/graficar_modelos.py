@@ -34,13 +34,13 @@ dates = [datetime.strptime(t, '%Y-%m') for t in targets]
 axes[0].plot(dates, observed, label='Observado', color='#24476A', linewidth=2)
 axes[0].plot(dates, selected, label='Selección congelada', color='#8D4C9D')
 axes[0].plot(dates, seasonal, label='Referencia estacional', color='#B96523', linestyle='--')
-axes[0].set_title('Evalúo mi selección sin reajustarla | reserva enero–octubre de 2026', loc='left', weight='bold')
+axes[0].set_title('Evaluación de la selección congelada | reserva enero–octubre de 2026', loc='left', weight='bold')
 for data, label, color, style in [(forecast, 'Selección por propulsión (experimental)', '#8D4C9D', '-'),
                                  (baseline, 'Referencia estacional', '#B96523', '--')]:
     rows = sorted([r for r in data if r['propulsion'] == 'TOTAL'], key=lambda r: r['mes'])
     axes[1].plot([datetime.strptime(r['mes'], '%Y-%m') for r in rows],
                  [float(r['prediccion']) for r in rows], label=label, color=color, linestyle=style)
-axes[1].set_title('Comparo dos estimaciones de 2027 | no son ventas de seguros ni datos observados', loc='left', weight='bold')
+axes[1].set_title('Dos estimaciones de 2027 | matriculaciones previstas, no ventas de seguros', loc='left', weight='bold')
 for ax in axes:
     ax.set_ylabel('Turismos matriculados')
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:.0f} mil'))

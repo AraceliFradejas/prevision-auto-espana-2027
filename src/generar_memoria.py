@@ -176,6 +176,20 @@ def add_link(doc, label, url):
     para._p.append(link)
 
 
+def prose(doc, text, bullet=False):
+    """Compongo texto o una viñeta nativa y conservo el énfasis del Markdown."""
+    para = doc.add_paragraph(style='List Bullet' if bullet else 'Normal')
+    para.paragraph_format.keep_together = bullet
+    para.paragraph_format.keep_with_next = text.rstrip().endswith(':')
+    for part in re.split(r'(\*\*.*?\*\*)', text):
+        if not part:
+            continue
+        bold = part.startswith('**') and part.endswith('**')
+        run = para.add_run(clean(part[2:-2] if bold else part))
+        run.bold = bold
+    return para
+
+
 def build(output):
     doc = Document()
     section = doc.sections[0]
@@ -197,6 +211,14 @@ def build(output):
         style.paragraph_format.space_after = Pt(7)
         if name.startswith('Heading'):
             style.paragraph_format.keep_with_next = True
+    bullet_style = doc.styles['List Bullet']
+    bullet_style.font.name = 'Arial'
+    bullet_style.font.size = Pt(11)
+    bullet_style.paragraph_format.left_indent = Inches(.22)
+    bullet_style.paragraph_format.first_line_indent = Inches(-.15)
+    bullet_style.paragraph_format.line_spacing = 1.12
+    bullet_style.paragraph_format.space_before = Pt(0)
+    bullet_style.paragraph_format.space_after = Pt(4)
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     run = footer.add_run('Araceli Fradejas Muñoz  ·  ')
@@ -227,6 +249,8 @@ def build(output):
         elif line.startswith('!['):
             match = re.match(r'!\[([^\]]+)\]\(([^)]+)\)', line)
             picture(doc, ROOT / 'docs' / match[2], match[1])
+        elif line.startswith('- '):
+            prose(doc, line[2:], bullet=True)
         elif line.startswith('|'):
             rows = []
             while i < len(lines) and lines[i].strip().startswith('|'):
@@ -246,7 +270,7 @@ def build(output):
                 run.font.size = Pt(9)
                 i += 1
         else:
-            doc.add_paragraph(clean(line))
+            prose(doc, line)
         i += 1
     doc.add_page_break()
     doc.add_heading('Anexo numérico: reconstrucción de los cálculos', level=1)
@@ -312,29 +336,6 @@ def build(output):
     doc.add_heading('H01. Supuestos numéricos de la sensibilidad', level=2)
     doc.add_paragraph('Elijo cambios netos de demanda de −5 %, −2 %, 0 %, +2 % y +5 %, y perfiles de transmisión todo el año o solo julio–diciembre. Mantengo pesos de mezcla iguales a uno por defecto. Ningún programa o noticia de mi registro estima esos porcentajes de matriculaciones ni fija julio como fecha efectiva. No los interpreto como probabilidades, elasticidades estimadas o intervalos de confianza.')
     doc.add_paragraph('Calculo las cifras condicionadas con mi base estadística y mi fórmula. Estas fuentes contextualizan mecanismos, sin estimar un efecto electoral.')
-    heading = doc.add_heading('Aplicación de mi formación previa de ENEB', level=1)
-    heading.paragraph_format.page_break_before = True
-    doc.add_paragraph('Mi formación en dirección de empresas, Big Data, Business Intelligence, marketing e IA empresarial complementa mi trayectoria en seguros. Recupero conceptos de mis ejercicios anteriores y los adapto a esta investigación. Elaboro una argumentación nueva, con datos públicos y resultados propios de este TFM; no incorporo enunciados, respuestas originales ni relatos de operativa interna.')
-    doc.add_heading('Decisiones apoyadas en la formación previa', level=2)
-    table(doc, [['Formación previa', 'Cómo lo aplico y qué evidencia conservo']] + [
-        ['Big Data y CRISP DM', 'Relaciono pregunta de negocio, comprensión, preparación, modelado, evaluación y operación conceptual.'],
-        ['Gestión de Datos y Bases de Datos', 'Identifico mes y propulsión y conservo URL, página, versión y hash de cada fuente.'],
-        ['Análisis e Interpretación de Datos', 'Distingo dispersión, error de estimación e incertidumbre de una predicción futura.'],
-        ['Business Intelligence', 'Defino unidades y denominadores y presento conjuntamente el error total y el del desglose.'],
-        ['Toma de Decisiones y Transformación Digital', 'Explico supuestos, escenarios, riesgos y condiciones antes de proponer el uso del resultado.'],
-        ['Project Management e IA Empresarial', 'Priorizo entregables verificables y separo funciones de consulta, evaluación y seguimiento.'],
-    ], [2.25, 4.65])
-    doc.add_heading('Límites de la transferencia entre proyectos', level=2)
-    doc.add_paragraph('En mi ejercicio de estadística trabajé un intervalo de confianza de una media. En este proyecto predigo meses futuros con dependencia temporal: no traslado automáticamente aquel intervalo. Mis bandas empíricas mantienen las limitaciones que he explicado y no garantizan una cobertura futura del 90 %.')
-    doc.add_paragraph('Los objetivos de automatización, rapidez o impacto comercial de un caso académico anterior son antecedentes de diseño. No los presento como resultados medidos en seguros ni como ventas conseguidas. Tampoco convierto mi experiencia sectorial en evidencia de precisión del modelo.')
-    doc.add_page_break()
-    doc.add_heading('Organización del proyecto con CRISP-DM', level=1)
-    doc.add_paragraph('Uso este marco para explicar el trabajo realizado y el seguimiento previsto. No modifico retrospectivamente mis candidatos ni reutilizo la reserva ya evaluada como una prueba nueva.')
-    picture(doc, ROOT / 'docs/diagramas_eneb/mi_proceso_crisp_dm.png', 'Relaciono las fases de mi trabajo con CRISP DM')
-    doc.add_paragraph('Mi aportación une criterio de negocio y comprobación técnica. Puedo explicar por qué una mejora del desglose resulta útil para estudiar la composición del mercado, aunque el modelo no mejore el total. Antes de utilizarlo en campañas o capacidad necesitaría validar su relación con demanda y contrataciones observadas.')
-    doc.add_paragraph('En el segundo proyecto he implementado un RAG de condicionados públicos y ejecutado una prueba reservada después de congelar el código. Conservo sus fallos y mantengo pendientes el contraste semántico exhaustivo y mi revisión personal. Distingo recuperación de cláusulas de fidelidad de respuestas y no atribuyo coberturas sin comprobar producto, documento y versión.')
-    add_link(doc, 'Consulto la guía CRISP DM de IBM', 'https://www.ibm.com/docs/en/SS3RA7_19.0.0/pdf/ModelerCRISPDM.pdf')
-    add_link(doc, 'Relación de conceptos y aplicaciones en esta memoria', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/main/docs/memoria_defensa.md#relación-con-los-conceptos-del-máster')
     for element in list(doc.styles.element.iter(qn('w:pBdr'))) + list(doc._element.iter(qn('w:pBdr'))):
         element.getparent().remove(element)
     output.parent.mkdir(parents=True, exist_ok=True)

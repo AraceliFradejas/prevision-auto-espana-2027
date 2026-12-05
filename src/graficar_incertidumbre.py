@@ -22,7 +22,7 @@ axes[0].plot(dates, [float(r['prediccion']) for r in bands], color='#24476A', la
 axes[0].fill_between(dates, [float(r['limite_inferior']) for r in bands],
                      [float(r['limite_superior']) for r in bands], color='#24476A', alpha=.18,
                      label='Banda empírica orientativa; sin garantía del 90 %')
-axes[0].set_title('Exploro la incertidumbre del total de 2027 | bandas mensuales, no anuales', loc='left', weight='bold')
+axes[0].set_title('Incertidumbre del total de 2027 | bandas mensuales, no anuales', loc='left', weight='bold')
 axes[0].set_ylabel('Turismos')
 axes[0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:.0f} mil'))
 axes[0].legend(frameon=False, fontsize=9)
@@ -31,7 +31,7 @@ axes[1].bar([r['propulsion'] for r in rows], [r['cobertura_observada'] * 100 for
 axes[1].axhline(90, color='#B96523', linestyle='--', label='Referencia del 90 %, no garantía')
 axes[1].set_ylim(0, 110)
 axes[1].set_ylabel('Meses cubiertos (%)')
-axes[1].set_title('Describo diez meses de 2026 | ya conocidos al diseñar este diagnóstico', loc='left', weight='bold')
+axes[1].set_title('Cobertura en diez meses de 2026 | conocidos al diseñar el diagnóstico', loc='left', weight='bold')
 axes[1].legend(frameon=False, fontsize=9)
 direct = scenario['linea_directa_segmento_anual_no_agregar']
 for base, color, label in [('seleccion_modelos_v1', '#24476A', 'Base: selección por propulsión'),
@@ -39,7 +39,7 @@ for base, color, label in [('seleccion_modelos_v1', '#24476A', 'Base: selección
     parts = sorted([r for r in direct if r['base_matriculaciones'] == base], key=lambda x:x['fraccion_alcance'])
     axes[2].plot([r['fraccion_alcance'] * 100 for r in parts],
                  [r['oportunidades_hipoteticas'] for r in parts], marker='o', color=color, label=label)
-axes[2].set_title('Exploro mi escenario de Línea Directa | segmento BEV + PHEV–EREV', loc='left', weight='bold')
+axes[2].set_title('Escenario de Línea Directa | segmento BEV + PHEV–EREV', loc='left', weight='bold')
 axes[2].set_xlabel('Fracción hipotética de matriculaciones en mi perímetro (%)')
 axes[2].set_ylabel('Oportunidades hipotéticas\n(no ventas de pólizas)')
 axes[2].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:.0f} mil'))

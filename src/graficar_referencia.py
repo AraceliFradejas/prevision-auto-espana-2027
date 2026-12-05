@@ -24,7 +24,7 @@ for name in categories:
     part = [r for r in rows if r['propulsion'] == name]
     axes[0].plot([datetime.strptime(r['mes'], '%Y-%m') for r in part],
                  [int(r['matriculaciones']) for r in part], label=name, linewidth=1.5)
-axes[0].set_title('Analizo la evolución mensual por propulsión | 2021–octubre de 2026', loc='left', weight='bold')
+axes[0].set_title('Evolución mensual por propulsión | 2021–octubre de 2026', loc='left', weight='bold')
 axes[0].set_ylabel('Turismos matriculados')
 axes[0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:.0f} mil'))
 axes[0].legend(ncol=4, frameon=False, fontsize=9)
@@ -34,7 +34,7 @@ reference = [r for r in total if r['modelo'] == 'ingenuo_estacional_12']
 dates = [datetime.strptime(r['mes'], '%Y-%m') for r in reference]
 axes[1].plot(dates, [int(r['observado']) for r in reference], label='Observado', color='#24476A', linewidth=2)
 axes[1].plot(dates, [int(r['prediccion']) for r in reference], label='Referencia estacional', color='#B96523', linestyle='--')
-axes[1].set_title('Comparo mi referencia con el mercado observado | desarrollo 2024–2025', loc='left', weight='bold')
+axes[1].set_title('Referencia y mercado observado | desarrollo 2024–2025', loc='left', weight='bold')
 axes[1].set_ylabel('Turismos matriculados')
 axes[1].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v/1000:.0f} mil'))
 axes[1].legend(frameon=False)
