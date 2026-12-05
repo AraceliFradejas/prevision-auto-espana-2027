@@ -6,13 +6,30 @@ Desarrollo una previsión mensual por tecnología de propulsión y exploro su re
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Mi versión actual — 5 de diciembre de 2026.** He cerrado técnicamente el proyecto: 70 meses de datos, comparación, evaluación temporal, escenarios y memoria. He comprobado instalación limpia, 11 celdas del notebook localmente y en Colab, 14 pruebas y reproducción de resultados. Mantengo pendientes mi revisión personal, el vídeo y la entrega. Conservo el código y la documentación técnica en `main`; no he enviado el TFM al campus.
+**Mi versión actual — 5 de diciembre de 2026.** He cerrado técnicamente mi previsión con 70 meses de información pública y he añadido una sensibilidad económica condicionada, con fuentes y supuestos explícitos. He comprobado 18 pruebas y las 12 celdas actuales del notebook localmente. Mi ejecución real de Colab de once celdas corresponde a la versión base. Publico mi memoria completa de **35 páginas en PDF y Word**, con gráficos, cálculos, referencias y evidencias. Mantengo pendientes mi revisión personal, los materiales audiovisuales y el envío al campus.
 
-[Mi memoria en Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) · [Mi memoria en texto](docs/memoria_defensa.md) · [Mis resultados](docs/comparacion_modelos.md) · [Mi estado de validación](docs/estado_validacion.md)
+[Leo mi memoria completa en PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) · [Descargo mi memoria editable en Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) · [Mi memoria en texto](docs/memoria_defensa.md) · [Mis resultados](docs/comparacion_modelos.md) · [Mi estado de validación](docs/estado_validacion.md)
 
 [Mi documentación técnica](docs/README.md) · [Mi estado de validación](docs/estado_validacion.md)
 
 ## Versión en castellano
+
+### Cómo consulto mi memoria completa y mis evidencias
+
+Publico una única memoria de 35 páginas en [PDF para lectura](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf), [Word editable](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) y [texto consultable en GitHub](docs/memoria_defensa.md). Registro la identidad de ambos archivos en [mi comprobación de publicación](docs/publicacion_memoria.json).
+
+Documento la ejecución real de mi versión base en Colab. Conservo el contraste completo y las tolerancias en [mi registro técnico](docs/validacion_tecnica_final.md). Estas capturas no acreditan una ejecución remota de la ampliación económica posterior; esa ampliación está comprobada localmente. Distingo previsiones de matriculaciones, escenarios hipotéticos y ventas de pólizas.
+
+**Compruebo mis métricas en Colab.**
+
+<a href="docs/evidencias/cierre_tecnico_2026_12_05/03_metricas_reserva_colab.png"><img src="docs/evidencias/cierre_tecnico_2026_12_05/03_metricas_reserva_colab.png" alt="Compruebo mis métricas en Colab" width="800"></a>
+
+**Ejecuto mi previsión mensual de 2027 en Colab.**
+
+<a href="docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png"><img src="docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png" alt="Ejecuto mi previsión mensual de 2027 en Colab" width="800"></a>
+
+Abro cada captura para ampliar sus detalles; conservo las imágenes originales y su procedencia.
+
 
 
 ### Cómo lo ejecuto y lo explico paso a paso
@@ -150,6 +167,11 @@ Conecto este trabajo con [mi comparador documental RAG](https://github.com/Arace
 
 ## English version
 
+### How I read my complete report
+
+I publish my complete 35-page report in Spanish as [PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf), [editable Word](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) and [repository text](docs/memoria_defensa.md). I show original execution screenshots in [my evidence gallery](#cómo-consulto-mi-memoria-completa-y-mis-evidencias) and retain their provenance. I keep measured results separate from assumptions and outstanding checks.
+
+
 ### How I add a conditional post-election economic scenario
 
 I retain the original statistical forecast of 1,190,194 registrations. I add a [documented conditional sensitivity](docs/escenario_postelectoral_2027.md) based on public proposals and explicit transmission assumptions, rather than estimating a causal party effect. An assumed net market-demand increase of 2% gives 1,213,998 registrations with full-year transmission or 1,201,516 if it only applies from July to December. I do not interpret those assumptions as an estimated income change, policy forecast or confidence interval. I retain the original propulsion mix by default and recompute the hypothetical insurance opportunities with the same historical weights.
@@ -161,7 +183,7 @@ I have checked 18 tests and 12 code cells locally after the extension. The earli
 
 ### How I demonstrate and learn the process
 
-I provide a [guided executable notebook](notebooks/01_analisis_y_prevision_guiada.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I have verified a fresh local installation and a real Colab run of all 11 code cells, including the 14 checks and the end-to-end reproduction verifier. I document numerical tolerances and original screenshots in my [technical validation record](docs/validacion_tecnica_final.md).
+I provide a [guided executable notebook](notebooks/01_analisis_y_prevision_guiada.ipynb) with Spanish explanations, defence questions and real outputs from a full local execution. I run the existing project modules rather than duplicating their calculations. I document setup and verification in [my notebook guide](notebooks/README.md). I verified a fresh local installation and a real Colab run of my baseline eleven-cell notebook, including its 14 checks and the end-to-end reproduction verifier. I document numerical tolerances and original screenshots in my [technical validation record](docs/validacion_tecnica_final.md).
 
 ### My project and personal motivation
 

@@ -1,0 +1,26 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "version_origen": "0715af28e283b967dcceb157b8d6f3ba238f3c89",
+  "paginas": 35,
+  "memoria_word": {
+    "archivo": "Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx",
+    "sha256": "f26228c9cfe2cb0c69605365fe667e969aef41c6c887d8fd051462c6114f0a0a"
+  },
+  "memoria_pdf": {
+    "archivo": "Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf",
+    "sha256": "5ee27f9e9007a1e60cd2f25503e2fb099606d3fff9d0ee29aa1fed7149950855"
+  },
+  "fuente_texto": "memoria_defensa.md",
+  "comprobacion": "Exporto el Word completo actual. Las imágenes de todas las páginas coinciden por SHA-256 con el render previamente revisado; compruebo además portada y última página de esta exportación. No modifico el contenido de la memoria ni las métricas históricas.",
+  "capturas_readme": [
+    {
+      "archivo": "docs/evidencias/cierre_tecnico_2026_12_05/03_metricas_reserva_colab.png",
+      "sha256": "7584c65387df24860565ed4dfda4a8c74101ac7c74a094e1dc66ef11c1f9ddb9"
+    },
+    {
+      "archivo": "docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png",
+      "sha256": "bc812384ad6b9de6ada4f10d13a1a67db163eb08615aa627c545c8b86c237c34"
+    }
+  ]
+}
