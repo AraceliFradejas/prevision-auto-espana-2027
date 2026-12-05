@@ -189,7 +189,7 @@ I develop a monthly forecast of new passenger-car registrations in Spain for 202
 
 After more than 27 years at Línea Directa, from selling policies to leading strategic projects, I want to connect my professional experience with Data Science and AI. I focus on reproducible decisions, clear assumptions and measurable errors. I distinguish vehicle registrations from hypothetical opportunities and actual policy sales. I undertake this academic project personally and do not claim endorsement or validation by my employer.
 
-I have completed the technical scope, including data auditing, model comparison, temporal evaluation, scenarios and my PDF report with execution evidence. I have verified 14 checks, a clean installation and the notebook locally and in Colab. My personal review, video and submission remain pending. I maintain the code and technical documentation on `main`; I have not submitted it to the campus.
+I have completed the technical scope, including data auditing, model comparison, temporal evaluation, scenarios and my PDF report with execution evidence. I have verified 18 current tests and the expanded 12-cell notebook locally. The earlier Colab execution records 14 tests and the 11-cell base notebook; I preserve that distinction. My personal review, video and submission remain pending. I maintain the code and technical documentation on `main`; I have not submitted it to the campus.
 
 ### What I built and measured
 

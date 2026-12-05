@@ -92,10 +92,30 @@
     "Mi revisión personal y los materiales audiovisuales no quedan completados por estas pruebas."
   ],
   "memoria": {
-    "archivo": "docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx",
-    "paginas_renderizadas_revisadas": 28,
-    "capturas_integradas": 4,
-    "capturas_originales_conservadas": 6,
-    "sha256": "1f4bf3efceff6e866d0c6ca5538c5e2a05664ae2385064653763c9814aa3e980"
-  }
+    "archivo": "docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf",
+    "paginas_renderizadas_revisadas": 32,
+    "sha256": "b4947c72cbc752a0c9d3dff193521785588dbfd4714055f31ae20da698361735",
+    "editable": "Conservo el Word solo en local, fuera del repositorio."
+  },
+  "alcance_registro": "Conservo las ejecuciones base local y Colab de once celdas y catorce pruebas. La ampliación posterior consta en validacion_extension_postelectoral.json; actualizo aquí la identidad de la memoria publicada.",
+  "comprobacion_local_actual": {
+    "autora": "Araceli Fradejas Muñoz",
+    "resultado": "compatible",
+    "seleccion_identica": true,
+    "pruebas": 18,
+    "tolerancias": {
+      "recuentos_y_metricas_en_turismos": 0.1,
+      "WAPE_y_cobertura": 1e-06
+    },
+    "diferencia_maxima_por_bloque": {
+      "metricas_reserva": 0,
+      "prevision_anual": 1.1641532182693481e-10,
+      "prevision_mensual": 0.0,
+      "bandas": 3.637978807091713e-12,
+      "escenarios": 2.3283064365386963e-10
+    },
+    "total_anual_2027": 1190194.474860758,
+    "criterio": "Compruebo compatibilidad numérica; no una nueva validación estadística ni ventas de pólizas."
+  },
+  "notebook_actual": "Doce celdas locales comprobadas en validacion_extension_postelectoral.json; las capturas Colab corresponden a once celdas de la base."
 }
