@@ -8,7 +8,7 @@ Soy Araceli Fradejas Muñoz. Organizo mi documentación en una única ruta de le
 | Mis datos y auditoría | [Snapshot ANFAC](snapshot_anfac.json) · [Auditoría](auditoria_snapshot.json) |
 | Mi método | [Protocolo temporal](protocolo_evaluacion.json) · [Candidatos](candidatos_modelos_v1.json) · [Selección congelada](seleccion_modelos_v1.json) |
 | Mis resultados | [Comparación](comparacion_modelos.md) · [Métricas](resultados_modelos_v1.json) |
-| Mi ampliación económica posterior al 29N | [Explicación y sensibilidad](escenario_postelectoral_2027.md) · [Hipótesis](hipotesis_escenario_postelectoral_v1.json) · [Resultados](resultados_escenario_postelectoral_v1.json) |
+| Mi ampliación económica posterior al 29N | [Explicación y sensibilidad](escenario_postelectoral_2027.md) · [Referencias y función de cada fuente](referencias_escenario_postelectoral.json) · [Hipótesis](hipotesis_escenario_postelectoral_v1.json) · [Resultados](resultados_escenario_postelectoral_v1.json) |
 | Mi incertidumbre y escenarios | [Explicación](incertidumbre_y_escenarios.md) · [Resultados](resultados_bandas_escenarios_v1.json) |
 | Mis cálculos explicados | [Ejemplos numéricos](ejemplos_defensa.json) · [Diagramas](flujos_mermaid.md) |
 | Mi operación propuesta | [Operación conceptual](operacion_conceptual.md) |

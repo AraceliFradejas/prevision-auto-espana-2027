@@ -507,4 +507,4 @@ No añado un indicador «PP/Vox» como si hubiese aprendido su efecto de 2027: e
 
 Mantengo la versión técnica original identificada con su etiqueta `tfm1-v1.0.0` y presento este análisis como ampliación posterior. No afirmo que haya mejorado MAE, RMSE o WAPE, ni que la sensibilidad sea una nueva previsión estadística validada.
 
-Conservo mi flujo Mermaid editable en docs/escenario_postelectoral_2027.md.
+Conservo mi flujo Mermaid editable en docs/escenario_postelectoral_2027.md. Vinculo programas [PE01–PE02], evidencia económica [PE03–PE04] y contexto de negociación y resultados [PE05–PE07] con el registro bibliográfico detallado que incorporo después de mis referencias generales. Identifico mis porcentajes y calendarios propios como [H01].

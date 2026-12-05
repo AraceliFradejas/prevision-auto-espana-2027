@@ -111,3 +111,72 @@ flowchart TD
   B --> I[Comparo sin sustituir el backtest]
   H --> I
 ```
+
+
+## Cómo vinculo cada fuente con mis supuestos y cálculos
+
+Conservo referencias con identificadores PE01–PE07 para distinguir programas oficiales, evidencia económica y noticias. Todas tienen fecha de consulta 5 de diciembre de 2026. Identifico las páginas PDF y las medidas que he contrastado, y guardo el hash de las copias de los dos programas. No atribuyo a la prensa ni a los partidos los porcentajes de sensibilidad de H01.
+
+### PE01. Programa oficial
+
+Partido Popular. La reconstrucción nacional. Programa electoral 2026. Noviembre de 2026. Páginas PDF 43 y 47; medidas 155, 177–180 y 184. Consulta: 5 de diciembre de 2026.
+
+[PE01 — Consulto la fuente](https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-2026-RECONSTRUCCION-NACIONAL.pdf)
+
+Identifico propuestas fiscales, de ahorro y vivienda para definir mecanismos económicos posibles. No obtengo de este programa una elasticidad de matriculaciones ni el impacto neto de demanda de mi tabla.
+
+SHA-256 de mi copia pública conservada: `ae0c35d7ef3faf540acaa79d47abbe3ae2bf56a3a755c4e78a8f5bf3ea49789c`.
+
+### PE02. Programa oficial
+
+Vox. Es sentido común. Programa electoral para las elecciones generales del 29 de noviembre de 2026. Noviembre de 2026. Páginas PDF 9, 11–12 y 51; medidas 2, 8 y 94. Consulta: 5 de diciembre de 2026.
+
+[PE02 — Consulto la fuente](https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf)
+
+Identifico propuestas tributarias, energéticas, de movilidad y apoyo familiar que podrían afectar demanda o composición. No interpreto esas propuestas como programa conjunto de Gobierno, normas aprobadas o cuantías de ayuda por vehículo.
+
+SHA-256 de mi copia pública conservada: `065abf6720be2f7b19b8e911920c2ee2ce5c2059d0ae8bf09770bc790ed11b65`.
+
+### PE03. Análisis económico institucional
+
+Carmen Martínez Carrascal, Banco de España. Algunos factores explicativos de la debilidad del consumo de los hogares después de la pandemia. 28 de enero de 2025. Boletín Económico, 2025/T1, artículo 01; resumen e ideas principales. Consulta: 5 de diciembre de 2026.
+
+[PE03 — Consulto la fuente](https://www.bde.es/wbe/es/publicaciones/analisis-economico-investigacion/boletin-economico/2025t5-articulo-01-algunos-factores-explicativos-de-la-debilidad-del-consumo-de-los-hogares-despues-de-la-pandemia.html)
+
+Fundamento la distinción entre evolución de renta, heterogeneidad de hogares y consumo de bienes duraderos. No traslado sus resultados descriptivos a una elasticidad causal del cambio electoral de 2026.
+
+### PE04. Análisis económico institucional
+
+Maria Dimou, Maarten Dossche, Teresa Hütten y Georgi Kocharkov, Banco Central Europeo. El consumo y el ahorro en un contexto de incertidumbre: información reciente procedente de la encuesta CES. 2026, Boletín Económico número 1. Recuadro 3; páginas PDF 15–20 del archivo de recuadros, numeración impresa 60–65; pasajes utilizados en páginas PDF 15–19. Consulta: 5 de diciembre de 2026.
+
+[PE04 — Consulto la fuente](https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesBCE/BoletinEconomicoBCE/2026/Fich/bebce2601-2.pdf)
+
+Fundamento el mecanismo de ahorro precautorio y aplazamiento de consumo ante incertidumbre. La evidencia de la zona del euro no proporciona un efecto causal PP/Vox sobre matriculaciones españolas.
+
+### PE05. Noticia de contexto político
+
+M.ª Carmen Cruz Martín, RTVE. PP y Vox reconocen contactos y apelan a la discreción para la negociación: «Tenemos que buscar la fórmula». 2 de diciembre de 2026; actualización 14:56. Entradilla y primeros párrafos sobre contactos y negociación. Consulta: 5 de diciembre de 2026.
+
+[PE05 — Consulto la fuente](https://www.rtve.es/noticias/20261202/pp-vox-reconocen-contactos-apelan-discrecion-negociacion-tenemos-buscar-formula/17340446.shtml)
+
+Documento el estado de los contactos descrito por la noticia y distingo negociación de aprobación de medidas. No utilizo esta noticia para fijar porcentajes de crecimiento o fechas de cobro de ayudas.
+
+### PE06. Noticia de contexto político
+
+Agencia EFE. El PP dice que se va a dar prisa y «probablemente» para enero habrá ya un nuevo Gobierno. 4 de diciembre de 2026. Entradilla y párrafos sobre calendario institucional e incertidumbre de la fecha. Consulta: 5 de diciembre de 2026.
+
+[PE06 — Consulto la fuente](https://efe.com/espana/2026-12-04/pp-negociaciones-vox-formacion-gobierno/)
+
+Documento por qué separo resultado electoral, investidura, aprobación y transmisión económica. La expectativa publicada no fija una fecha efectiva. Mi perfil julio–diciembre es un supuesto propio.
+
+### PE07. Noticia de resultados electorales
+
+RTVE. El PP gana las elecciones y logra con Vox una holgada mayoría absoluta…. 29 de noviembre de 2026; actualización 30 de noviembre. Crónica de resultados; no utilizo escaños como regresores. Consulta: 5 de diciembre de 2026.
+
+[PE07 — Consulto la fuente](https://www.rtve.es/noticias/20261129/resultados-elecciones-2026-cronica-ganador/17336304.shtml)
+
+Sitúo el acontecimiento que motiva mi ampliación posterior al corte de octubre de 2026. El resultado electoral no demuestra por sí solo un efecto económico ni una coalición formalizada.
+
+### H01. Qué cifras fijo como hipótesis propias
+
+Fijo −5 %, −2 %, 0 %, +2 % y +5 % como cambios netos hipotéticos de demanda y comparo transmisión todo el año o solo julio–diciembre. Mantengo pesos de mezcla iguales a uno por defecto. No he obtenido esos valores de un programa o noticia: los elijo para mostrar sensibilidad. Mi cifra base procede de ANFAC y de mis modelos congelados; el resultado condicionado procede de aplicar la fórmula declarada a esa base. No presento los porcentajes como efecto electoral estimado, probabilidad o intervalo de confianza.

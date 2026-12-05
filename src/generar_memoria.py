@@ -292,9 +292,29 @@ def build(output, integrar_eneb=False):
     ]
     for label, url in refs:
         add_link(doc, label, url)
+    doc.add_page_break()
+    doc.add_heading('Cómo documento las fuentes de mi escenario posterior al 29N', level=1)
+    evidence = json.loads((ROOT / 'docs/referencias_escenario_postelectoral.json').read_text())
+    doc.add_paragraph('Identifico cada referencia con un código para poder relacionarla con mi análisis. Distingo propuestas oficiales, estudios económicos y noticias de contexto. Todas las referencias tienen fecha de consulta 5 de diciembre de 2026. No atribuyo a estas fuentes los porcentajes de sensibilidad que he elegido como hipótesis propias [H01].')
+    doc.add_paragraph(evidence['base_numerica'])
+    for source in evidence['referencias']:
+        heading = doc.add_heading(source['id'] + '. ' + source['tipo'], level=2)
+        citation = doc.add_paragraph(source['autor'] + '. ' + source['titulo'] + '. ' + source['fecha_publicacion'] + '. ' + source['localizador'] + '. Consulta: ' + source['fecha_consulta'] + '.')
+        citation.paragraph_format.keep_with_next = True
+        add_link(doc, source['id'] + ': abro el documento o noticia original', source['url'])
+        doc.add_paragraph(source['uso'] + ' ' + source['limite'])
+        if source.get('sha256'):
+            para = doc.add_paragraph('SHA-256 de mi copia pública conservada:')
+            para.paragraph_format.keep_with_next = True
+            run = doc.add_paragraph().add_run(source['sha256'])
+            run.font.name = 'Courier New'
+            run.font.size = Pt(8)
+    doc.add_heading('H01. Cómo identifico mis hipótesis numéricas propias', level=2)
+    doc.add_paragraph('Elijo cambios netos de demanda de −5 %, −2 %, 0 %, +2 % y +5 %, y perfiles de transmisión todo el año o solo julio–diciembre. Mantengo pesos de mezcla iguales a uno por defecto. Ningún programa o noticia de mi registro estima esos porcentajes de matriculaciones ni fija julio como fecha efectiva. No los interpreto como probabilidades, elasticidades estimadas o intervalos de confianza.')
+    doc.add_paragraph('Calculo las cifras condicionadas con mi base estadística y mi fórmula. Estas fuentes contextualizan mecanismos, sin estimar un efecto electoral.')
     if integrar_eneb:
-        doc.add_page_break()
-        doc.add_heading('Cómo integro mi formación de ENEB en este proyecto', level=1)
+        heading = doc.add_heading('Cómo integro mi formación de ENEB en este proyecto', level=1)
+        heading.paragraph_format.page_break_before = True
         doc.add_paragraph('Mi formación en dirección de empresas, Big Data, Business Intelligence, marketing e IA empresarial complementa mi trayectoria en seguros. Recupero conceptos de mis ejercicios anteriores y los adapto a esta investigación. Elaboro una argumentación nueva, con datos públicos y resultados propios de este TFM; no incorporo enunciados, respuestas originales ni relatos de operativa interna.')
         doc.add_heading('Qué decisiones fundamento con mis aprendizajes anteriores', level=2)
         table(doc, [['Mi aprendizaje', 'Cómo lo aplico y qué evidencia conservo']] + [

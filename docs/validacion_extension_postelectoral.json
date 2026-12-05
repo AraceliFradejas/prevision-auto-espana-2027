@@ -37,8 +37,15 @@
     "tests/test_escenarios_politicas.py": "ac582c47d1009da64b82d38b0c6dd970b2c5751db2f9f9e79b694c798b3bf062"
   },
   "memoria_ampliada": {
-    "paginas": 33,
-    "revision_visual": "Inspecciono las 33 páginas renderizadas; conservo tablas, fórmulas, fuentes y el gráfico de sensibilidad.",
-    "sha256": "94e4ea357e6d8dec14ba7af694fe1097daec47b792da831f97f486860a35d9e0"
+    "paginas": 35,
+    "revision_visual": "Inspecciono las páginas renderizadas, incluidas las referencias detalladas, sin páginas vacías accidentales.",
+    "sha256": "f26228c9cfe2cb0c69605365fe667e969aef41c6c887d8fd051462c6114f0a0a"
+  },
+  "referencias_documentadas": {
+    "registro": "docs/referencias_escenario_postelectoral.json",
+    "numero": 7,
+    "hipervinculos_presentes_en_word": true,
+    "hipotesis_propias_identificadas": "H01: porcentajes y calendarios no atribuidos a fuentes externas",
+    "sha256_registro": "332c925b230626e2697d3471357bebbc1952a65599654d15a80b77adfd03ae96"
   }
 }
