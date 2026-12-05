@@ -429,7 +429,7 @@ Con estas comprobaciones he cerrado la reproducción técnica de la versión bas
 <!-- pagebreak -->
 ## Ampliación: sensibilidad económica posterior al 29N
 
-He añadido esta ampliación el 5 de diciembre de 2026 para estudiar cómo podría cambiar la previsión ante un contexto económico posterior al corte de octubre. La base estadística y su evaluación se conservan; el nuevo cálculo aplica supuestos sobre esa base, sin volver a entrenar los modelos.
+Tras los cambios políticos de esta semana, he ampliado el análisis para explorar cómo posibles medidas económicas podrían influir en la compra de vehículos durante 2027. He planteado distintos escenarios sobre la previsión original, conservando los modelos y la evaluación ya realizados.
 
 ### Escenario base y escenario condicionado
 

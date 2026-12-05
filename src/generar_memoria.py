@@ -271,7 +271,9 @@ def build(output):
                 run.font.size = Pt(9)
                 i += 1
         else:
-            prose(doc, line)
+            para = prose(doc, line)
+            if line.startswith(('V(t) =', 'W(t,k) =')):
+                para.paragraph_format.keep_with_next = True
         i += 1
     doc.add_page_break()
     doc.add_heading('Anexo numérico: reconstrucción de los cálculos', level=1)
@@ -346,6 +348,6 @@ def build(output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx')
+    parser.add_argument('--output', type=Path, default=ROOT.parent / 'output/memorias_editables/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx')
     args = parser.parse_args()
     build(args.output)

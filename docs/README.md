@@ -1,10 +1,10 @@
 # Documentación del proyecto
 
-Soy Araceli Fradejas Muñoz. Reúno el desarrollo, los resultados y las evidencias en una única memoria. El PDF y el Word son dos formatos del mismo documento; el Markdown es su fuente de edición.
+Soy Araceli Fradejas Muñoz. Reúno el desarrollo, los resultados y las evidencias en una única memoria. Publico la memoria en PDF y conservo el Word editable solo en local. El Markdown y el generador permiten reproducir su composición. Los editables se guardan en la carpeta local `../output/memorias_editables/`, fuera del repositorio.
 
 | Documento | Acceso |
 | --- | --- |
-| Memoria única | [PDF](Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) · [Word](Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.docx) · [Fuente de texto](memoria_defensa.md) |
+| Memoria única | [PDF](Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) · [Fuente de texto](memoria_defensa.md) |
 | Datos y procedencia | [Snapshot ANFAC](snapshot_anfac.json) · [Auditoría](auditoria_snapshot.json) |
 | Decisiones y resultados | [Protocolo temporal](protocolo_evaluacion.json) · [Selección congelada](seleccion_modelos_v1.json) · [Resultados](resultados_modelos_v1.json) |
 | Escenarios e incertidumbre | [Bandas y escenarios](resultados_bandas_escenarios_v1.json) · [Hipótesis económicas](hipotesis_escenario_postelectoral_v1.json) · [Fuentes públicas](referencias_escenario_postelectoral.json) · [Resultados condicionados](resultados_escenario_postelectoral_v1.json) |
