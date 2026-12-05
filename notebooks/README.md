@@ -15,3 +15,9 @@ He ejecutado las 11 celdas del cuaderno completo en un kernel local nuevo con in
 No necesito claves API. Regenero salidas en `results/notebook/`, ignoradas por Git, sin reemplazar mi selección congelada en `docs/`. No presento el ajuste de los modelos como prueba de que superen la referencia; comparo sus errores.
 
 He tomado como referencia el enfoque pedagógico de mi capstone anterior, con explicación, celdas y resultados. Utilizo asistencia de IA y revisaré personalmente la argumentación antes de defenderla.
+
+## Cómo ejecuto mi ampliación económica posterior al 29N
+
+He añadido una duodécima celda de código que calcula la sensibilidad con `escenarios_politicas.py`, muestra los resultados y dibuja su gráfico. He ejecutado las doce celdas actuales localmente sin errores y las dieciocho pruebas de la versión ampliada. Mantengo la versión compartida sin salidas para ejecutarla de nuevo. La ejecución de once celdas en Colab y catorce pruebas que describo arriba corresponde al cierre original; no afirmo ejecución remota de la nueva celda.
+
+No atribuyo una elasticidad ni una probabilidad a un partido. Distingo una variación hipotética de demanda de un cambio de renta familiar. Explico fuentes y supuestos en [mi escenario económico](../docs/escenario_postelectoral_2027.md).

@@ -88,7 +88,7 @@ def equation(doc, name):
 
 
 def clean(text):
-    return re.sub(r'`([^`]+)`', r'\1', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text))
+    return re.sub(r'`([^`]+)`', r'\1', re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)).replace('**', '')
 
 
 def table(doc, rows, widths=None, size=10):
@@ -284,6 +284,11 @@ def build(output, integrar_eneb=False):
         ('Forecasting Principles and Practice y el suavizado exponencial', 'https://otexts.com/fpp3/exponential-smoothing.html'),
         ('Mermaid y los diagramas de flujo editables', 'https://mermaid.js.org/syntax/flowchart.html'),
         ('Mi repositorio y sus resultados versionados', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/tree/main'),
+        ('PP, programa de 2026, páginas PDF 43 y 47, propuestas que analizo sin tratarlas como leyes', 'https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-2026-RECONSTRUCCION-NACIONAL.pdf'),
+        ('Vox, programa de 2026, páginas PDF 9, 11, 12 y 51', 'https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf'),
+        ('Banco de España, factores de consumo de los hogares, 28 de enero de 2025', 'https://www.bde.es/wbe/es/publicaciones/analisis-economico-investigacion/boletin-economico/2025t5-articulo-01-algunos-factores-explicativos-de-la-debilidad-del-consumo-de-los-hogares-despues-de-la-pandemia.html'),
+        ('BCE, consumo, ahorro e incertidumbre, Boletín Económico 1 de 2026, páginas PDF 15 a 19', 'https://www.bde.es/f/webbe/SES/Secciones/Publicaciones/PublicacionesBCE/BoletinEconomicoBCE/2026/Fich/bebce2601-2.pdf'),
+        ('Mi escenario postelectoral, fórmulas, fuentes y límites', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/main/docs/escenario_postelectoral_2027.md'),
     ]
     for label, url in refs:
         add_link(doc, label, url)
@@ -308,7 +313,7 @@ def build(output, integrar_eneb=False):
         doc.add_paragraph('Uso este marco para explicar el trabajo realizado y el seguimiento previsto. No modifico retrospectivamente mis candidatos ni reutilizo la reserva ya evaluada como una prueba nueva.')
         picture(doc, ROOT / 'docs/diagramas_eneb/mi_proceso_crisp_dm.png', 'Relaciono las fases de mi trabajo con CRISP DM')
         doc.add_paragraph('Mi aportación une criterio de negocio y comprobación técnica. Puedo explicar por qué una mejora del desglose resulta útil para estudiar la composición del mercado, aunque el modelo no mejore el total. Antes de utilizarlo en campañas o capacidad necesitaría validar su relación con demanda y contrataciones observadas.')
-        doc.add_paragraph('En el segundo proyecto he implementado un RAG de condicionados públicos y comparado versiones en desarrollo. Mantengo pendientes su contraste semántico completo y su test separado. Distingo recuperación de cláusulas de fidelidad de las respuestas y no atribuyo coberturas sin comprobar producto, documento y versión.')
+        doc.add_paragraph('En el segundo proyecto he implementado un RAG de condicionados públicos y ejecutado una prueba reservada después de congelar el código. Conservo sus fallos y mantengo pendientes el contraste semántico exhaustivo y mi revisión personal. Distingo recuperación de cláusulas de fidelidad de respuestas y no atribuyo coberturas sin comprobar producto, documento y versión.')
         add_link(doc, 'Consulto la guía CRISP DM de IBM', 'https://www.ibm.com/docs/en/SS3RA7_19.0.0/pdf/ModelerCRISPDM.pdf')
         add_link(doc, 'Consulto mi mapa completo de conexiones con ENEB', 'https://github.com/AraceliFradejas/prevision-auto-espana-2027/blob/main/docs/conexiones_eneb.md')
     for element in list(doc.styles.element.iter(qn('w:pBdr'))) + list(doc._element.iter(qn('w:pBdr'))):

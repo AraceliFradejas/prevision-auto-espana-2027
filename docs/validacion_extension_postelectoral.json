@@ -1,0 +1,44 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-05",
+  "version_base_referencia": "tfm1-v1.0.0",
+  "reproduccion_base_con_pruebas_nuevas": {
+    "autora": "Araceli Fradejas Muñoz",
+    "resultado": "compatible",
+    "seleccion_identica": true,
+    "pruebas": 18,
+    "tolerancias": {
+      "recuentos_y_metricas_en_turismos": 0.1,
+      "WAPE_y_cobertura": 1e-06
+    },
+    "diferencia_maxima_por_bloque": {
+      "metricas_reserva": 0,
+      "prevision_anual": 1.1641532182693481e-10,
+      "prevision_mensual": 0.0,
+      "bandas": 3.637978807091713e-12,
+      "escenarios": 2.3283064365386963e-10
+    },
+    "total_anual_2027": 1190194.474860758,
+    "criterio": "Compruebo compatibilidad numérica; no una nueva validación estadística ni ventas de pólizas."
+  },
+  "notebook_ampliado": {
+    "celdas_codigo": 12,
+    "errores_locales": 0,
+    "API": false,
+    "ejecucion_colab_nueva_celda": false
+  },
+  "escenario_nuevo": "Sensibilidad determinista con impacto político puntual no estimado. No modifico selección ni backtest.",
+  "fuentes": "Descargo dos programas oficiales y contrasto visualmente páginas PP 43 y 47; Vox 9, 11, 12 y 51. Conservo hashes en las hipótesis y PDF fuera del repositorio.",
+  "archivos_sha256": {
+    "docs/hipotesis_escenario_postelectoral_v1.json": "29871a32255bda14b870d1b0530872396f9c8efc6c6129f5373e21316aebc34d",
+    "docs/resultados_escenario_postelectoral_v1.json": "cf77770beca41772128e71b48944968c28e19d6d1959e4c75239907ff3d33aae",
+    "src/escenarios_politicas.py": "f520ed3cf9ea2d830a6be8cbea49ffa562f513139c3ade5852e0d3c0ea36c26b",
+    "src/verificar_reproduccion.py": "d62e17a7d4b6d121769c79bb6fd3a07d521153a4575727c9782d8e420941753c",
+    "tests/test_escenarios_politicas.py": "ac582c47d1009da64b82d38b0c6dd970b2c5751db2f9f9e79b694c798b3bf062"
+  },
+  "memoria_ampliada": {
+    "paginas": 33,
+    "revision_visual": "Inspecciono las 33 páginas renderizadas; conservo tablas, fórmulas, fuentes y el gráfico de sensibilidad.",
+    "sha256": "94e4ea357e6d8dec14ba7af694fe1097daec47b792da831f97f486860a35d9e0"
+  }
+}

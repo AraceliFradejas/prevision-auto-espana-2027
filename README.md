@@ -23,6 +23,16 @@ He preparado [mi notebook guiado](notebooks/01_analisis_y_prevision_guiada.ipynb
 
 He comprobado el recorrido local con instalación limpia y una ejecución real de Colab. Documento las versiones, diferencias numéricas y capturas en [mi validación técnica final](docs/validacion_tecnica_final.md). Si Colab conserva versiones cargadas anteriores a la instalación, reinicio la sesión y ejecuto todo.
 
+### Cómo añado un escenario económico posterior al 29N
+
+Conservo mi previsión estadística original de 1.190.194 turismos y añado [un escenario condicionado y sus cálculos](docs/escenario_postelectoral_2027.md), con programas públicos, mecanismos de renta, ahorro y compra y sensibilidad al calendario. No interpreto una propuesta como ley ni estimo una subida de matriculaciones a partir del nombre de un partido.
+
+Exploro cambios **hipotéticos netos de demanda** de −5 %, −2 %, 0 %, +2 % y +5 %. Si supongo +2 % todo el año, obtengo 1.213.998 turismos; si solo se transmite en julio–diciembre, 1.201.516. Son ejemplos de cálculo, no una previsión del efecto PP/Vox ni un intervalo de confianza. Mantengo la mezcla por propulsión por defecto y recalculo oportunidades aseguradoras con los mismos pesos históricos.
+
+Conservo [las hipótesis y fuentes](docs/hipotesis_escenario_postelectoral_v1.json), [los resultados](docs/resultados_escenario_postelectoral_v1.json) y la ampliación en mi memoria y notebook. Con las cuatro pruebas adicionales compruebo 18 pruebas y ejecuto 12 celdas localmente. La ejecución remota anterior de once celdas corresponde al cierre de la versión base, no a esta ampliación. No cambio selección, métricas o previsión base después de evaluar la reserva.
+
+![Comparo sensibilidad de impacto y calendario, sin probabilidades políticas](docs/figures/sensibilidad_postelectoral_2027.png)
+
 ### Una historia personal
 
 Después de más de 27 años en Línea Directa, desde la venta de pólizas hasta el liderazgo de proyectos estratégicos, quiero conectar mi experiencia con las herramientas de Data Science e IA. Me interesa anticipar cambios del mercado y explicar qué decisiones puedo fundamentar con una previsión.
@@ -95,7 +105,7 @@ python -m unittest discover -s tests -v
 python src/verificar_reproduccion.py
 ```
 
-Reproduzco las cifras desde el snapshot incluido, sin claves API. Genero tablas en `data/processed/` y salidas en `results/`, excluidas de Git. No reemplazo automáticamente la selección congelada después de ver la reserva. En mis 14 pruebas compruebo, entre otros riesgos, invariancia frente a datos futuros, reconstrucción de contribuciones y conservación de volumen.
+Reproduzco las cifras desde el snapshot incluido, sin claves API. Genero tablas en `data/processed/` y salidas en `results/`, excluidas de Git. No reemplazo automáticamente la selección congelada después de ver la reserva. En mis 18 pruebas actuales compruebo, entre otros riesgos, invariancia frente a datos futuros, reconstrucción de contribuciones y conservación de volumen.
 
 Si descargo los PDF desde las referencias del snapshot, los nombro `YYYY-MM.pdf` y los audito con Poppler (`pdftotext`):
 
@@ -139,6 +149,14 @@ Conecto este trabajo con [mi comparador documental RAG](https://github.com/Arace
 *Araceli Fradejas Muñoz · Proyecto académico personal · BIG school · 2026*
 
 ## English version
+
+### How I add a conditional post-election economic scenario
+
+I retain the original statistical forecast of 1,190,194 registrations. I add a [documented conditional sensitivity](docs/escenario_postelectoral_2027.md) based on public proposals and explicit transmission assumptions, rather than estimating a causal party effect. An assumed net market-demand increase of 2% gives 1,213,998 registrations with full-year transmission or 1,201,516 if it only applies from July to December. I do not interpret those assumptions as an estimated income change, policy forecast or confidence interval. I retain the original propulsion mix by default and recompute the hypothetical insurance opportunities with the same historical weights.
+
+I have checked 18 tests and 12 code cells locally after the extension. The earlier remote eleven-cell Colab run remains evidence of the original baseline version; I do not claim remote execution of the new cell.
+
+
 
 
 ### How I demonstrate and learn the process
@@ -189,7 +207,7 @@ python src/escenarios_aseguradores.py
 python -m unittest discover -s tests -v
 ```
 
-I reproduce the figures from the included [public-data snapshot](docs/snapshot_anfac.json). I write generated tables and detailed outputs to `data/processed/` and `results/`, which I exclude from Git. I preserve the frozen selection instead of automatically replacing it after observing the holdout. My 14 tests cover concrete risks including future-data invariance, contribution reconstruction and scenario-volume conservation.
+I reproduce the figures from the included [public-data snapshot](docs/snapshot_anfac.json). I write generated tables and detailed outputs to `data/processed/` and `results/`, which I exclude from Git. I preserve the frozen selection instead of automatically replacing it after observing the holdout. My 18 current tests cover concrete risks including future-data invariance, contribution reconstruction and scenario-volume conservation.
 
 For an independent PDF audit, I download the originals from their recorded URLs, name them `YYYY-MM.pdf`, install Poppler and run `python src/prevision_auto.py --pdf-root /path/to/my/pdfs`. I stop if a hash changes and do not redistribute full third-party PDFs.
 

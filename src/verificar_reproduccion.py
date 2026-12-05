@@ -6,6 +6,7 @@ Utilizo tolerancias explícitas para diferencias numéricas entre plataformas.
 import csv
 import json
 import math
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -45,8 +46,11 @@ def verify():
                    "incertidumbre.py", "escenarios_aseguradores.py"]:
         subprocess.run([sys.executable, str(ROOT / "src" / script)], cwd=ROOT, check=True,
                        stdout=subprocess.DEVNULL)
-    subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
-                   cwd=ROOT, check=True)
+    test_run=subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+                            cwd=ROOT, check=True, capture_output=True, text=True)
+    sys.stderr.write(test_run.stderr)
+    count=re.search(r'Ran (\d+) tests?',test_run.stderr)
+    if not count:raise ValueError('No puedo identificar cuántas pruebas he ejecutado')
     reference = read("docs/resultados_modelos_v1.json")
     checks = {}
     selection = read("results/modelos_v1/seleccion_congelada.json")
@@ -68,7 +72,7 @@ def verify():
     checks["bandas"] = compare_numbers(extra["bandas"], read("results/incertidumbre_v1/diagnostico_bandas.json"))
     checks["escenarios"] = compare_numbers(extra["escenarios"], read("results/escenarios_v1/resumen_escenarios.json"))
     report = {"autora": "Araceli Fradejas Muñoz", "resultado": "compatible",
-              "seleccion_identica": True, "pruebas": 14,
+              "seleccion_identica": True, "pruebas": int(count.group(1)),
               "tolerancias": {"recuentos_y_metricas_en_turismos": 0.1, "WAPE_y_cobertura": 1e-6},
               "diferencia_maxima_por_bloque": {k: max(v.values(), default=0) for k, v in checks.items()},
               "total_anual_2027": annual["TOTAL"],

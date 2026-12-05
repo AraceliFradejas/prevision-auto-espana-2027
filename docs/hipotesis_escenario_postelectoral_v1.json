@@ -1,0 +1,94 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha_corte_informacion": "2026-12-05",
+  "version": "1.0.0",
+  "escenario_1": "Conservo mi previsión estadística congelada de matriculaciones; no la denomino continuidad de un Gobierno ni escenario sin política.",
+  "escenario_2": "Exploro un escenario condicionado a medidas y transmisión económica posteriores al 29N; no asigno una previsión puntual ni probabilidad de coalición.",
+  "naturaleza": "Sensibilidad determinista, no modelo causal estimado ni intervalo de confianza.",
+  "impacto_politico_estimado": null,
+  "impactos_netos_de_sensibilidad": [
+    -0.05,
+    -0.02,
+    0,
+    0.02,
+    0.05
+  ],
+  "interpretacion_impacto": "Variación hipotética neta del volumen total de turismos nuevos en meses con transmisión completa. Incluye todos los canales; no equivale a variación de renta familiar, rebaja de impuestos ni coeficiente estimado de un partido. No sumo por separado renta y su ahorro fiscal para evitar doble contabilización.",
+  "transmision_mensual": {
+    "todo_2027": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "solo_julio_diciembre": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "interpretacion_calendario": "Son perfiles de sensibilidad, no fechas previstas de investidura, aprobación, devengo o cobro de medidas. Mantengo enero-junio idénticos en el segundo perfil.",
+  "pesos_relativos_propulsion": {
+    "gasolina": 1,
+    "diesel": 1,
+    "BEV": 1,
+    "PHEV_EREV": 1,
+    "HEV": 1,
+    "GAS": 1,
+    "hidrogeno": 1
+  },
+  "interpretacion_mezcla": "Mantengo mezcla original por defecto. Puedo explorar pesos relativos alternativos no estimados; los normalizo para conservar el total y los etiqueto como supuestos, nunca como efecto acreditado del programa.",
+  "base_csv": "results/seleccion_v1/prevision_2027.csv",
+  "fuentes_programas": [
+    {
+      "id": "pp_2026",
+      "url": "https://www.pp.es/wp-content/uploads/2026/11/PROGRAMA-ELECTORAL-PP-2026-RECONSTRUCCION-NACIONAL.pdf",
+      "sha256": "ae0c35d7ef3faf540acaa79d47abbe3ae2bf56a3a755c4e78a8f5bf3ea49789c",
+      "bytes": 12304990,
+      "fecha_consulta": "2026-12-05",
+      "paginas_pdf_contrastadas": [
+        43,
+        47
+      ],
+      "estado": "Propuestas de partido; no las trato como leyes aprobadas ni programa conjunto de Gobierno."
+    },
+    {
+      "id": "vox_2026",
+      "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf",
+      "sha256": "065abf6720be2f7b19b8e911920c2ee2ce5c2059d0ae8bf09770bc790ed11b65",
+      "bytes": 14536418,
+      "fecha_consulta": "2026-12-05",
+      "paginas_pdf_contrastadas": [
+        9,
+        11,
+        12,
+        51
+      ],
+      "estado": "Propuestas de partido; no las trato como leyes aprobadas ni programa conjunto de Gobierno."
+    }
+  ],
+  "salvaguardas": [
+    "No reentreno ni selecciono modelos después de la reserva.",
+    "No atribuyo aprobación, cuantías fiscales individuales ni un calendario no verificados.",
+    "No añado un indicador PP/Vox como variable aprendida sin observaciones posteriores y estrategia de identificación.",
+    "No traslado el impacto de hogares a todo el mercado como si empresas y alquiler no existieran.",
+    "No convierto oportunidades aseguradoras en ventas observadas."
+  ]
+}
