@@ -1,0 +1,101 @@
+{
+  "autora": "Araceli Fradejas Muñoz",
+  "fecha": "2026-12-06",
+  "estado": "Cierre técnico académico comprobado",
+  "alcance": "No presento una certificación comercial ni una garantía de predicción o fidelidad universal. Mi revisión personal, vídeo, presentación y envío académico son tareas distintas del cierre de código.",
+  "notebooks": [
+    {
+      "repositorio": "proyecto1-prevision-auto-2027",
+      "notebook": "01_analisis_y_prevision_guiada.ipynb",
+      "executed_cells": 12,
+      "errors": 0,
+      "seconds": 8.78,
+      "api_calls": 0,
+      "environment": "Kernel nuevo de Python 3.12 local; no es una nueva ejecución en Colab"
+    }
+  ],
+  "api_calls_this_closure": 0,
+  "memoria": {
+    "autora": "Araceli Fradejas Muñoz",
+    "fecha": "2026-12-05",
+    "version_origen": "0715af28e283b967dcceb157b8d6f3ba238f3c89",
+    "paginas": 32,
+    "memoria_pdf": {
+      "archivo": "Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf",
+      "sha256": "b4947c72cbc752a0c9d3dff193521785588dbfd4714055f31ae20da698361735"
+    },
+    "fuente_texto": "memoria_defensa.md",
+    "comprobacion": "Revisión editorial asistida del relato, decisiones, resultados y aprendizajes. Conservo tablas numéricas, fórmulas y secuencia de figuras. Inspecciono las páginas modificadas y verifico identidad visual con páginas ya revisadas en las restantes, además de la numeración completa. No recalculo los experimentos; la revisión personal de autora sigue pendiente.",
+    "capturas_readme": [
+      {
+        "archivo": "docs/evidencias/cierre_tecnico_2026_12_05/03_metricas_reserva_colab.png",
+        "sha256": "7584c65387df24860565ed4dfda4a8c74101ac7c74a094e1dc66ef11c1f9ddb9"
+      },
+      {
+        "archivo": "docs/evidencias/cierre_tecnico_2026_12_05/04_prevision_2027_colab.png",
+        "sha256": "bc812384ad6b9de6ada4f10d13a1a67db163eb08615aa627c545c8b86c237c34"
+      }
+    ]
+  },
+  "comandos": [
+    "python src/verificar_reproduccion.py",
+    "python src/verificar_entrega.py"
+  ],
+  "reproduccion": {
+    "autora": "Araceli Fradejas Muñoz",
+    "resultado": "compatible",
+    "seleccion_identica": true,
+    "pruebas": 18,
+    "tolerancias": {
+      "recuentos_y_metricas_en_turismos": 0.1,
+      "WAPE_y_cobertura": 1e-06
+    },
+    "diferencia_maxima_por_bloque": {
+      "metricas_reserva": 0,
+      "prevision_anual": 1.1641532182693481e-10,
+      "prevision_mensual": 0.0,
+      "bandas": 3.637978807091713e-12,
+      "escenarios": 2.3283064365386963e-10,
+      "sensibilidad_economica": 0
+    },
+    "total_anual_2027": 1190194.474860758,
+    "criterio": "Compruebo compatibilidad numérica; no una nueva validación estadística ni ventas de pólizas."
+  },
+  "limites": [
+    "Mis escenarios económicos son sensibilidades hipotéticas, no efectos electorales estimados.",
+    "Mis oportunidades aseguradoras no son ventas de pólizas observadas."
+  ],
+  "codigo_sha256": {
+    "src/comparar_modelos.py": "68adac099ef9fe126aa367807905be7be4a960bb7d7b7c118fb345b6ce6b33e9",
+    "src/documentar_flujos.py": "db1dbca20e9de155b151a3a900f3fcf1033092291a381c37ad2d7e3370be6075",
+    "src/escenarios_aseguradores.py": "67087519589d95e93b9b2cce62806954323eff9c78cd99f310427fd96003bea5",
+    "src/escenarios_politicas.py": "f520ed3cf9ea2d830a6be8cbea49ffa562f513139c3ade5852e0d3c0ea36c26b",
+    "src/evaluar_seleccion.py": "c4e131a475f9d6a53b259e779f3d00b264327e095df7456552804a96f9551f87",
+    "src/generar_informe_readme.py": "09a6858392293e219764b174368fe9901832260b5585f01fc28942282b230f4d",
+    "src/generar_memoria.py": "e03f14100ba011e69126a6ec058f070e6adb2aa013f82e8f6643326793dcaa32",
+    "src/graficar_incertidumbre.py": "1fec9f1e272513e3f7e805bb3761571e12118570dd14b5a27d3dfa65e7ee6b98",
+    "src/graficar_modelos.py": "ee49004745664aa6a2781991dd248d8dea6eebfcbc9fbdb09e8393cd6703b324",
+    "src/graficar_referencia.py": "90496be46e80e5d281b10c2c46a93126fb823b374a5e0e9888400ae137965008",
+    "src/graficos_escenario_postelectoral.py": "c993009b626308f12a89ac5aed50852c15ff689854961cbb2051d4196a997df3",
+    "src/graficos_memoria.py": "0ff816ad597427e678c133cb96215d0255a081c392396b36c587b558e51b03a8",
+    "src/incertidumbre.py": "4b80be7e78473e143eee064f497eaad8f400869a35e3a684941eb6d14159b9cd",
+    "src/preparar_defensa.py": "2099b697ef3adf0d3efbcbe0c488ad3e26a54191bd6605e865ad50682a4f50a5",
+    "src/prevision_auto.py": "46ebdd1eec5675243f5ad6a2231744c2e572f3bcab7f142b7be4ca8de9bc508f",
+    "src/verificar_entrega.py": "cce0cfd6913ce990caa134912e8cf6798b846560badeeb17ba0c6c6300d0b05c",
+    "src/verificar_reproduccion.py": "67b5cbe7203c6671d1c4de2b648c8d57daa41804e4f66fdc058bd7b984f7e7d8"
+  },
+  "integridad": {
+    "autora": "Araceli Fradejas Muñoz",
+    "resultado": "correcto",
+    "enlaces_locales": 101,
+    "memoria_sha256": "b4947c72cbc752a0c9d3dff193521785588dbfd4714055f31ae20da698361735",
+    "api_calls": 0,
+    "alcance": "Integridad de archivos, enlaces relativos y limpieza; no verifico disponibilidad de webs externas ni fidelidad semántica."
+  },
+  "clean_checkout": {
+    "reproduccion": "compatible",
+    "pruebas": 18,
+    "sensibilidad_economica_diferencia_maxima": 0,
+    "api_calls": 0
+  }
+}

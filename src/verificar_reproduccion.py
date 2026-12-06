@@ -43,7 +43,7 @@ def compare_numbers(expected, actual, path="", differences=None):
 
 def verify():
     for script in ["prevision_auto.py", "comparar_modelos.py", "evaluar_seleccion.py",
-                   "incertidumbre.py", "escenarios_aseguradores.py"]:
+                   "incertidumbre.py", "escenarios_aseguradores.py", "escenarios_politicas.py"]:
         subprocess.run([sys.executable, str(ROOT / "src" / script)], cwd=ROOT, check=True,
                        stdout=subprocess.DEVNULL)
     test_run=subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
@@ -71,6 +71,11 @@ def verify():
     extra = read("docs/resultados_bandas_escenarios_v1.json")
     checks["bandas"] = compare_numbers(extra["bandas"], read("results/incertidumbre_v1/diagnostico_bandas.json"))
     checks["escenarios"] = compare_numbers(extra["escenarios"], read("results/escenarios_v1/resumen_escenarios.json"))
+    political = read("docs/resultados_escenario_postelectoral_v1.json")
+    generated = read("results/escenario_postelectoral_v1/resumen.json")
+    checks["sensibilidad_economica"] = compare_numbers(
+        {k: political[k] for k in ("totales_anuales", "por_propulsion", "grupos", "linea_directa_separada")},
+        {k: generated[k] for k in ("totales_anuales", "por_propulsion", "grupos", "linea_directa_separada")})
     report = {"autora": "Araceli Fradejas Muñoz", "resultado": "compatible",
               "seleccion_identica": True, "pruebas": int(count.group(1)),
               "tolerancias": {"recuentos_y_metricas_en_turismos": 0.1, "WAPE_y_cobertura": 1e-6},

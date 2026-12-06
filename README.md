@@ -6,7 +6,7 @@ He desarrollado una previsión mensual de matriculaciones para estudiar cómo po
 
 [Versión en castellano](#versión-en-castellano) · [English version](#english-version)
 
-**Versión de entrega — 5 de diciembre de 2026.** El análisis reúne 70 meses de información pública, previsión por propulsión y sensibilidad económica con supuestos explícitos. He comprobado 18 pruebas y las 12 celdas actuales del notebook localmente. Las capturas de Colab corresponden a la versión base de once celdas. La memoria completa está disponible en PDF; la revisión personal, los materiales audiovisuales y el envío al campus siguen pendientes.
+**Versión de entrega — cierre técnico de 6 de diciembre de 2026.** El análisis reúne 70 meses de información pública, previsión por propulsión y sensibilidad económica con supuestos explícitos. He comprobado 18 pruebas y las 12 celdas actuales del notebook localmente. Las capturas de Colab corresponden a la versión base de once celdas. La memoria completa está disponible en PDF; la revisión personal, los materiales audiovisuales y el envío al campus siguen pendientes.
 
 [Memoria completa en PDF](docs/Memoria_Prevision_matriculaciones_turismos_Espana_2027_Araceli_Fradejas.pdf) · [Fuente de la memoria](docs/memoria_defensa.md) · [Mis resultados](docs/memoria_defensa.md#comparación-y-selección-de-modelos) · [Mi estado de validación](docs/memoria_defensa.md#conclusiones-y-limitaciones)
 
@@ -251,3 +251,7 @@ I connect this work with [my insurance RAG project](https://github.com/AraceliFr
 [GitHub](https://github.com/AraceliFradejas) · [LinkedIn](https://www.linkedin.com/in/araceli-fradejas-munoz-transformaciondigital/) · [X](https://x.com/AraceliFradejas) · [Medium](https://medium.com/@araceli.fradejas) · [YouTube](https://www.youtube.com/@aracelifradejasmunoz2758)
 
 *Araceli Fradejas Muñoz · Personal academic project · BIG school · 2026*
+
+### Mi cierre técnico de entrega
+
+Reproduzco también la ampliación económica desde el mismo verificador, sin cambiar mi selección congelada. Registro las comprobaciones en [mi cierre final](docs/entrega_final.json). Ejecuto `python src/verificar_reproduccion.py` para contrastar modelos, previsión, incertidumbre y escenarios; ejecuto `python src/verificar_entrega.py` para comprobar la integridad de la memoria, enlaces relativos y limpieza de archivos. He añadido estas comprobaciones a GitHub Actions. No convierto mis sensibilidades en efectos políticos estimados ni mis oportunidades aseguradoras en ventas observadas.

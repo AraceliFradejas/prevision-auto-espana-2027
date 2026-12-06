@@ -1,0 +1,13 @@
+name: Reproducción de mi entrega
+on: [push, pull_request]
+jobs:
+  reproducir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-modelos.txt
+      - run: python src/verificar_reproduccion.py
+      - run: python src/verificar_entrega.py

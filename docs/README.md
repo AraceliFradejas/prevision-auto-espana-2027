@@ -12,3 +12,5 @@ Soy Araceli Fradejas Muñoz. Reúno el desarrollo, los resultados y las evidenci
 | Identidad de la publicación | [Archivos y hashes](publicacion_memoria.json) |
 
 Conservo los protocolos y resultados históricos para reproducir los experimentos. No son versiones alternativas de la memoria. Los borradores, notas antiguas y guiones audiovisuales quedan fuera del repositorio.
+
+Mi [registro final de entrega](entrega_final.json) reúne las comprobaciones del cierre actual y sus límites.
